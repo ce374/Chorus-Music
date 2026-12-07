@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +16,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.RadioButton
-import pushkar.chorus.music.ui.component.ChorusSlider
+import app.slashw.music.ui.component.ChorusSlider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -36,7 +36,7 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.R
+import app.slashw.music.R
 import kotlin.math.roundToInt
 
 @Composable

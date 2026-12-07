@@ -1,6 +1,6 @@
-package pushkar.chorus.music
-import pushkar.chorus.music.R
-import pushkar.chorus.music.BuildConfig
+package app.slashw.music
+import app.slashw.music.R
+import app.slashw.music.BuildConfig
 
 import android.app.Application
 import android.app.NotificationChannel
@@ -22,15 +22,13 @@ import com.music.innertube.YouTube
 import com.music.innertube.models.IpVersion
 import com.music.innertube.models.YouTubeLocale
 import com.music.kugou.KuGou
-import pushkar.chorus.music.constants.*
-import pushkar.chorus.music.di.ApplicationScope
-import pushkar.chorus.music.extensions.toEnum
-import pushkar.chorus.music.extensions.toInetSocketAddress
-import pushkar.chorus.music.utils.CrashHandler
-import pushkar.chorus.music.utils.SeasonalIconWorker
-import pushkar.chorus.music.utils.cipher.CipherDeobfuscator
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.constants.*
+import app.slashw.music.di.ApplicationScope
+import app.slashw.music.extensions.toEnum
+import app.slashw.music.extensions.toInetSocketAddress
+import app.slashw.music.utils.cipher.CipherDeobfuscator
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.reportException
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -73,15 +71,11 @@ class App : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
 
-        CrashHandler.install(this)
-
         CipherDeobfuscator.initialize(this)
 
         if (BuildConfig.DEBUG) {
             Timber.plant(Timber.DebugTree())
         }
-
-        SeasonalIconWorker.schedule(this)
 
         applicationScope.launch(Dispatchers.IO) {
             cachedCoilCacheSize = dataStore.data.map { it[MaxImageCacheSizeKey] ?: 512 }.first()
@@ -149,16 +143,6 @@ class App : Application(), SingletonImageLoader.Factory {
 
         YouTube.useLoginForBrowse = settings[UseLoginForBrowse] ?: true
         YouTube.ipVersion = settings[IpVersionKey]?.toEnum(defaultValue = IpVersion.IPV4) ?: IpVersion.IPV4
-
-        val channel = NotificationChannel(
-            "updates",
-            getString(R.string.update_channel_name),
-            NotificationManager.IMPORTANCE_DEFAULT
-        ).apply {
-            description = getString(R.string.update_channel_desc)
-        }
-        val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(channel)
     }
 
     private fun observeSettingsChanges() {
@@ -175,11 +159,6 @@ class App : Application(), SingletonImageLoader.Factory {
                         }
                 }
         }
-
-        com.music.chorus.utils.lastfm.LastFM.initialize(
-            apiKey = BuildConfig.LASTFM_API_KEY.takeIf { it.isNotEmpty() } ?: "",
-            secret = BuildConfig.LASTFM_SECRET.takeIf { it.isNotEmpty() } ?: "",
-        )
 
         applicationScope.launch(Dispatchers.IO) {
             dataStore.data
@@ -251,7 +230,7 @@ class App : Application(), SingletonImageLoader.Factory {
         }
         return ImageLoader.Builder(this).apply {
             components {
-                add(pushkar.chorus.music.utils.ArtworkQualityInterceptor())
+                add(app.slashw.music.utils.ArtworkQualityInterceptor())
             }
             crossfade(true)
             allowHardware(Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)

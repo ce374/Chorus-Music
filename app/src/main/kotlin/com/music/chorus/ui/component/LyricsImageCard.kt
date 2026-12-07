@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
@@ -46,8 +46,8 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.rememberAsyncImagePainter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import pushkar.chorus.music.R
-import pushkar.chorus.music.models.MediaMetadata
+import app.slashw.music.R
+import app.slashw.music.models.MediaMetadata
 
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.Brush

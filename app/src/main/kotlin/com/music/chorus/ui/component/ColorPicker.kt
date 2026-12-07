@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -41,7 +41,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.R
+import app.slashw.music.R
 
 object ColorPickerConversions {
 

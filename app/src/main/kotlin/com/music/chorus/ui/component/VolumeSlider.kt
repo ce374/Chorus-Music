@@ -1,6 +1,6 @@
 @file:Suppress("OPT_IN_USAGE_ERROR", "OPT_IN_USAGE")
 
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -24,7 +24,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.R
+import app.slashw.music.R
 
 private object VolumeSliderDefaults {
     val TrackHeight: Dp = 40.dp

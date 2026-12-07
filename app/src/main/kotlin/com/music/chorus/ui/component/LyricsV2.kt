@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -29,8 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import pushkar.chorus.music.lyrics.LyricsEntry
-import pushkar.chorus.music.lyrics.WordTimestamp
+import app.slashw.music.lyrics.LyricsEntry
+import app.slashw.music.lyrics.WordTimestamp
 import kotlin.math.PI
 import kotlin.math.sin
 

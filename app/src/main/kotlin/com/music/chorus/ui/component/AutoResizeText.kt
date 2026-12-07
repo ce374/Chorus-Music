@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text

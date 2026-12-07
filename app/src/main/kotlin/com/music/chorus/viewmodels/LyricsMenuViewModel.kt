@@ -1,16 +1,16 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.db.entities.LyricsEntity
-import pushkar.chorus.music.db.entities.Song
-import pushkar.chorus.music.lyrics.LyricsHelper
-import pushkar.chorus.music.lyrics.LyricsResult
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.utils.NetworkConnectivityObserver
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.db.entities.LyricsEntity
+import app.slashw.music.db.entities.Song
+import app.slashw.music.lyrics.LyricsHelper
+import app.slashw.music.lyrics.LyricsResult
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.utils.NetworkConnectivityObserver
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

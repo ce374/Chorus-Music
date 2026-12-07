@@ -1,4 +1,4 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
@@ -7,17 +7,17 @@ import androidx.lifecycle.viewModelScope
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
-import pushkar.chorus.music.constants.HideVideoSongsKey
-import pushkar.chorus.music.constants.PlaylistSongSortDescendingKey
-import pushkar.chorus.music.constants.PlaylistSongSortType
-import pushkar.chorus.music.constants.PlaylistSongSortTypeKey
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.db.entities.PlaylistSong
-import pushkar.chorus.music.extensions.reversed
-import pushkar.chorus.music.extensions.toEnum
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.utils.SyncUtils
-import pushkar.chorus.music.utils.dataStore
+import app.slashw.music.constants.HideVideoSongsKey
+import app.slashw.music.constants.PlaylistSongSortDescendingKey
+import app.slashw.music.constants.PlaylistSongSortType
+import app.slashw.music.constants.PlaylistSongSortTypeKey
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.db.entities.PlaylistSong
+import app.slashw.music.extensions.reversed
+import app.slashw.music.extensions.toEnum
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.utils.SyncUtils
+import app.slashw.music.utils.dataStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -43,7 +43,6 @@ constructor(
     @ApplicationContext context: Context,
     private val database: MusicDatabase,
     private val syncUtils: SyncUtils,
-    private val importRepository: pushkar.chorus.music.spotifyimport.SpotifyImportRepository,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
     val playlistId = savedStateHandle.get<String>("playlistId")!!
@@ -153,15 +152,13 @@ constructor(
             }
         }
     }
-    fun syncPlaylist(onProgress: (pushkar.chorus.music.spotifyimport.SpotifyImportProgressUi) -> Unit = {}, onDone: () -> Unit = {}) {
+, onDone: () -> Unit = {}) {
         viewModelScope.launch(Dispatchers.IO) {
             val p = playlist.value?.playlist ?: return@launch
             try {
                 if (p.syncUrl != null) {
                     val source = importRepository.addPlaylistByUrl(p.syncUrl)
                     val modifiedSource = when (source) {
-                        is pushkar.chorus.music.spotifyimport.SpotifyImportSource.Playlist -> source.copy(playlist = source.playlist.copy(id = p.id.removePrefix("UNIVERSAL_PLAYLIST_").removePrefix("SPOTIFY_PLAYLIST_")))
-                        is pushkar.chorus.music.spotifyimport.SpotifyImportSource.UniversalPlaylist -> source.copy(playlist = source.playlist.copy(id = p.id.removePrefix("UNIVERSAL_PLAYLIST_")))
                         else -> source
                     }
                     importRepository.importSources(listOf(source), onProgress)
@@ -174,7 +171,7 @@ constructor(
                             .map(SongItem::toMediaMetadata)
                             .onEach { insert(it) }
                             .mapIndexed { position, song ->
-                                pushkar.chorus.music.db.entities.PlaylistSongMap(
+                                app.slashw.music.db.entities.PlaylistSongMap(
                                     songId = song.id,
                                     playlistId = p.id,
                                     position = position,

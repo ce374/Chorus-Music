@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -45,14 +45,14 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
 import com.music.innertube.models.MediaInfo
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.db.entities.FormatEntity
-import pushkar.chorus.music.db.entities.Song
-import pushkar.chorus.music.ui.component.LocalBottomSheetPageState
-import pushkar.chorus.music.ui.component.shimmer.ShimmerHost
-import pushkar.chorus.music.ui.component.shimmer.TextPlaceholder
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.db.entities.FormatEntity
+import app.slashw.music.db.entities.Song
+import app.slashw.music.ui.component.LocalBottomSheetPageState
+import app.slashw.music.ui.component.shimmer.ShimmerHost
+import app.slashw.music.ui.component.shimmer.TextPlaceholder
 
 @Composable
 fun ShowMediaInfo(videoId: String) {

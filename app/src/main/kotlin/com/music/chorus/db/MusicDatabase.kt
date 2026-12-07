@@ -1,4 +1,4 @@
-package pushkar.chorus.music.db
+package app.slashw.music.db
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -16,28 +16,28 @@ import androidx.room.migration.AutoMigrationSpec
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteOpenHelper
-import pushkar.chorus.music.db.daos.SpeedDialDao
-import pushkar.chorus.music.db.entities.AlbumArtistMap
-import pushkar.chorus.music.db.entities.AlbumEntity
-import pushkar.chorus.music.db.entities.ArtistEntity
-import pushkar.chorus.music.db.entities.BeatInfoEntity
-import pushkar.chorus.music.db.entities.Event
-import pushkar.chorus.music.db.entities.FormatEntity
-import pushkar.chorus.music.db.entities.LyricsEntity
-import pushkar.chorus.music.db.entities.PlayCountEntity
-import pushkar.chorus.music.db.entities.PlaylistEntity
-import pushkar.chorus.music.db.entities.PlaylistSongMap
-import pushkar.chorus.music.db.entities.PlaylistSongMapPreview
-import pushkar.chorus.music.db.entities.RelatedSongMap
-import pushkar.chorus.music.db.entities.SearchHistory
-import pushkar.chorus.music.db.entities.SetVideoIdEntity
-import pushkar.chorus.music.db.entities.SongAlbumMap
-import pushkar.chorus.music.db.entities.SongArtistMap
-import pushkar.chorus.music.db.entities.SongEntity
-import pushkar.chorus.music.db.entities.SpeedDialItem
-import pushkar.chorus.music.db.entities.SortedSongAlbumMap
-import pushkar.chorus.music.db.entities.SortedSongArtistMap
-import pushkar.chorus.music.extensions.toSQLiteQuery
+import app.slashw.music.db.daos.SpeedDialDao
+import app.slashw.music.db.entities.AlbumArtistMap
+import app.slashw.music.db.entities.AlbumEntity
+import app.slashw.music.db.entities.ArtistEntity
+import app.slashw.music.db.entities.BeatInfoEntity
+import app.slashw.music.db.entities.Event
+import app.slashw.music.db.entities.FormatEntity
+import app.slashw.music.db.entities.LyricsEntity
+import app.slashw.music.db.entities.PlayCountEntity
+import app.slashw.music.db.entities.PlaylistEntity
+import app.slashw.music.db.entities.PlaylistSongMap
+import app.slashw.music.db.entities.PlaylistSongMapPreview
+import app.slashw.music.db.entities.RelatedSongMap
+import app.slashw.music.db.entities.SearchHistory
+import app.slashw.music.db.entities.SetVideoIdEntity
+import app.slashw.music.db.entities.SongAlbumMap
+import app.slashw.music.db.entities.SongArtistMap
+import app.slashw.music.db.entities.SongEntity
+import app.slashw.music.db.entities.SpeedDialItem
+import app.slashw.music.db.entities.SortedSongAlbumMap
+import app.slashw.music.db.entities.SortedSongArtistMap
+import app.slashw.music.extensions.toSQLiteQuery
 import timber.log.Timber
 import java.time.Instant
 import java.time.LocalDateTime
@@ -60,7 +60,7 @@ class MusicDatabase(
                     block(this@MusicDatabase)
                 } catch (e: Throwable) {
                     Timber.e(e, "Error executing database query")
-                    pushkar.chorus.music.utils.reportException(e)
+                    app.slashw.music.utils.reportException(e)
                 }
             }
         }
@@ -74,7 +74,7 @@ class MusicDatabase(
                     }
                 } catch (e: Throwable) {
                     Timber.e(e, "Error executing database transaction")
-                    pushkar.chorus.music.utils.reportException(e)
+                    app.slashw.music.utils.reportException(e)
                 }
             }
         }

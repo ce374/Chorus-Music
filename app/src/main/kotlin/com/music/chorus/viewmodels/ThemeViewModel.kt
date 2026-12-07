@@ -1,8 +1,8 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import androidx.lifecycle.ViewModel
-import pushkar.chorus.music.ui.screens.settings.DarkMode
-import pushkar.chorus.music.ui.theme.DefaultThemeColor
+import app.slashw.music.ui.screens.settings.DarkMode
+import app.slashw.music.ui.theme.DefaultThemeColor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

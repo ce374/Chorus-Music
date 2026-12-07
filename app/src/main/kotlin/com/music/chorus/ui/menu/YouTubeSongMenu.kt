@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -55,36 +55,36 @@ import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalDownloadUtil
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.LocalSyncUtils
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.EnableExportAsMp3Key
-import pushkar.chorus.music.constants.ExportDirectoryUriKey
-import pushkar.chorus.music.constants.ExportedSongIdsKey
-import pushkar.chorus.music.constants.ExportingSongIdsKey
-import pushkar.chorus.music.constants.ListItemHeight
-import pushkar.chorus.music.constants.ListThumbnailSize
-import pushkar.chorus.music.constants.ThumbnailCornerRadius
-import pushkar.chorus.music.db.entities.SpeedDialItem
-import pushkar.chorus.music.db.entities.SongEntity
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.playback.ExoDownloadService
-import pushkar.chorus.music.playback.queues.YouTubeQueue
-import pushkar.chorus.music.ui.component.ListDialog
-import pushkar.chorus.music.ui.component.LocalBottomSheetPageState
-import pushkar.chorus.music.ui.component.Material3MenuGroup
-import pushkar.chorus.music.ui.component.Material3MenuItemData
-import pushkar.chorus.music.ui.component.NewAction
-import pushkar.chorus.music.ui.component.NewActionGrid
-import pushkar.chorus.music.ui.utils.ShowMediaInfo
-import pushkar.chorus.music.ui.utils.resize
-import pushkar.chorus.music.utils.joinByBullet
-import pushkar.chorus.music.utils.makeTimeString
-import pushkar.chorus.music.utils.rememberPreference
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalDownloadUtil
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.LocalSyncUtils
+import app.slashw.music.R
+import app.slashw.music.constants.EnableExportAsMp3Key
+import app.slashw.music.constants.ExportDirectoryUriKey
+import app.slashw.music.constants.ExportedSongIdsKey
+import app.slashw.music.constants.ExportingSongIdsKey
+import app.slashw.music.constants.ListItemHeight
+import app.slashw.music.constants.ListThumbnailSize
+import app.slashw.music.constants.ThumbnailCornerRadius
+import app.slashw.music.db.entities.SpeedDialItem
+import app.slashw.music.db.entities.SongEntity
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.playback.ExoDownloadService
+import app.slashw.music.playback.queues.YouTubeQueue
+import app.slashw.music.ui.component.ListDialog
+import app.slashw.music.ui.component.LocalBottomSheetPageState
+import app.slashw.music.ui.component.Material3MenuGroup
+import app.slashw.music.ui.component.Material3MenuItemData
+import app.slashw.music.ui.component.NewAction
+import app.slashw.music.ui.component.NewActionGrid
+import app.slashw.music.ui.utils.ShowMediaInfo
+import app.slashw.music.ui.utils.resize
+import app.slashw.music.utils.joinByBullet
+import app.slashw.music.utils.makeTimeString
+import app.slashw.music.utils.rememberPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -105,7 +105,7 @@ fun YouTubeSongMenu(
     val download by LocalDownloadUtil.current.getDownload(song.id).collectAsState(initial = null)
     val coroutineScope = rememberCoroutineScope()
     val syncUtils = LocalSyncUtils.current
-    val ringtoneViewModel = pushkar.chorus.music.LocalRingtoneViewModel.current
+    val ringtoneViewModel = app.slashw.music.LocalRingtoneViewModel.current
     val isPinned by database.speedDialDao.isPinned(song.id).collectAsState(initial = false)
     val artists = remember {
         song.artists.mapNotNull {
@@ -598,7 +598,7 @@ fun YouTubeSongMenu(
                                         onDismiss()
                                     } else {
                                         onDismiss()
-                                        pushkar.chorus.music.playback.AudioExportService.start(
+                                        app.slashw.music.playback.AudioExportService.start(
                                             context = context,
                                             songId = song.id,
                                             songTitle = song.title,

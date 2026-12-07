@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.screens.artist
+package app.slashw.music.ui.screens.artist
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -20,7 +20,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import pushkar.chorus.music.ui.component.TopBarBackButton
+import app.slashw.music.ui.component.TopBarBackButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -39,29 +39,29 @@ import com.music.innertube.models.ArtistItem
 import com.music.innertube.models.PlaylistItem
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.GridItemSize
-import pushkar.chorus.music.constants.GridItemsSizeKey
-import pushkar.chorus.music.constants.GridThumbnailHeight
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.playback.queues.YouTubeQueue
-import pushkar.chorus.music.ui.component.IconButton
-import pushkar.chorus.music.ui.component.LocalMenuState
-import pushkar.chorus.music.ui.component.YouTubeGridItem
-import pushkar.chorus.music.ui.component.YouTubeListItem
-import pushkar.chorus.music.ui.component.shimmer.GridItemPlaceHolder
-import pushkar.chorus.music.ui.component.shimmer.ListItemPlaceHolder
-import pushkar.chorus.music.ui.component.shimmer.ShimmerHost
-import pushkar.chorus.music.ui.menu.YouTubeAlbumMenu
-import pushkar.chorus.music.ui.menu.YouTubeArtistMenu
-import pushkar.chorus.music.ui.menu.YouTubePlaylistMenu
-import pushkar.chorus.music.ui.menu.YouTubeSongMenu
-import pushkar.chorus.music.ui.utils.backToMain
-import pushkar.chorus.music.utils.listItemShape
-import pushkar.chorus.music.utils.rememberEnumPreference
-import pushkar.chorus.music.viewmodels.ArtistItemsViewModel
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.GridItemSize
+import app.slashw.music.constants.GridItemsSizeKey
+import app.slashw.music.constants.GridThumbnailHeight
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.playback.queues.YouTubeQueue
+import app.slashw.music.ui.component.IconButton
+import app.slashw.music.ui.component.LocalMenuState
+import app.slashw.music.ui.component.YouTubeGridItem
+import app.slashw.music.ui.component.YouTubeListItem
+import app.slashw.music.ui.component.shimmer.GridItemPlaceHolder
+import app.slashw.music.ui.component.shimmer.ListItemPlaceHolder
+import app.slashw.music.ui.component.shimmer.ShimmerHost
+import app.slashw.music.ui.menu.YouTubeAlbumMenu
+import app.slashw.music.ui.menu.YouTubeArtistMenu
+import app.slashw.music.ui.menu.YouTubePlaylistMenu
+import app.slashw.music.ui.menu.YouTubeSongMenu
+import app.slashw.music.ui.utils.backToMain
+import app.slashw.music.utils.listItemShape
+import app.slashw.music.utils.rememberEnumPreference
+import app.slashw.music.viewmodels.ArtistItemsViewModel
 
 @Composable
 fun ArtistItemsScreen(

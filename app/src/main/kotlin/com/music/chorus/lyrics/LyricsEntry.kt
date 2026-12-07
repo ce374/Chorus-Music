@@ -1,4 +1,4 @@
-package pushkar.chorus.music.lyrics
+package app.slashw.music.lyrics
 
 import kotlinx.coroutines.flow.MutableStateFlow
 

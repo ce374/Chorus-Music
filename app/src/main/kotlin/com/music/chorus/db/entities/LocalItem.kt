@@ -1,4 +1,4 @@
-package pushkar.chorus.music.db.entities
+package app.slashw.music.db.entities
 
 sealed class LocalItem {
     abstract val id: String

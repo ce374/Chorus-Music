@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -26,8 +26,8 @@ import androidx.compose.ui.unit.dp
 import com.music.innertube.models.ArtistItem
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.YTItem
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.ThumbnailCornerRadius
+import app.slashw.music.R
+import app.slashw.music.constants.ThumbnailCornerRadius
 
 @Composable
 fun SpeedDialGridItem(

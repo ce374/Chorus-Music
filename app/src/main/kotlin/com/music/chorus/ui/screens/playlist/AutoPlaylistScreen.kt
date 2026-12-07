@@ -1,6 +1,6 @@
-package pushkar.chorus.music.ui.screens.playlist
+package app.slashw.music.ui.screens.playlist
 
-import pushkar.chorus.music.ui.utils.resize
+import app.slashw.music.ui.utils.resize
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,8 +42,8 @@ import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarScrollBehavior
-import pushkar.chorus.music.ui.component.TopBarBackButton
-import pushkar.chorus.music.ui.component.TopBarIconButton
+import app.slashw.music.ui.component.TopBarBackButton
+import app.slashw.music.ui.component.TopBarIconButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults.Indicator
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -88,38 +88,38 @@ import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import pushkar.chorus.music.LocalDownloadUtil
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.constants.SongSortDescendingKey
-import pushkar.chorus.music.constants.SongSortType
-import pushkar.chorus.music.constants.SongSortTypeKey
-import pushkar.chorus.music.constants.YtmSyncKey
-import pushkar.chorus.music.db.entities.Song
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.playback.ExoDownloadService
-import pushkar.chorus.music.playback.PlayerConnection
-import pushkar.chorus.music.playback.queues.ListQueue
-import pushkar.chorus.music.ui.component.DefaultDialog
-import pushkar.chorus.music.ui.component.DraggableScrollbar
-import pushkar.chorus.music.ui.component.EmptyPlaceholder
-import pushkar.chorus.music.ui.component.ExpandableText
-import pushkar.chorus.music.ui.component.IconButton
-import pushkar.chorus.music.ui.component.LocalMenuState
-import pushkar.chorus.music.ui.component.SongListItem
-import pushkar.chorus.music.ui.component.SortHeader
-import pushkar.chorus.music.ui.menu.AutoPlaylistMenu
-import pushkar.chorus.music.ui.menu.SelectionSongMenu
-import pushkar.chorus.music.ui.menu.SongMenu
-import pushkar.chorus.music.ui.utils.backToMain
-import pushkar.chorus.music.utils.listItemShape
-import pushkar.chorus.music.utils.makeTimeString
-import pushkar.chorus.music.utils.rememberEnumPreference
-import pushkar.chorus.music.utils.rememberPreference
-import pushkar.chorus.music.viewmodels.AutoPlaylistViewModel
+import app.slashw.music.LocalDownloadUtil
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.constants.SongSortDescendingKey
+import app.slashw.music.constants.SongSortType
+import app.slashw.music.constants.SongSortTypeKey
+import app.slashw.music.constants.YtmSyncKey
+import app.slashw.music.db.entities.Song
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.playback.ExoDownloadService
+import app.slashw.music.playback.PlayerConnection
+import app.slashw.music.playback.queues.ListQueue
+import app.slashw.music.ui.component.DefaultDialog
+import app.slashw.music.ui.component.DraggableScrollbar
+import app.slashw.music.ui.component.EmptyPlaceholder
+import app.slashw.music.ui.component.ExpandableText
+import app.slashw.music.ui.component.IconButton
+import app.slashw.music.ui.component.LocalMenuState
+import app.slashw.music.ui.component.SongListItem
+import app.slashw.music.ui.component.SortHeader
+import app.slashw.music.ui.menu.AutoPlaylistMenu
+import app.slashw.music.ui.menu.SelectionSongMenu
+import app.slashw.music.ui.menu.SongMenu
+import app.slashw.music.ui.utils.backToMain
+import app.slashw.music.utils.listItemShape
+import app.slashw.music.utils.makeTimeString
+import app.slashw.music.utils.rememberEnumPreference
+import app.slashw.music.utils.rememberPreference
+import app.slashw.music.viewmodels.AutoPlaylistViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
@@ -595,7 +595,7 @@ private fun AutoPlaylistHeader(
     likeLength: Int,
     downloadState: Int,
     onShowRemoveDownloadDialog: () -> Unit,
-    menuState: pushkar.chorus.music.ui.component.MenuState,
+    menuState: app.slashw.music.ui.component.MenuState,
     playerConnection: PlayerConnection?,
     modifier: Modifier = Modifier
 ) {
@@ -609,7 +609,7 @@ private fun AutoPlaylistHeader(
 
     Box(modifier = modifier.fillMaxWidth()) {
         if (songs.isNotEmpty()) {
-            pushkar.chorus.music.ui.component.OnlineBlur(
+            app.slashw.music.ui.component.OnlineBlur(
                 thumbnailUrl = songs.getOrNull(0)?.thumbnailUrl ?: "",
                 modifier = Modifier
                     .matchParentSize()

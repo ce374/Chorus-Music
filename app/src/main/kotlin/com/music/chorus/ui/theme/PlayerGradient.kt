@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.theme
+package app.slashw.music.ui.theme
 
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind

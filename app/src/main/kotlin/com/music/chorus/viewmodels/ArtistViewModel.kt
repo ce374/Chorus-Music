@@ -1,4 +1,4 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import android.content.Context
 import androidx.compose.runtime.getValue
@@ -12,15 +12,15 @@ import com.music.innertube.models.filterExplicit
 import com.music.innertube.models.filterVideoSongs
 import com.music.innertube.models.filterYoutubeShorts
 import com.music.innertube.pages.ArtistPage
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.constants.HideVideoSongsKey
-import pushkar.chorus.music.constants.HideYoutubeShortsKey
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.extensions.filterExplicit
-import pushkar.chorus.music.extensions.filterExplicitAlbums
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.constants.HideVideoSongsKey
+import app.slashw.music.constants.HideYoutubeShortsKey
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.extensions.filterExplicit
+import app.slashw.music.extensions.filterExplicitAlbums
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
+import app.slashw.music.utils.reportException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.SharingStarted
@@ -30,8 +30,8 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-import pushkar.chorus.music.extensions.filterVideoSongs as filterVideoSongsLocal
-import pushkar.chorus.music.artistvideo.ArtistVideoCanvasProvider
+import app.slashw.music.extensions.filterVideoSongs as filterVideoSongsLocal
+import app.slashw.music.artistvideo.ArtistVideoCanvasProvider
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 

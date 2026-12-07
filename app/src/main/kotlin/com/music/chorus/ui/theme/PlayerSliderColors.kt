@@ -1,11 +1,11 @@
-package pushkar.chorus.music.ui.theme
+package app.slashw.music.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SliderColors
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import pushkar.chorus.music.constants.PlayerBackgroundStyle
+import app.slashw.music.constants.PlayerBackgroundStyle
 
 object PlayerSliderColors {
 

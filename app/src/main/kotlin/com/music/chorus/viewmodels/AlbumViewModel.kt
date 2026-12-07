@@ -1,12 +1,12 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.innertube.YouTube
 import com.music.innertube.models.AlbumItem
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.utils.reportException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -14,8 +14,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
-import pushkar.chorus.music.utils.Wikipedia
-import pushkar.chorus.music.utils.AppleMusicAboutAlbum
 import javax.inject.Inject
 
 @HiltViewModel
@@ -71,35 +69,6 @@ constructor(
                                             getArtistById(artistId)?.let { currentArtist ->
                                                 update(currentArtist, artistPage)
                                             }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    if (description.value == null && descriptionRuns.value == null) {
-                        viewModelScope.launch(Dispatchers.IO) {
-                            val artistName = album?.artists?.firstOrNull()?.name
-                                ?: database.albumWithSongs(albumId).first()?.artists?.firstOrNull()?.name
-                            val wikiDescription = Wikipedia.fetchAlbumInfo(it.album.title, artistName)
-                            if (wikiDescription != null) {
-                                description.value = wikiDescription
-                                val currentAlbum = database.album(albumId).first()
-                                if (currentAlbum != null) {
-                                    database.query {
-                                        update(currentAlbum.album.copy(description = wikiDescription))
-                                    }
-                                }
-                            } else {
-                                val appleDescription =
-                                    AppleMusicAboutAlbum.fetchAlbumDescription(it.album.title, artistName)
-                                if (appleDescription != null) {
-                                    description.value = appleDescription
-                                    val currentAlbum = database.album(albumId).first()
-                                    if (currentAlbum != null) {
-                                        database.query {
-                                            update(currentAlbum.album.copy(description = appleDescription))
                                         }
                                     }
                                 }

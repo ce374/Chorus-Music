@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.screens.artist
+package app.slashw.music.ui.screens.artist
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
@@ -24,7 +24,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import pushkar.chorus.music.ui.component.TopBarBackButton
+import app.slashw.music.ui.component.TopBarBackButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -43,20 +43,20 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.CONTENT_TYPE_ALBUM
-import pushkar.chorus.music.constants.CONTENT_TYPE_HEADER
-import pushkar.chorus.music.constants.GridItemSize
-import pushkar.chorus.music.constants.GridItemsSizeKey
-import pushkar.chorus.music.constants.GridThumbnailHeight
-import pushkar.chorus.music.ui.component.IconButton
-import pushkar.chorus.music.ui.component.LibraryAlbumGridItem
-import pushkar.chorus.music.ui.component.LocalMenuState
-import pushkar.chorus.music.ui.utils.backToMain
-import pushkar.chorus.music.utils.rememberEnumPreference
-import pushkar.chorus.music.viewmodels.ArtistAlbumsViewModel
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.CONTENT_TYPE_ALBUM
+import app.slashw.music.constants.CONTENT_TYPE_HEADER
+import app.slashw.music.constants.GridItemSize
+import app.slashw.music.constants.GridItemsSizeKey
+import app.slashw.music.constants.GridThumbnailHeight
+import app.slashw.music.ui.component.IconButton
+import app.slashw.music.ui.component.LibraryAlbumGridItem
+import app.slashw.music.ui.component.LocalMenuState
+import app.slashw.music.ui.utils.backToMain
+import app.slashw.music.utils.rememberEnumPreference
+import app.slashw.music.viewmodels.ArtistAlbumsViewModel
 
 @Composable
 fun ArtistAlbumsScreen(

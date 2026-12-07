@@ -1,4 +1,4 @@
-package pushkar.chorus.music.playback
+package app.slashw.music.playback
 
 import android.content.ContentResolver
 import android.content.Context
@@ -30,20 +30,20 @@ import com.music.innertube.models.PlaylistItem
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.filterExplicit
 import com.music.innertube.models.filterVideoSongs
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.constants.HideVideoSongsKey
-import pushkar.chorus.music.constants.MediaSessionConstants
-import pushkar.chorus.music.constants.SongSortType
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.db.entities.PlaylistEntity
-import pushkar.chorus.music.db.entities.Song
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.extensions.toggleRepeatMode
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.R
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.constants.HideVideoSongsKey
+import app.slashw.music.constants.MediaSessionConstants
+import app.slashw.music.constants.SongSortType
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.db.entities.PlaylistEntity
+import app.slashw.music.db.entities.Song
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.extensions.toggleRepeatMode
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
+import app.slashw.music.utils.reportException
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -265,7 +265,7 @@ constructor(
                                     val songs = YouTube.playlist(playlistId).getOrNull()?.songs
                                         ?.take(100)
                                         ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
-                                        ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false) || context.dataStore.get(pushkar.chorus.music.constants.DataSaverEnabledKey, false))
+                                        ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false) || context.dataStore.get(app.slashw.music.constants.DataSaverEnabledKey, false))
                                         ?: emptyList()
 
                                     listOf(shuffleMediaItem(parentId)) + songs.map { it.toMediaItem(parentId) }
@@ -357,7 +357,7 @@ constructor(
                         ?.items
                         ?.filterIsInstance<SongItem>()
                         ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
-                        ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false) || context.dataStore.get(pushkar.chorus.music.constants.DataSaverEnabledKey, false))
+                        ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false) || context.dataStore.get(app.slashw.music.constants.DataSaverEnabledKey, false))
                         ?.filter { onlineSong ->
                             !allLocalSongs.any { localSong ->
                                 localSong.id == onlineSong.id ||
@@ -550,7 +550,7 @@ constructor(
                             ?.items
                             ?.filterIsInstance<SongItem>()
                             ?.filterExplicit(context.dataStore.get(HideExplicitKey, false))
-                            ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false) || context.dataStore.get(pushkar.chorus.music.constants.DataSaverEnabledKey, false))
+                            ?.filterVideoSongs(context.dataStore.get(HideVideoSongsKey, false) || context.dataStore.get(app.slashw.music.constants.DataSaverEnabledKey, false))
                             ?.filter { onlineSong ->
                                 !allLocalSongs.any { localSong ->
                                     localSong.id == onlineSong.id ||
@@ -809,7 +809,7 @@ constructor(
         singleItemStyle = MediaConstants.EXTRAS_VALUE_CONTENT_STYLE_CATEGORY_LIST_ITEM,
     )
 
-    private fun pushkar.chorus.music.db.entities.Playlist.toBrowsableMediaItem() = browsableMediaItem(
+    private fun app.slashw.music.db.entities.Playlist.toBrowsableMediaItem() = browsableMediaItem(
         "${MusicService.PLAYLIST}/$id",
         playlist.name,
         context.resources.getQuantityString(

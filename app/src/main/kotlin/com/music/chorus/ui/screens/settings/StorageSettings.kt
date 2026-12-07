@@ -1,6 +1,6 @@
 @file:Suppress("OPT_IN_USAGE_ERROR", "OPT_IN_USAGE")
 
-package pushkar.chorus.music.ui.screens.settings
+package app.slashw.music.ui.screens.settings
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Column
@@ -18,7 +18,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import pushkar.chorus.music.ui.component.ChorusSlider
+import app.slashw.music.ui.component.ChorusSlider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -40,20 +40,20 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import coil3.SingletonImageLoader
 import coil3.imageLoader
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.MaxImageCacheSizeKey
-import pushkar.chorus.music.constants.MaxSongCacheSizeKey
-import pushkar.chorus.music.extensions.tryOrNull
-import pushkar.chorus.music.ui.component.ActionPromptDialog
-import pushkar.chorus.music.ui.component.IconButton
-import pushkar.chorus.music.ui.component.Material3SettingsGroup
-import pushkar.chorus.music.ui.component.Material3SettingsItem
-import pushkar.chorus.music.ui.utils.backToMain
-import pushkar.chorus.music.ui.utils.formatFileSize
-import pushkar.chorus.music.utils.rememberPreference
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.MaxImageCacheSizeKey
+import app.slashw.music.constants.MaxSongCacheSizeKey
+import app.slashw.music.extensions.tryOrNull
+import app.slashw.music.ui.component.ActionPromptDialog
+import app.slashw.music.ui.component.IconButton
+import app.slashw.music.ui.component.Material3SettingsGroup
+import app.slashw.music.ui.component.Material3SettingsItem
+import app.slashw.music.ui.utils.backToMain
+import app.slashw.music.ui.utils.formatFileSize
+import app.slashw.music.utils.rememberPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -67,7 +67,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
-import pushkar.chorus.music.constants.ExportDirectoryUriKey
+import app.slashw.music.constants.ExportDirectoryUriKey
 import timber.log.Timber
 
 @Composable
@@ -248,7 +248,7 @@ fun StorageSettings(
             onConfirm = {
                 androidx.media3.exoplayer.offline.DownloadService.sendRemoveAllDownloads(
                     context,
-                    pushkar.chorus.music.playback.ExoDownloadService::class.java,
+                    app.slashw.music.playback.ExoDownloadService::class.java,
                     false
                 )
                 clearDownloads = false
@@ -557,7 +557,7 @@ fun StorageSettings(
             )
         },
         navigationIcon = {
-            pushkar.chorus.music.ui.component.TopBarBackButton(navController)
+            app.slashw.music.ui.component.TopBarBackButton(navController)
         },
         actions = {},
         colors = androidx.compose.material3.TopAppBarDefaults.topAppBarColors(

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -11,10 +11,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.R
-import pushkar.chorus.music.db.entities.PlaylistEntity
-import pushkar.chorus.music.ui.component.TextFieldDialog
+import app.slashw.music.LocalDatabase
+import app.slashw.music.R
+import app.slashw.music.db.entities.PlaylistEntity
+import app.slashw.music.ui.component.TextFieldDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch

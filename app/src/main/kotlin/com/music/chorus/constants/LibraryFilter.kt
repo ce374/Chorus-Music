@@ -1,4 +1,4 @@
-package pushkar.chorus.music.constants
+package app.slashw.music.constants
 
 enum class LibraryFilter {
     SONGS,

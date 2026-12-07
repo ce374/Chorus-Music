@@ -1,4 +1,4 @@
-package pushkar.chorus.music.playback
+package app.slashw.music.playback
 
 import android.content.Context
 import androidx.media3.common.MediaItem
@@ -11,15 +11,15 @@ import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.STATE_ENDED
 import androidx.media3.common.Timeline
 import androidx.media3.exoplayer.ExoPlayer
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.extensions.currentMetadata
-import pushkar.chorus.music.extensions.getCurrentQueueIndex
-import pushkar.chorus.music.extensions.getQueueWindows
-import pushkar.chorus.music.extensions.metadata
-import pushkar.chorus.music.extensions.togglePlayPause
-import pushkar.chorus.music.playback.MusicService.MusicBinder
-import pushkar.chorus.music.playback.queues.Queue
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.extensions.currentMetadata
+import app.slashw.music.extensions.getCurrentQueueIndex
+import app.slashw.music.extensions.getQueueWindows
+import app.slashw.music.extensions.metadata
+import app.slashw.music.extensions.togglePlayPause
+import app.slashw.music.playback.MusicService.MusicBinder
+import app.slashw.music.playback.queues.Queue
+import app.slashw.music.utils.reportException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -28,10 +28,10 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import pushkar.chorus.music.constants.SponsorBlockEnabledKey
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.data.SponsorBlockRepository
-import pushkar.chorus.music.models.SponsorBlockSegment
+import app.slashw.music.constants.SponsorBlockEnabledKey
+import app.slashw.music.utils.dataStore
+import app.slashw.music.data.SponsorBlockRepository
+import app.slashw.music.models.SponsorBlockSegment
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.Job
@@ -129,12 +129,12 @@ class PlayerConnection(
         when {
             metadata == null -> LyricsAvailability.Idle
             lyricsEntity == null -> LyricsAvailability.Checking
-            lyricsEntity.lyrics == pushkar.chorus.music.db.entities.LyricsEntity.LYRICS_NOT_FOUND -> LyricsAvailability.Unavailable
+            lyricsEntity.lyrics == app.slashw.music.db.entities.LyricsEntity.LYRICS_NOT_FOUND -> LyricsAvailability.Unavailable
             lyricsEntity.lyrics.isBlank() -> LyricsAvailability.Unavailable
             else -> {
-                val syncLevel = pushkar.chorus.music.lyrics.LyricsSyncLevel.detect(lyricsEntity.lyrics)
+                val syncLevel = app.slashw.music.lyrics.LyricsSyncLevel.detect(lyricsEntity.lyrics)
                 LyricsAvailability.Available(
-                    isSynced = syncLevel != pushkar.chorus.music.lyrics.LyricsSyncLevel.PLAIN,
+                    isSynced = syncLevel != app.slashw.music.lyrics.LyricsSyncLevel.PLAIN,
                     syncLevel = syncLevel
                 )
             }
@@ -535,7 +535,7 @@ class PlayerConnection(
 sealed interface LyricsAvailability {
     data object Idle : LyricsAvailability
     data object Checking : LyricsAvailability
-    data class Available(val isSynced: Boolean, val syncLevel: pushkar.chorus.music.lyrics.LyricsSyncLevel) : LyricsAvailability
+    data class Available(val isSynced: Boolean, val syncLevel: app.slashw.music.lyrics.LyricsSyncLevel) : LyricsAvailability
     data object Unavailable : LyricsAvailability
 }
 

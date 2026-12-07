@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -32,7 +32,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import pushkar.chorus.music.R
+import app.slashw.music.R
 
 @Composable
 fun OfflineModeCard(
@@ -138,7 +138,7 @@ fun OfflineModeCard(
                 }
 
                 FilledTonalButton(
-                    onClick = { navController.navigate(pushkar.chorus.music.ui.screens.Screens.Library.route) },
+                    onClick = { navController.navigate(app.slashw.music.ui.screens.Screens.Library.route) },
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = MaterialTheme.colorScheme.secondaryContainer,

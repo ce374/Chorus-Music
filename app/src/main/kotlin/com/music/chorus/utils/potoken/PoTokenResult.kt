@@ -1,4 +1,4 @@
-package pushkar.chorus.music.utils.potoken
+package app.slashw.music.utils.potoken
 
 class PoTokenResult(
     val playerRequestPoToken: String,

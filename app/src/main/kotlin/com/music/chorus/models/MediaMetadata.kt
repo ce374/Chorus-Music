@@ -1,11 +1,11 @@
-package pushkar.chorus.music.models
+package app.slashw.music.models
 
 import androidx.compose.runtime.Immutable
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_ATV
-import pushkar.chorus.music.db.entities.Song
-import pushkar.chorus.music.db.entities.SongEntity
-import pushkar.chorus.music.ui.utils.resize
+import app.slashw.music.db.entities.Song
+import app.slashw.music.db.entities.SongEntity
+import app.slashw.music.ui.utils.resize
 import java.io.Serializable
 import java.time.LocalDateTime
 

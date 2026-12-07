@@ -19,49 +19,26 @@ plugins {
 }
 
 android {
-    namespace = "pushkar.chorus.music"
+    namespace = "app.slashw.music"
     compileSdk = 36
-    ndkVersion = "27.0.12077973"
 
     sourceSets {
         getByName("main") {
-            res.srcDirs("src/main/res", "src/main/res-seasonal")
+            res.srcDirs("src/main/res")
         }
     }
 
     defaultConfig {
-        applicationId = "pushkar.chorus.music"
+        applicationId = "app.slashw.music"
         minSdk = 26
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.2.3"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
-        val lastFmKey = localProperties.getProperty("LASTFM_API_KEY") ?: System.getenv("LASTFM_API_KEY") ?: ""
-        val lastFmSecret = localProperties.getProperty("LASTFM_SECRET") ?: System.getenv("LASTFM_SECRET") ?: ""
-
-        buildConfigField("String", "LASTFM_API_KEY", "\"$lastFmKey\"")
-        buildConfigField("String", "LASTFM_SECRET", "\"$lastFmSecret\"")
-
-        val githubClientId = localProperties.getProperty("GH_CLIENT_ID") ?: System.getenv("GH_CLIENT_ID") ?: ""
-        val githubClientSecret = localProperties.getProperty("GH_CLIENT_SECRET") ?: System.getenv("GH_CLIENT_SECRET") ?: ""
-        buildConfigField("String", "GH_CLIENT_ID", "\"$githubClientId\"")
-        buildConfigField("String", "GH_CLIENT_SECRET", "\"$githubClientSecret\"")
-
-        val isNightly = project.hasProperty("nightly") && project.property("nightly") == "true"
-        buildConfigField("Boolean", "IS_NIGHTLY", isNightly.toString())
-
-        val discordApplicationId = "1538302367584362536"
-        val discordApplicationIdLong = 1538302367584362536L
-        val discordRedirectScheme = "discord-$discordApplicationId"
-
-        buildConfigField("String", "DISCORD_APPLICATION_ID", "\"$discordApplicationId\"")
-        buildConfigField("long", "DISCORD_APPLICATION_ID_LONG", "${discordApplicationIdLong}L")
-        buildConfigField("String", "DISCORD_REDIRECT_SCHEME", "\"$discordRedirectScheme\"")
-        buildConfigField("Boolean", "CAST_AVAILABLE", "false")
-        manifestPlaceholders["discordRedirectScheme"] = discordRedirectScheme
+        buildConfigField("Boolean", "IS_NIGHTLY", "false")
 
         buildConfigField("String", "ARCHITECTURE", "\"universal\"")
     }
@@ -158,25 +135,7 @@ android {
             useLegacyPackaging = true
             keepDebugSymbols += listOf(
                 "**/libandroidx.graphics.path.so",
-                "**/libdatastore_shared_counter.so",
-                "**/libavcodec.so",
-                "**/libavcodec_neon.so",
-                "**/libavdevice.so",
-                "**/libavdevice_neon.so",
-                "**/libavfilter.so",
-                "**/libavfilter_neon.so",
-                "**/libavformat.so",
-                "**/libavformat_neon.so",
-                "**/libavutil.so",
-                "**/libavutil_neon.so",
-                "**/libc++_shared.so",
-                "**/libffmpegkit.so",
-                "**/libffmpegkit_abidetect.so",
-                "**/libffmpegkit_armv7a_neon.so",
-                "**/libswresample.so",
-                "**/libswresample_neon.so",
-                "**/libswscale.so",
-                "**/libswscale_neon.so"
+                "**/libdatastore_shared_counter.so"
             )
         }
         resources {
@@ -226,9 +185,9 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 
 dependencies {
 
+    implementation(libs.concurrent.futures)
     implementation(libs.guava)
     implementation(libs.coroutines.guava)
-    implementation(libs.concurrent.futures)
 
     implementation(libs.activity)
     implementation(libs.hilt.navigation)
@@ -247,19 +206,13 @@ dependencies {
     implementation(libs.lifecycle.process)
 
     implementation(libs.material3)
-    implementation(libs.androidx.adaptive)
-    implementation(libs.androidx.adaptive.layout)
-    implementation(libs.androidx.adaptive.navigation)
     implementation(libs.palette)
     implementation(libs.materialKolor)
-    implementation(libs.androidx.browser)
 
     implementation(libs.appcompat)
 
     implementation(libs.coil)
     implementation(libs.coil.network.okhttp)
-
-    implementation(libs.ucrop)
 
     implementation(libs.shimmer)
 
@@ -270,8 +223,6 @@ dependencies {
     implementation(libs.media3.okhttp)
 
     implementation(libs.room.runtime)
-    implementation(libs.kuromoji.ipadic)
-    implementation(libs.tinypinyin)
     ksp(libs.room.compiler)
     implementation(libs.room.ktx)
 
@@ -283,15 +234,6 @@ dependencies {
     implementation(project(":innertube"))
     implementation(project(":kugou"))
     implementation(project(":lrclib"))
-    implementation(project(":betterlyrics"))
-    implementation(project(":simpmusic"))
-    implementation(project(":youlyplus"))
-    implementation(project(":canvas"))
-    implementation(project(":artistvideo"))
-    implementation(project(":applecanvas"))
-    implementation(project(":chorusmusiccanvas"))
-    implementation(project(":paxsenixlyrics"))
-    implementation(project(":unison"))
 
     implementation(libs.ktor.client.core)
     implementation(libs.ktor.client.okhttp)
@@ -304,12 +246,11 @@ dependencies {
     coreLibraryDesugaring(libs.desugaring)
     implementation(libs.timber)
     implementation(libs.smoothCorner)
-    implementation(libs.lottie.compose)
     implementation(libs.compose.material.icons.extended)
     implementation(libs.work.runtime.ktx)
     implementation(libs.androidx.core.splashscreen)
-    implementation(libs.ffmpeg.kit.audio)
-
+    implementation("androidx.documentfile:documentfile:1.0.1")
+    testImplementation("junit:junit:4.13.2")
 
 }
 
@@ -320,14 +261,5 @@ configurations.all {
             because("Required for Hilt Kotlin metadata compatibility")
         }
     }
-}
-
-tasks.register<Copy>("copyChangelogToAssets") {
-    from(rootProject.file("changelog.json"))
-    into(file("src/main/assets"))
-}
-
-tasks.named("preBuild") {
-    dependsOn("copyChangelogToAssets")
 }
 

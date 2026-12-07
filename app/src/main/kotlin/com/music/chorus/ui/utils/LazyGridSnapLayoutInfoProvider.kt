@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.snapping.SnapLayoutInfoProvider

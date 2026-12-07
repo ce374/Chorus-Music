@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import android.content.Context
 import android.net.Uri
@@ -69,12 +69,12 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.core.net.toUri
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.InnerTubeCookieKey
-import pushkar.chorus.music.db.entities.PlaylistEntity
-import pushkar.chorus.music.extensions.isSyncEnabled
-import pushkar.chorus.music.utils.rememberPreference
+import app.slashw.music.LocalDatabase
+import app.slashw.music.R
+import app.slashw.music.constants.InnerTubeCookieKey
+import app.slashw.music.db.entities.PlaylistEntity
+import app.slashw.music.extensions.isSyncEnabled
+import app.slashw.music.utils.rememberPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

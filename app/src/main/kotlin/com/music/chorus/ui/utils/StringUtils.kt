@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 import java.text.DecimalFormat
 import kotlin.math.absoluteValue

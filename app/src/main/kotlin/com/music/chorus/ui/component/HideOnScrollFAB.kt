@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
@@ -26,9 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.R
-import pushkar.chorus.music.ui.utils.isScrollingUp
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.R
+import app.slashw.music.ui.utils.isScrollingUp
 
 @Composable
 fun BoxScope.HideOnScrollFAB(

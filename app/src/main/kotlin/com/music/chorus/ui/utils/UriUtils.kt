@@ -1,9 +1,9 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.ui.platform.UriHandler
-import pushkar.chorus.music.R
+import app.slashw.music.R
 
 fun UriHandler.safeOpenUri(context: Context, uri: String) {
     if (uri.isBlank()) return

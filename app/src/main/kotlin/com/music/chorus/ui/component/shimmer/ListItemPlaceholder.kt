@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component.shimmer
+package app.slashw.music.ui.component.shimmer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -15,9 +15,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.constants.ListItemHeight
-import pushkar.chorus.music.constants.ListThumbnailSize
-import pushkar.chorus.music.constants.ThumbnailCornerRadius
+import app.slashw.music.constants.ListItemHeight
+import app.slashw.music.constants.ListThumbnailSize
+import app.slashw.music.constants.ThumbnailCornerRadius
 
 @Composable
 fun ListItemPlaceHolder(

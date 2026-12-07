@@ -1,4 +1,4 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -8,7 +8,7 @@ import androidx.media3.common.Player.REPEAT_MODE_OFF
 import androidx.media3.common.Player.REPEAT_MODE_ONE
 import androidx.media3.common.Timeline
 import androidx.media3.common.TrackSelectionParameters
-import pushkar.chorus.music.models.MediaMetadata
+import app.slashw.music.models.MediaMetadata
 import java.util.ArrayDeque
 
 fun Player.togglePlayPause() {

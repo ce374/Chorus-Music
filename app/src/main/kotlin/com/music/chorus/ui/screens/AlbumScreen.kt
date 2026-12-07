@@ -1,7 +1,7 @@
-package pushkar.chorus.music.ui.screens
+package app.slashw.music.ui.screens
 
 import androidx.activity.compose.BackHandler
-import pushkar.chorus.music.ui.utils.resize
+import app.slashw.music.ui.utils.resize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -88,7 +88,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import pushkar.chorus.music.constants.AppBarHeight
+import app.slashw.music.constants.AppBarHeight
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEachIndexed
@@ -97,37 +97,37 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.media3.exoplayer.offline.Download
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalDownloadUtil
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.constants.HideVideoSongsKey
-import pushkar.chorus.music.constants.AlbumCanvasEnabledKey
-import pushkar.chorus.music.db.entities.Album
-import pushkar.chorus.music.playback.ExoDownloadService
-import pushkar.chorus.music.playback.queues.LocalAlbumRadio
-import pushkar.chorus.music.ui.component.AlbumGradient
-import pushkar.chorus.music.ui.component.ExpandableText
-import pushkar.chorus.music.ui.component.IconButton
-import pushkar.chorus.music.ui.component.TopBarBackButton
-import pushkar.chorus.music.ui.component.TopBarIconButton
-import pushkar.chorus.music.ui.component.LinkSegment
-import pushkar.chorus.music.ui.component.LocalMenuState
-import pushkar.chorus.music.ui.component.NavigationTitle
-import pushkar.chorus.music.ui.component.SongListItem
-import pushkar.chorus.music.ui.component.YouTubeGridItem
-import pushkar.chorus.music.ui.menu.AlbumMenu
-import pushkar.chorus.music.ui.menu.SelectionSongMenu
-import pushkar.chorus.music.ui.menu.SongMenu
-import pushkar.chorus.music.ui.menu.YouTubeAlbumMenu
-import pushkar.chorus.music.ui.utils.backToMain
-import pushkar.chorus.music.ui.utils.fadingEdge
-import pushkar.chorus.music.ui.player.CanvasArtworkPlayer
-import pushkar.chorus.music.utils.listItemShape
-import pushkar.chorus.music.utils.rememberPreference
-import pushkar.chorus.music.viewmodels.AlbumViewModel
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalDownloadUtil
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.constants.HideVideoSongsKey
+import app.slashw.music.constants.AlbumCanvasEnabledKey
+import app.slashw.music.db.entities.Album
+import app.slashw.music.playback.ExoDownloadService
+import app.slashw.music.playback.queues.LocalAlbumRadio
+import app.slashw.music.ui.component.AlbumGradient
+import app.slashw.music.ui.component.ExpandableText
+import app.slashw.music.ui.component.IconButton
+import app.slashw.music.ui.component.TopBarBackButton
+import app.slashw.music.ui.component.TopBarIconButton
+import app.slashw.music.ui.component.LinkSegment
+import app.slashw.music.ui.component.LocalMenuState
+import app.slashw.music.ui.component.NavigationTitle
+import app.slashw.music.ui.component.SongListItem
+import app.slashw.music.ui.component.YouTubeGridItem
+import app.slashw.music.ui.menu.AlbumMenu
+import app.slashw.music.ui.menu.SelectionSongMenu
+import app.slashw.music.ui.menu.SongMenu
+import app.slashw.music.ui.menu.YouTubeAlbumMenu
+import app.slashw.music.ui.utils.backToMain
+import app.slashw.music.ui.utils.fadingEdge
+import app.slashw.music.ui.player.CanvasArtworkPlayer
+import app.slashw.music.utils.listItemShape
+import app.slashw.music.utils.rememberPreference
+import app.slashw.music.viewmodels.AlbumViewModel
 
 @Composable
 fun AlbumScreen(
@@ -155,7 +155,7 @@ fun AlbumScreen(
     val descriptionRuns by viewModel.descriptionRuns.collectAsState()
     val hideExplicit by rememberPreference(key = HideExplicitKey, defaultValue = false)
     val dataSaverEnabled by rememberPreference(
-        key = pushkar.chorus.music.constants.DataSaverEnabledKey,
+        key = app.slashw.music.constants.DataSaverEnabledKey,
         defaultValue = false
     )
     val hideVideoSongsPref by rememberPreference(key = HideVideoSongsKey, defaultValue = false)

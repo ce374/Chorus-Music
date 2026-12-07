@@ -1,4 +1,4 @@
-﻿package pushkar.chorus.music.utils.cipher
+﻿package app.slashw.music.utils.cipher
 
 import android.content.Context
 import android.util.Base64

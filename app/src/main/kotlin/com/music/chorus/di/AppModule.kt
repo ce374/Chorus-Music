@@ -1,4 +1,4 @@
-package pushkar.chorus.music.di
+package app.slashw.music.di
 
 import android.content.Context
 import androidx.media3.database.DatabaseProvider
@@ -7,11 +7,11 @@ import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
 import androidx.media3.datasource.cache.NoOpCacheEvictor
 import androidx.media3.datasource.cache.SimpleCache
 import androidx.room.Room
-import pushkar.chorus.music.constants.MaxSongCacheSizeKey
-import pushkar.chorus.music.db.InternalDatabase
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
+import app.slashw.music.constants.MaxSongCacheSizeKey
+import app.slashw.music.db.InternalDatabase
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -52,22 +52,22 @@ object AppModule {
     ): InternalDatabase = Room
         .databaseBuilder(context, InternalDatabase::class.java, InternalDatabase.DB_NAME)
         .addMigrations(
-            pushkar.chorus.music.db.MIGRATION_1_2,
-            pushkar.chorus.music.db.MIGRATION_21_24,
-            pushkar.chorus.music.db.MIGRATION_22_24,
-            pushkar.chorus.music.db.MIGRATION_24_25,
-            pushkar.chorus.music.db.MIGRATION_27_28,
-            pushkar.chorus.music.db.MIGRATION_28_29,
-            pushkar.chorus.music.db.MIGRATION_29_30,
-            pushkar.chorus.music.db.MIGRATION_31_32,
-            pushkar.chorus.music.db.MIGRATION_36_37,
-            pushkar.chorus.music.db.MIGRATION_37_38,
-            pushkar.chorus.music.db.MIGRATION_38_39,
-            pushkar.chorus.music.db.MIGRATION_39_40,
-            pushkar.chorus.music.db.MIGRATION_40_41,
-            pushkar.chorus.music.db.MIGRATION_41_42,
-            pushkar.chorus.music.db.MIGRATION_42_43,
-            pushkar.chorus.music.db.MIGRATION_43_44,
+            app.slashw.music.db.MIGRATION_1_2,
+            app.slashw.music.db.MIGRATION_21_24,
+            app.slashw.music.db.MIGRATION_22_24,
+            app.slashw.music.db.MIGRATION_24_25,
+            app.slashw.music.db.MIGRATION_27_28,
+            app.slashw.music.db.MIGRATION_28_29,
+            app.slashw.music.db.MIGRATION_29_30,
+            app.slashw.music.db.MIGRATION_31_32,
+            app.slashw.music.db.MIGRATION_36_37,
+            app.slashw.music.db.MIGRATION_37_38,
+            app.slashw.music.db.MIGRATION_38_39,
+            app.slashw.music.db.MIGRATION_39_40,
+            app.slashw.music.db.MIGRATION_40_41,
+            app.slashw.music.db.MIGRATION_41_42,
+            app.slashw.music.db.MIGRATION_42_43,
+            app.slashw.music.db.MIGRATION_43_44,
         )
         .setJournalMode(androidx.room.RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
         .setTransactionExecutor(java.util.concurrent.Executors.newFixedThreadPool(4))

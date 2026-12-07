@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 fun String.resize(
     width: Int? = null,

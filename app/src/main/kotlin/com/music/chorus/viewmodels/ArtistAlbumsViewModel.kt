@@ -1,9 +1,9 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import pushkar.chorus.music.db.MusicDatabase
+import app.slashw.music.db.MusicDatabase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.stateIn

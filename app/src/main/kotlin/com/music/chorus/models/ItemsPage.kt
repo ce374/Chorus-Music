@@ -1,4 +1,4 @@
-package pushkar.chorus.music.models
+package app.slashw.music.models
 
 import com.music.innertube.models.YTItem
 

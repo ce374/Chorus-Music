@@ -1,10 +1,10 @@
-package pushkar.chorus.music.lyrics
+package app.slashw.music.lyrics
 
 import android.content.Context
 import com.music.lrclib.LrcLib
-import pushkar.chorus.music.constants.EnableLrcLibKey
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
+import app.slashw.music.constants.EnableLrcLibKey
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
 
 object LrcLibLyricsProvider : LyricsProvider {
     override val name = "LrcLib"

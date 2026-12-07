@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,7 +14,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import pushkar.chorus.music.ui.component.ChorusSlider
+import app.slashw.music.ui.component.ChorusSlider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
@@ -35,9 +35,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.R
-import pushkar.chorus.music.db.entities.SongEntity
+import app.slashw.music.LocalDatabase
+import app.slashw.music.R
+import app.slashw.music.db.entities.SongEntity
 import kotlinx.coroutines.FlowPreview
 
 @OptIn(FlowPreview::class)

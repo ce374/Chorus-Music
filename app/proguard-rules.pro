@@ -1,16 +1,16 @@
--keepclassmembers class pushkar.chorus.music.utils.sabr.EjsNTransformSolver$SolverWebView {
+-keepclassmembers class app.slashw.music.utils.sabr.EjsNTransformSolver$SolverWebView {
     @android.webkit.JavascriptInterface public *;
 }
--keepclassmembers class pushkar.chorus.music.utils.cipher.CipherWebView {
+-keepclassmembers class app.slashw.music.utils.cipher.CipherWebView {
     @android.webkit.JavascriptInterface public *;
 }
--keepclassmembers class pushkar.chorus.music.utils.potoken.PoTokenWebView {
+-keepclassmembers class app.slashw.music.utils.potoken.PoTokenWebView {
     @android.webkit.JavascriptInterface public *;
 }
 
--keep class pushkar.chorus.music.utils.cipher.** { *; }
--keep class pushkar.chorus.music.utils.sabr.** { *; }
--keep class pushkar.chorus.music.utils.potoken.** { *; }
+-keep class app.slashw.music.utils.cipher.** { *; }
+-keep class app.slashw.music.utils.sabr.** { *; }
+-keep class app.slashw.music.utils.potoken.** { *; }
 -keepclassmembers class * {
     void resume(...);
     void resumeWithException(...);
@@ -78,11 +78,11 @@
 
 -keep class com.atilika.kuromoji.** { *; }
 
--keep class pushkar.chorus.music.models.PersistQueue { *; }
--keep class pushkar.chorus.music.models.PersistPlayerState { *; }
--keep class pushkar.chorus.music.models.QueueData { *; }
--keep class pushkar.chorus.music.models.QueueType { *; }
--keep class pushkar.chorus.music.playback.queues.** { *; }
+-keep class app.slashw.music.models.PersistQueue { *; }
+-keep class app.slashw.music.models.PersistPlayerState { *; }
+-keep class app.slashw.music.models.QueueData { *; }
+-keep class app.slashw.music.models.QueueType { *; }
+-keep class app.slashw.music.playback.queues.** { *; }
 
 -keepclassmembers class * implements java.io.Serializable {
     private void writeObject(java.io.ObjectOutputStream);
@@ -92,7 +92,7 @@
 -dontwarn com.yalantis.ucrop**
 -keep class com.yalantis.ucrop** { *; }
 -keep interface com.yalantis.ucrop** { *; }
--keep class pushkar.chorus.music.cast.** { *; }
+-keep class app.slashw.music.cast.** { *; }
 -keep class com.google.android.gms.cast.** { *; }
 -keep class androidx.mediarouter.** { *; }
 

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
 fun <T> tryOrNull(block: () -> T): T? =
     try {

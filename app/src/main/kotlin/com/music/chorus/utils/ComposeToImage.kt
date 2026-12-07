@@ -1,4 +1,4 @@
-package pushkar.chorus.music.utils
+package app.slashw.music.utils
 
 import android.content.ContentValues
 import android.content.Context
@@ -27,8 +27,8 @@ import coil3.ImageLoader
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.toBitmap
-import pushkar.chorus.music.R
-import pushkar.chorus.music.ui.component.LyricsBackgroundStyle
+import app.slashw.music.R
+import app.slashw.music.ui.component.LyricsBackgroundStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

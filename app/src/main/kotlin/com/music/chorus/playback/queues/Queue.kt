@@ -1,8 +1,8 @@
-package pushkar.chorus.music.playback.queues
+package app.slashw.music.playback.queues
 
 import androidx.media3.common.MediaItem
-import pushkar.chorus.music.extensions.metadata
-import pushkar.chorus.music.models.MediaMetadata
+import app.slashw.music.extensions.metadata
+import app.slashw.music.models.MediaMetadata
 
 interface Queue {
     val preloadItem: MediaMetadata?

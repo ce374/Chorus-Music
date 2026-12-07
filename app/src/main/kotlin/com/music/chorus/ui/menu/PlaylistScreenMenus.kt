@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import android.content.Context
 import android.content.Intent
@@ -12,11 +12,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.media3.exoplayer.offline.Download
-import pushkar.chorus.music.R
-import pushkar.chorus.music.db.entities.Playlist
-import pushkar.chorus.music.db.entities.PlaylistSong
-import pushkar.chorus.music.ui.component.Material3MenuGroup
-import pushkar.chorus.music.ui.component.Material3MenuItemData
+import app.slashw.music.R
+import app.slashw.music.db.entities.Playlist
+import app.slashw.music.db.entities.PlaylistSong
+import app.slashw.music.ui.component.Material3MenuGroup
+import app.slashw.music.ui.component.Material3MenuItemData
 
 @Composable
 fun LocalPlaylistMenu(

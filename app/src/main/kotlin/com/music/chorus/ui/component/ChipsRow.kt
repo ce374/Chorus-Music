@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.animateContentSize
@@ -53,8 +53,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.R
-import pushkar.chorus.music.ui.screens.OptionStats
+import app.slashw.music.R
+import app.slashw.music.ui.screens.OptionStats
 
 @Composable
 fun <E> ChipsRow(

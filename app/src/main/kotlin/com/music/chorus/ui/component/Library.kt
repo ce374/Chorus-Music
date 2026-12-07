@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -10,14 +10,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.navigation.NavController
 import com.music.innertube.models.PlaylistItem
 import com.music.innertube.models.WatchEndpoint
-import pushkar.chorus.music.R
-import pushkar.chorus.music.db.entities.Album
-import pushkar.chorus.music.db.entities.Artist
-import pushkar.chorus.music.db.entities.Playlist
-import pushkar.chorus.music.ui.menu.AlbumMenu
-import pushkar.chorus.music.ui.menu.ArtistMenu
-import pushkar.chorus.music.ui.menu.PlaylistMenu
-import pushkar.chorus.music.ui.menu.YouTubePlaylistMenu
+import app.slashw.music.R
+import app.slashw.music.db.entities.Album
+import app.slashw.music.db.entities.Artist
+import app.slashw.music.db.entities.Playlist
+import app.slashw.music.ui.menu.AlbumMenu
+import app.slashw.music.ui.menu.ArtistMenu
+import app.slashw.music.ui.menu.PlaylistMenu
+import app.slashw.music.ui.menu.YouTubePlaylistMenu
 import kotlinx.coroutines.CoroutineScope
 
 @Composable

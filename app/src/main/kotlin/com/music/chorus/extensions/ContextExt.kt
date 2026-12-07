@@ -1,13 +1,13 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import com.music.innertube.utils.parseCookieString
-import pushkar.chorus.music.constants.InnerTubeCookieKey
-import pushkar.chorus.music.constants.YtmSyncKey
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
+import app.slashw.music.constants.InnerTubeCookieKey
+import app.slashw.music.constants.YtmSyncKey
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
 import kotlinx.coroutines.runBlocking
 
 fun Context.isSyncEnabled(): Boolean {

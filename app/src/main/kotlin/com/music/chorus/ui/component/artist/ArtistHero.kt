@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component.artist
+package app.slashw.music.ui.component.artist
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -45,10 +45,10 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import pushkar.chorus.music.R
-import pushkar.chorus.music.artistvideo.ArtistVideo
-import pushkar.chorus.music.ui.utils.resize
-import pushkar.chorus.music.utils.rememberPreference
+import app.slashw.music.R
+import app.slashw.music.artistvideo.ArtistVideo
+import app.slashw.music.ui.utils.resize
+import app.slashw.music.utils.rememberPreference
 
 @Composable
 fun ArtistHero(

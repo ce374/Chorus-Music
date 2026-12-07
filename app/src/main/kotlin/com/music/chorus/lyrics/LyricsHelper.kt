@@ -1,16 +1,16 @@
-package pushkar.chorus.music.lyrics
+package app.slashw.music.lyrics
 
 import android.content.Context
 import android.util.LruCache
-import pushkar.chorus.music.constants.LyricsProviderOrderKey
-import pushkar.chorus.music.constants.PreferredLyricsProvider
-import pushkar.chorus.music.constants.PreferredLyricsProviderKey
-import pushkar.chorus.music.db.entities.LyricsEntity.Companion.LYRICS_NOT_FOUND
-import pushkar.chorus.music.extensions.toEnum
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.utils.NetworkConnectivityObserver
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.constants.LyricsProviderOrderKey
+import app.slashw.music.constants.PreferredLyricsProvider
+import app.slashw.music.constants.PreferredLyricsProviderKey
+import app.slashw.music.db.entities.LyricsEntity.Companion.LYRICS_NOT_FOUND
+import app.slashw.music.extensions.toEnum
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.utils.NetworkConnectivityObserver
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.reportException
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -40,7 +40,7 @@ constructor(
         }
 
         val preferredEnum = preferences[PreferredLyricsProviderKey]
-            .toEnum(PreferredLyricsProvider.YOULYPLUS)
+            .toEnum(PreferredLyricsProvider.LRCLIB)
         val preferredName = LyricsProviderRegistry.getProviderNameForEnum(preferredEnum)
         val defaultOrder = LyricsProviderRegistry.getDefaultProviderOrder()
         val migratedOrder = listOf(preferredName) + defaultOrder.filter { it != preferredName }
@@ -118,7 +118,7 @@ constructor(
             val completed = hashSetOf<Int>()
             var inFlight = 0
 
-            val cleanTitle = pushkar.chorus.music.lyrics.LyricsUtils.cleanSongTitleForLyrics(mediaMetadata.title)
+            val cleanTitle = app.slashw.music.lyrics.LyricsUtils.cleanSongTitleForLyrics(mediaMetadata.title)
             val artistName = mediaMetadata.artists.joinToString { it.name }
 
             fun fillWindow() {
@@ -159,7 +159,7 @@ constructor(
                     result.getOrNull()?.takeIf {
                         it.isNotBlank() && it != LYRICS_NOT_FOUND &&
                                 provider.isEnabled(context) &&
-                                pushkar.chorus.music.lyrics.LyricsUtils.isValidLyrics(it, cleanTitle)
+                                app.slashw.music.lyrics.LyricsUtils.isValidLyrics(it, cleanTitle)
                     }?.let { validLyrics ->
                         policy.consider(provider.name, index, validLyrics)
                     }?.let { upgraded ->
@@ -216,7 +216,7 @@ constructor(
             return
         }
 
-        val cleanTitle = pushkar.chorus.music.lyrics.LyricsUtils.cleanSongTitleForLyrics(songTitle)
+        val cleanTitle = app.slashw.music.lyrics.LyricsUtils.cleanSongTitleForLyrics(songTitle)
         val isNetworkAvailable = try {
             networkConnectivity.isCurrentlyConnected()
         } catch (e: Exception) {
@@ -234,7 +234,7 @@ constructor(
                     try {
                         withTimeoutOrNull(10_000) {
                             provider.getAllLyrics(mediaId, cleanTitle, songArtists, duration, album) { lyrics ->
-                                if (lyrics != LYRICS_NOT_FOUND && lyrics.isNotBlank() && pushkar.chorus.music.lyrics.LyricsUtils.isValidLyrics(
+                                if (lyrics != LYRICS_NOT_FOUND && lyrics.isNotBlank() && app.slashw.music.lyrics.LyricsUtils.isValidLyrics(
                                         lyrics,
                                         cleanTitle
                                     )

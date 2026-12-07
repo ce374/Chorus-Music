@@ -1,4 +1,4 @@
-package pushkar.chorus.music.playback
+package app.slashw.music.playback
 
 import android.net.Uri
 import androidx.media3.common.C

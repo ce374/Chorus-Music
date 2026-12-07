@@ -1,4 +1,4 @@
-package pushkar.chorus.music.utils.cipher
+package app.slashw.music.utils.cipher
 
 import org.json.JSONException
 import org.json.JSONObject

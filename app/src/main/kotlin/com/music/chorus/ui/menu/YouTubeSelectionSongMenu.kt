@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
@@ -33,18 +33,18 @@ import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalDownloadUtil
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.LocalSyncUtils
-import pushkar.chorus.music.R
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.playback.ExoDownloadService
-import pushkar.chorus.music.playback.queues.ListQueue
-import pushkar.chorus.music.ui.component.DefaultDialog
-import pushkar.chorus.music.ui.component.Material3MenuGroup
-import pushkar.chorus.music.ui.component.Material3MenuItemData
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalDownloadUtil
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.LocalSyncUtils
+import app.slashw.music.R
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.playback.ExoDownloadService
+import app.slashw.music.playback.queues.ListQueue
+import app.slashw.music.ui.component.DefaultDialog
+import app.slashw.music.ui.component.Material3MenuGroup
+import app.slashw.music.ui.component.Material3MenuItemData
 import kotlinx.coroutines.launch
 import java.time.LocalDateTime
 
@@ -119,8 +119,8 @@ fun YouTubeSelectionSongMenu(
             songSelection.map { song ->
 
                 val metadata = song.toMediaMetadata()
-                pushkar.chorus.music.db.entities.Song(
-                    song = pushkar.chorus.music.db.entities.SongEntity(
+                app.slashw.music.db.entities.Song(
+                    song = app.slashw.music.db.entities.SongEntity(
                         id = metadata.id,
                         title = metadata.title,
                         duration = metadata.duration,
@@ -135,13 +135,13 @@ fun YouTubeSelectionSongMenu(
                         libraryRemoveToken = metadata.libraryRemoveToken
                     ),
                     artists = metadata.artists.map { artist ->
-                        pushkar.chorus.music.db.entities.ArtistEntity(
+                        app.slashw.music.db.entities.ArtistEntity(
                             id = artist.id ?: "",
                             name = artist.name
                         )
                     },
                     album = metadata.album?.let { album ->
-                        pushkar.chorus.music.db.entities.AlbumEntity(
+                        app.slashw.music.db.entities.AlbumEntity(
                             id = album.id,
                             title = album.title,
                             thumbnailUrl = metadata.thumbnailUrl,
@@ -399,7 +399,7 @@ fun YouTubeSelectionSongMenu(
 
                                         insert(metadata)
 
-                                        val songEntity = pushkar.chorus.music.db.entities.SongEntity(
+                                        val songEntity = app.slashw.music.db.entities.SongEntity(
                                             id = metadata.id,
                                             title = metadata.title,
                                             duration = metadata.duration,

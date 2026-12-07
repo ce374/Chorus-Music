@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.screens.library
+package app.slashw.music.ui.screens.library
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -9,11 +9,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.ChipSortTypeKey
-import pushkar.chorus.music.constants.LibraryFilter
-import pushkar.chorus.music.ui.component.ChipsRow
-import pushkar.chorus.music.utils.rememberEnumPreference
+import app.slashw.music.R
+import app.slashw.music.constants.ChipSortTypeKey
+import app.slashw.music.constants.LibraryFilter
+import app.slashw.music.ui.component.ChipsRow
+import app.slashw.music.utils.rememberEnumPreference
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -41,12 +41,12 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.constants.FloatingToolbarBottomPadding
-import pushkar.chorus.music.constants.MiniPlayerBottomSpacing
-import pushkar.chorus.music.constants.MiniPlayerHeight
-import pushkar.chorus.music.constants.NavigationBarHeight
-import pushkar.chorus.music.ui.component.TextFieldDialog
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.constants.FloatingToolbarBottomPadding
+import app.slashw.music.constants.MiniPlayerBottomSpacing
+import app.slashw.music.constants.MiniPlayerHeight
+import app.slashw.music.constants.NavigationBarHeight
+import app.slashw.music.ui.component.TextFieldDialog
 
 @Composable
 fun LibraryScreen(navController: NavController) {
@@ -186,7 +186,7 @@ fun LibraryScreen(navController: NavController) {
 
     if (showYoutubeImportDialog) {
         var url by remember { mutableStateOf(TextFieldValue("")) }
-        pushkar.chorus.music.ui.component.TextFieldDialog(
+        app.slashw.music.ui.component.TextFieldDialog(
             icon = { Icon(painter = painterResource(R.drawable.link), contentDescription = null) },
             title = {
                 Column {
@@ -215,7 +215,7 @@ fun LibraryScreen(navController: NavController) {
     }
 
     if (showCreatePlaylistDialog) {
-        pushkar.chorus.music.ui.component.CreatePlaylistDialog(
+        app.slashw.music.ui.component.CreatePlaylistDialog(
             onDismiss = { showCreatePlaylistDialog = false },
             initialTextFieldValue = null,
             allowSyncing = true,

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.playback
+package app.slashw.music.playback
 
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
@@ -40,7 +40,7 @@ class CastConnectionHandler(
     fun initialize(): Boolean = false
     fun disconnect() {}
     fun loadCurrentMedia() {}
-    fun loadMedia(metadata: pushkar.chorus.music.models.MediaMetadata) {}
+    fun loadMedia(metadata: app.slashw.music.models.MediaMetadata) {}
     fun play() {}
     fun pause() {}
     fun seekTo(position: Long) {}

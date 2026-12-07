@@ -1,4 +1,4 @@
-package pushkar.chorus.music.constants
+package app.slashw.music.constants
 
 import android.os.Bundle
 import androidx.media3.session.SessionCommand

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -25,17 +25,17 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.music.innertube.models.ArtistItem
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.db.entities.SpeedDialItem
-import pushkar.chorus.music.db.entities.ArtistEntity
-import pushkar.chorus.music.playback.queues.YouTubeQueue
-import pushkar.chorus.music.ui.component.Material3MenuGroup
-import pushkar.chorus.music.ui.component.Material3MenuItemData
-import pushkar.chorus.music.ui.component.NewAction
-import pushkar.chorus.music.ui.component.NewActionGrid
-import pushkar.chorus.music.ui.component.YouTubeListItem
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.db.entities.SpeedDialItem
+import app.slashw.music.db.entities.ArtistEntity
+import app.slashw.music.playback.queues.YouTubeQueue
+import app.slashw.music.ui.component.Material3MenuGroup
+import app.slashw.music.ui.component.Material3MenuItemData
+import app.slashw.music.ui.component.NewAction
+import app.slashw.music.ui.component.NewActionGrid
+import app.slashw.music.ui.component.YouTubeListItem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.rememberCoroutineScope

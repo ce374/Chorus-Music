@@ -1,4 +1,4 @@
-package pushkar.chorus.music.lyrics.musixmatch
+package app.slashw.music.lyrics.musixmatch
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName

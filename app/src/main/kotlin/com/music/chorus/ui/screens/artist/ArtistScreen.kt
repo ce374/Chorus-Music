@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.screens.artist
+package app.slashw.music.ui.screens.artist
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -91,61 +91,61 @@ import com.music.innertube.models.ArtistItem
 import com.music.innertube.models.PlaylistItem
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.AppBarHeight
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.constants.ShowArtistDescriptionKey
-import pushkar.chorus.music.constants.ShowArtistSubscriberCountKey
-import pushkar.chorus.music.constants.ShowMonthlyListenersKey
-import pushkar.chorus.music.db.entities.ArtistEntity
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.playback.queues.ListQueue
-import pushkar.chorus.music.playback.queues.YouTubeQueue
-import pushkar.chorus.music.ui.component.AlbumGridItem
-import pushkar.chorus.music.ui.component.ExpandableText
-import pushkar.chorus.music.ui.component.HideOnScrollFAB
-import pushkar.chorus.music.ui.component.IconButton
-import pushkar.chorus.music.ui.component.LinkSegment
-import pushkar.chorus.music.ui.component.LocalMenuState
-import pushkar.chorus.music.ui.component.NavigationTitle
-import pushkar.chorus.music.ui.component.SongListItem
-import pushkar.chorus.music.ui.component.YouTubeGridItem
-import pushkar.chorus.music.ui.component.YouTubeListItem
-import pushkar.chorus.music.ui.component.shimmer.ButtonPlaceholder
-import pushkar.chorus.music.ui.component.shimmer.ListItemPlaceHolder
-import pushkar.chorus.music.ui.component.shimmer.ShimmerHost
-import pushkar.chorus.music.ui.component.shimmer.TextPlaceholder
-import pushkar.chorus.music.ui.component.TopBarBackButton
-import pushkar.chorus.music.ui.component.TopBarIconButton
-import pushkar.chorus.music.ui.menu.AlbumMenu
-import pushkar.chorus.music.ui.menu.SongMenu
-import pushkar.chorus.music.ui.menu.YouTubeAlbumMenu
-import pushkar.chorus.music.ui.menu.YouTubeArtistMenu
-import pushkar.chorus.music.ui.menu.YouTubePlaylistMenu
-import pushkar.chorus.music.ui.menu.YouTubeSongMenu
-import pushkar.chorus.music.ui.utils.backToMain
-import pushkar.chorus.music.ui.utils.fadingEdge
-import pushkar.chorus.music.ui.utils.isScrollingUp
-import pushkar.chorus.music.ui.utils.resize
-import pushkar.chorus.music.utils.listItemShape
-import pushkar.chorus.music.utils.rememberPreference
-import pushkar.chorus.music.viewmodels.ArtistViewModel
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.AppBarHeight
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.constants.ShowArtistDescriptionKey
+import app.slashw.music.constants.ShowArtistSubscriberCountKey
+import app.slashw.music.constants.ShowMonthlyListenersKey
+import app.slashw.music.db.entities.ArtistEntity
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.playback.queues.ListQueue
+import app.slashw.music.playback.queues.YouTubeQueue
+import app.slashw.music.ui.component.AlbumGridItem
+import app.slashw.music.ui.component.ExpandableText
+import app.slashw.music.ui.component.HideOnScrollFAB
+import app.slashw.music.ui.component.IconButton
+import app.slashw.music.ui.component.LinkSegment
+import app.slashw.music.ui.component.LocalMenuState
+import app.slashw.music.ui.component.NavigationTitle
+import app.slashw.music.ui.component.SongListItem
+import app.slashw.music.ui.component.YouTubeGridItem
+import app.slashw.music.ui.component.YouTubeListItem
+import app.slashw.music.ui.component.shimmer.ButtonPlaceholder
+import app.slashw.music.ui.component.shimmer.ListItemPlaceHolder
+import app.slashw.music.ui.component.shimmer.ShimmerHost
+import app.slashw.music.ui.component.shimmer.TextPlaceholder
+import app.slashw.music.ui.component.TopBarBackButton
+import app.slashw.music.ui.component.TopBarIconButton
+import app.slashw.music.ui.menu.AlbumMenu
+import app.slashw.music.ui.menu.SongMenu
+import app.slashw.music.ui.menu.YouTubeAlbumMenu
+import app.slashw.music.ui.menu.YouTubeArtistMenu
+import app.slashw.music.ui.menu.YouTubePlaylistMenu
+import app.slashw.music.ui.menu.YouTubeSongMenu
+import app.slashw.music.ui.utils.backToMain
+import app.slashw.music.ui.utils.fadingEdge
+import app.slashw.music.ui.utils.isScrollingUp
+import app.slashw.music.ui.utils.resize
+import app.slashw.music.utils.listItemShape
+import app.slashw.music.utils.rememberPreference
+import app.slashw.music.viewmodels.ArtistViewModel
 import com.valentinilk.shimmer.shimmer
-import pushkar.chorus.music.artistvideo.ArtistVideo
-import pushkar.chorus.music.constants.ShowArtistVideoKey
-import pushkar.chorus.music.constants.ShowArtistBackgroundVideoKey
+import app.slashw.music.artistvideo.ArtistVideo
+import app.slashw.music.constants.ShowArtistVideoKey
+import app.slashw.music.constants.ShowArtistBackgroundVideoKey
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonDefaults
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import pushkar.chorus.music.canvas.AppleMusicArtistBackgroundProvider
-import pushkar.chorus.music.ui.component.artist.ArtistHero
+import app.slashw.music.canvas.AppleMusicArtistBackgroundProvider
+import app.slashw.music.ui.component.artist.ArtistHero
 
 @Composable
 fun ArtistScreen(
@@ -173,7 +173,7 @@ fun ArtistScreen(
     val showArtistSubscriberCount by rememberPreference(key = ShowArtistSubscriberCountKey, defaultValue = true)
     val showMonthlyListeners by rememberPreference(key = ShowMonthlyListenersKey, defaultValue = true)
     val dataSaverEnabled by rememberPreference(
-        key = pushkar.chorus.music.constants.DataSaverEnabledKey,
+        key = app.slashw.music.constants.DataSaverEnabledKey,
         defaultValue = false
     )
     val showArtistVideoPref by rememberPreference(key = ShowArtistVideoKey, defaultValue = true)
@@ -426,7 +426,7 @@ fun ArtistScreen(
                                 } else {
                                     artistPage?.artist?.let {
                                         insert(
-                                            pushkar.chorus.music.db.entities.ArtistEntity(
+                                            app.slashw.music.db.entities.ArtistEntity(
                                                 id = it.id,
                                                 name = it.title,
                                                 channelId = it.channelId,
@@ -824,7 +824,7 @@ fun ArtistScreen(
                         menuState.show {
                             if (showLocal) {
                                 libraryArtist?.let { la ->
-                                    pushkar.chorus.music.ui.menu.ArtistMenu(
+                                    app.slashw.music.ui.menu.ArtistMenu(
                                         originalArtist = la,
                                         coroutineScope = coroutineScope,
                                         onDismiss = menuState::dismiss

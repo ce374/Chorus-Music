@@ -1,7 +1,7 @@
-package pushkar.chorus.music.playback.queues
+package app.slashw.music.playback.queues
 
 import androidx.media3.common.MediaItem
-import pushkar.chorus.music.models.MediaMetadata
+import app.slashw.music.models.MediaMetadata
 
 class ListQueue(
     val title: String? = null,

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -15,8 +15,8 @@ import androidx.compose.ui.unit.dp
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
-import pushkar.chorus.music.R
-import pushkar.chorus.music.utils.makeTimeString
+import app.slashw.music.R
+import app.slashw.music.utils.makeTimeString
 import kotlinx.coroutines.delay
 
 @Composable

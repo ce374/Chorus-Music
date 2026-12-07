@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import android.graphics.BlurMaskFilter
 import androidx.compose.animation.core.animateFloatAsState
@@ -47,12 +47,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.constants.AppleMusicLyricsBlurKey
-import pushkar.chorus.music.constants.LyricsRomanizeAsMainKey
-import pushkar.chorus.music.lyrics.LyricsEntry
-import pushkar.chorus.music.ui.screens.settings.LyricsPosition
-import pushkar.chorus.music.utils.rememberPreference
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.constants.AppleMusicLyricsBlurKey
+import app.slashw.music.constants.LyricsRomanizeAsMainKey
+import app.slashw.music.lyrics.LyricsEntry
+import app.slashw.music.ui.screens.settings.LyricsPosition
+import app.slashw.music.utils.rememberPreference
 import kotlinx.coroutines.isActive
 import kotlin.math.PI
 import kotlin.math.cos

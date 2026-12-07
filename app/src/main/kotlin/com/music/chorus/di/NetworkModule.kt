@@ -1,7 +1,7 @@
-package pushkar.chorus.music.di
+package app.slashw.music.di
 
 import android.content.Context
-import pushkar.chorus.music.utils.NetworkConnectivityObserver
+import app.slashw.music.utils.NetworkConnectivityObserver
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

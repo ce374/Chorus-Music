@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -33,8 +33,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
-import pushkar.chorus.music.R
-import pushkar.chorus.music.ui.utils.backToMain
+import app.slashw.music.R
+import app.slashw.music.ui.utils.backToMain
 
 @Composable
 fun ResizableIconButton(

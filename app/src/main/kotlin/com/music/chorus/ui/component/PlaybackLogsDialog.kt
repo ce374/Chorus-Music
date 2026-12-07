@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
@@ -31,9 +31,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import pushkar.chorus.music.R
-import pushkar.chorus.music.utils.PlaybackLogEntry
-import pushkar.chorus.music.utils.PlaybackLogLevel
+import app.slashw.music.R
+import app.slashw.music.utils.PlaybackLogEntry
+import app.slashw.music.utils.PlaybackLogLevel
 
 @Composable
 fun PlaybackLogsDialog(

@@ -1,10 +1,8 @@
-package pushkar.chorus.music.utils
+package app.slashw.music.utils
 
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.util.Log
-import pushkar.chorus.music.utils.PlaybackLogManager
-import pushkar.chorus.music.utils.PlaybackLogLevel
 import androidx.media3.common.PlaybackException
 import com.music.innertube.NewPipeExtractor
 import com.music.innertube.YouTube
@@ -18,17 +16,17 @@ import com.music.innertube.models.YouTubeClient.Companion.VISIONOS
 import com.music.innertube.models.YouTubeClient.Companion.WEB_CREATOR
 import com.music.innertube.models.YouTubeClient.Companion.WEB_REMIX
 import com.music.innertube.models.response.PlayerResponse
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.utils.reportException
 
-import pushkar.chorus.music.constants.AudioQuality
+import app.slashw.music.constants.AudioQuality
 import kotlinx.coroutines.flow.first
-import pushkar.chorus.music.utils.cipher.CipherDeobfuscator
-import pushkar.chorus.music.utils.YTPlayerUtils.MAIN_CLIENT
-import pushkar.chorus.music.utils.YTPlayerUtils.STREAM_FALLBACK_CLIENTS
-import pushkar.chorus.music.utils.YTPlayerUtils.validateStatus
-import pushkar.chorus.music.utils.potoken.PoTokenGenerator
-import pushkar.chorus.music.utils.potoken.PoTokenResult
-import pushkar.chorus.music.utils.sabr.EjsNTransformSolver
+import app.slashw.music.utils.cipher.CipherDeobfuscator
+import app.slashw.music.utils.YTPlayerUtils.MAIN_CLIENT
+import app.slashw.music.utils.YTPlayerUtils.STREAM_FALLBACK_CLIENTS
+import app.slashw.music.utils.YTPlayerUtils.validateStatus
+import app.slashw.music.utils.potoken.PoTokenGenerator
+import app.slashw.music.utils.potoken.PoTokenResult
+import app.slashw.music.utils.sabr.EjsNTransformSolver
 import okhttp3.OkHttpClient
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
@@ -141,7 +139,6 @@ object YTPlayerUtils {
     ): Result<PlaybackData> = runCatching {
         val fx = Fix403.nextId("res")
         Timber.tag(TAG).d("=== PLAYER RESPONSE FOR PLAYBACK ===")
-        PlaybackLogManager.log(PlaybackLogLevel.INFO, "Fetching player response", "VideoId: $videoId")
         Timber.tag(TAG).d("videoId: $videoId")
         Timber.tag(TAG).d("playlistId: $playlistId")
         Timber.tag(TAG).d("audioQuality: $audioQuality")
@@ -242,16 +239,6 @@ object YTPlayerUtils {
         Fix403.i(fx, "mainClient.response", describeResponse(MAIN_CLIENT, mainPlayerResponse))
 
         if (isUploadedTrack || playlistId?.contains("MLPT") == true) {
-            println("[PLAYBACK_DEBUG] Main player response status: ${mainPlayerResponse.playabilityStatus.status}")
-            PlaybackLogManager.log(
-                PlaybackLogLevel.DEBUG,
-                "Status: ${mainPlayerResponse.playabilityStatus.status}",
-                "Reason: ${mainPlayerResponse.playabilityStatus.reason}"
-            )
-            println("[PLAYBACK_DEBUG] Playability reason: ${mainPlayerResponse.playabilityStatus.reason}")
-            println("[PLAYBACK_DEBUG] Video details: title=${mainPlayerResponse.videoDetails?.title}, videoId=${mainPlayerResponse.videoDetails?.videoId}")
-            println("[PLAYBACK_DEBUG] Streaming data null? ${mainPlayerResponse.streamingData == null}")
-            println("[PLAYBACK_DEBUG] Adaptive formats count: ${mainPlayerResponse.streamingData?.adaptiveFormats?.size ?: 0}")
         }
 
         var usedAgeRestrictedClient: YouTubeClient? = null
@@ -508,7 +495,6 @@ object YTPlayerUtils {
                     if (isPrivatelyOwned) {
                         Timber.tag(logTag)
                             .d("Skipping validation for privately owned track: ${currentClient.clientName}")
-                        println("[PLAYBACK_DEBUG] Using stream without validation for PRIVATELY_OWNED_TRACK")
                     } else {
                         Timber.tag(logTag)
                             .d("Using last fallback client without validation: ${STREAM_FALLBACK_CLIENTS[clientIndex].clientName}")
@@ -569,7 +555,6 @@ object YTPlayerUtils {
         if (streamPlayerResponse == null) {
             Timber.tag(logTag).e("Bad stream player response - all clients failed")
             if (isUploadedTrack) {
-                println("[PLAYBACK_DEBUG] FAILURE: All clients failed for uploaded track videoId=$videoId")
             }
             logCascade("exhausted")
             Fix403.e(fx, "resolve.failed", Fix403.kv("videoId" to videoId, "why" to "badStreamPlayerResponse"))
@@ -579,7 +564,6 @@ object YTPlayerUtils {
             val errorReason = streamPlayerResponse.playabilityStatus.reason
             Timber.tag(logTag).e("Playability status not OK: $errorReason")
             if (isUploadedTrack) {
-                println("[PLAYBACK_DEBUG] FAILURE: Playability not OK for uploaded track - status=${streamPlayerResponse.playabilityStatus.status}, reason=$errorReason")
             }
             logCascade("exhausted")
             Fix403.e(
@@ -626,15 +610,6 @@ object YTPlayerUtils {
 
         Timber.tag(logTag)
             .d("Successfully obtained playback data with format: ${format.mimeType}, bitrate: ${format.bitrate}")
-        if (isUploadedTrack) {
-            println(
-                "[PLAYBACK_DEBUG] SUCCESS: Got playback data for uploaded track - format=${format.mimeType}, streamUrl=${
-                    streamUrl.take(
-                        100
-                    )
-                }..."
-            )
-        }
         PlaybackData(
             audioConfig,
             videoDetails,
@@ -644,7 +619,6 @@ object YTPlayerUtils {
             streamExpiresInSeconds,
         )
     }.onFailure { e ->
-        println("[PLAYBACK_DEBUG] EXCEPTION during playback for videoId=$videoId: ${e::class.simpleName}: ${e.message}")
         e.printStackTrace()
         Fix403.fail(
             Fix403.nextId("resolve-fail"), "resolve.exception", e,
@@ -679,6 +653,15 @@ object YTPlayerUtils {
             AudioQuality.OPUS -> {
                 formats.filter { it.mimeType.startsWith("audio/webm") }
                     .maxByOrNull { it.bitrate }
+                    ?: formats.maxByOrNull { it.bitrate }
+            }
+
+            AudioQuality.AAC -> {
+                // MP4/AAC audio so downloaded files carry proper container metadata
+                formats.filter { it.mimeType.startsWith("audio/mp4") }
+                    .maxByOrNull { it.bitrate }
+                    ?: formats.filter { it.mimeType.startsWith("audio/webm") }
+                        .maxByOrNull { it.bitrate }
                     ?: formats.maxByOrNull { it.bitrate }
             }
         }

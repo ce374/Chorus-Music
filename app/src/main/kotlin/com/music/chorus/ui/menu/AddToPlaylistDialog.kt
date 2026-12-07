@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import pushkar.chorus.music.utils.listItemShape
+import app.slashw.music.utils.listItemShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -39,23 +39,23 @@ import kotlinx.coroutines.withContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.music.innertube.YouTube
 import com.music.innertube.utils.parseCookieString
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.AddToPlaylistSortDescendingKey
-import pushkar.chorus.music.constants.AddToPlaylistSortTypeKey
-import pushkar.chorus.music.constants.InnerTubeCookieKey
-import pushkar.chorus.music.constants.ListThumbnailSize
-import pushkar.chorus.music.constants.PlaylistSortType
-import pushkar.chorus.music.db.entities.Playlist
-import pushkar.chorus.music.ui.component.CreatePlaylistDialog
-import pushkar.chorus.music.ui.component.DefaultDialog
-import pushkar.chorus.music.ui.component.ListDialog
-import pushkar.chorus.music.ui.component.ListItem
-import pushkar.chorus.music.ui.component.PlaylistListItem
-import pushkar.chorus.music.ui.component.SortHeader
-import pushkar.chorus.music.utils.rememberEnumPreference
-import pushkar.chorus.music.utils.rememberPreference
-import pushkar.chorus.music.viewmodels.PlaylistsViewModel
+import app.slashw.music.LocalDatabase
+import app.slashw.music.R
+import app.slashw.music.constants.AddToPlaylistSortDescendingKey
+import app.slashw.music.constants.AddToPlaylistSortTypeKey
+import app.slashw.music.constants.InnerTubeCookieKey
+import app.slashw.music.constants.ListThumbnailSize
+import app.slashw.music.constants.PlaylistSortType
+import app.slashw.music.db.entities.Playlist
+import app.slashw.music.ui.component.CreatePlaylistDialog
+import app.slashw.music.ui.component.DefaultDialog
+import app.slashw.music.ui.component.ListDialog
+import app.slashw.music.ui.component.ListItem
+import app.slashw.music.ui.component.PlaylistListItem
+import app.slashw.music.ui.component.SortHeader
+import app.slashw.music.utils.rememberEnumPreference
+import app.slashw.music.utils.rememberPreference
+import app.slashw.music.viewmodels.PlaylistsViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 

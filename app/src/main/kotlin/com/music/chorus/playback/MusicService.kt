@@ -1,6 +1,6 @@
 @file:Suppress("DEPRECATION")
 
-package pushkar.chorus.music.playback
+package app.slashw.music.playback
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -73,104 +73,96 @@ import com.google.common.util.concurrent.MoreExecutors
 import com.music.innertube.YouTube
 import com.music.innertube.models.SongItem
 import com.music.innertube.models.WatchEndpoint
-import pushkar.chorus.music.MainActivity
-import pushkar.chorus.music.R
-import pushkar.chorus.music.ui.screens.lockscreen.LockscreenActivity
-import pushkar.chorus.music.constants.AudioNormalizationKey
-import pushkar.chorus.music.constants.AudioOffload
-import pushkar.chorus.music.constants.AudioQualityKey
-import pushkar.chorus.music.constants.AutoLoadMoreKey
-import pushkar.chorus.music.constants.AutoSkipNextOnErrorKey
+import app.slashw.music.MainActivity
+import app.slashw.music.R
+import app.slashw.music.constants.AudioNormalizationKey
+import app.slashw.music.constants.AudioOffload
+import app.slashw.music.constants.AudioQualityKey
+import app.slashw.music.constants.AutoLoadMoreKey
+import app.slashw.music.constants.AutoSkipNextOnErrorKey
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import pushkar.chorus.music.constants.DiscordActivityNameKey
-import pushkar.chorus.music.constants.DiscordActivityTypeKey
-import pushkar.chorus.music.constants.DiscordTokenKey
-import pushkar.chorus.music.constants.EnableDiscordRPCKey
-import pushkar.chorus.music.constants.EnableLastFMScrobblingKey
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.constants.HideVideoSongsKey
-import pushkar.chorus.music.constants.LastFMSessionKey
-import pushkar.chorus.music.constants.LastFMUseNowPlaying
-import pushkar.chorus.music.constants.LastFMUseSendLikes
-import pushkar.chorus.music.constants.MediaSessionConstants.CommandToggleLike
-import pushkar.chorus.music.constants.MediaSessionConstants.CommandToggleRepeatMode
-import pushkar.chorus.music.constants.MediaSessionConstants.CommandToggleShuffle
-import pushkar.chorus.music.constants.MediaSessionConstants.CommandToggleStartRadio
-import pushkar.chorus.music.constants.PauseListenHistoryKey
-import pushkar.chorus.music.constants.PauseOnMute
-import pushkar.chorus.music.constants.PersistentQueueKey
-import pushkar.chorus.music.constants.PersistentShuffleAcrossQueuesKey
-import pushkar.chorus.music.constants.PlayerVolumeKey
+import app.slashw.music.constants.DiscordActivityNameKey
+import app.slashw.music.constants.DiscordActivityTypeKey
+import app.slashw.music.constants.DiscordTokenKey
+import app.slashw.music.constants.EnableDiscordRPCKey
+import app.slashw.music.constants.EnableLastFMScrobblingKey
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.constants.HideVideoSongsKey
+import app.slashw.music.constants.LastFMSessionKey
+import app.slashw.music.constants.LastFMUseNowPlaying
+import app.slashw.music.constants.LastFMUseSendLikes
+import app.slashw.music.constants.MediaSessionConstants.CommandToggleLike
+import app.slashw.music.constants.MediaSessionConstants.CommandToggleRepeatMode
+import app.slashw.music.constants.MediaSessionConstants.CommandToggleShuffle
+import app.slashw.music.constants.MediaSessionConstants.CommandToggleStartRadio
+import app.slashw.music.constants.PauseListenHistoryKey
+import app.slashw.music.constants.PauseOnMute
+import app.slashw.music.constants.PersistentQueueKey
+import app.slashw.music.constants.PersistentShuffleAcrossQueuesKey
+import app.slashw.music.constants.PlayerVolumeKey
 
-import pushkar.chorus.music.constants.RememberShuffleAndRepeatKey
-import pushkar.chorus.music.constants.RepeatModeKey
-import pushkar.chorus.music.constants.ResumeOnBluetoothConnectKey
-import pushkar.chorus.music.constants.ScrobbleDelayPercentKey
-import pushkar.chorus.music.constants.ScrobbleDelaySecondsKey
-import pushkar.chorus.music.constants.ScrobbleMinSongDurationKey
-import pushkar.chorus.music.constants.ShowLyricsKey
-import pushkar.chorus.music.constants.ShuffleModeKey
-import pushkar.chorus.music.constants.ShufflePlaylistFirstKey
-import pushkar.chorus.music.constants.StopMusicOnTaskClearKey
-import pushkar.chorus.music.constants.PreloadLyricsEnabledKey
-import pushkar.chorus.music.constants.SimilarContent
-import pushkar.chorus.music.constants.SkipSilenceInstantKey
-import pushkar.chorus.music.constants.SkipSilenceKey
-import pushkar.chorus.music.constants.IpVersionKey
+import app.slashw.music.constants.RememberShuffleAndRepeatKey
+import app.slashw.music.constants.RepeatModeKey
+import app.slashw.music.constants.ResumeOnBluetoothConnectKey
+import app.slashw.music.constants.ScrobbleDelayPercentKey
+import app.slashw.music.constants.ScrobbleDelaySecondsKey
+import app.slashw.music.constants.ScrobbleMinSongDurationKey
+import app.slashw.music.constants.ShowLyricsKey
+import app.slashw.music.constants.ShuffleModeKey
+import app.slashw.music.constants.ShufflePlaylistFirstKey
+import app.slashw.music.constants.StopMusicOnTaskClearKey
+import app.slashw.music.constants.PreloadLyricsEnabledKey
+import app.slashw.music.constants.SimilarContent
+import app.slashw.music.constants.SkipSilenceInstantKey
+import app.slashw.music.constants.SkipSilenceKey
+import app.slashw.music.constants.IpVersionKey
 import com.music.innertube.models.IpVersion
 import okhttp3.Dns
 import java.net.InetAddress
 import java.net.Inet4Address
 import java.net.Inet6Address
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.db.entities.Event
-import pushkar.chorus.music.db.entities.FormatEntity
-import pushkar.chorus.music.db.entities.LyricsEntity
-import pushkar.chorus.music.db.entities.RelatedSongMap
-import pushkar.chorus.music.db.entities.Song
-import pushkar.chorus.music.di.DownloadCache
-import pushkar.chorus.music.di.PlayerCache
-import pushkar.chorus.music.eq.EqualizerService
-import pushkar.chorus.music.eq.audio.CustomEqualizerAudioProcessor
-import pushkar.chorus.music.eq.data.EQProfileRepository
-import pushkar.chorus.music.extensions.SilentHandler
-import pushkar.chorus.music.extensions.collect
-import pushkar.chorus.music.extensions.collectLatest
-import pushkar.chorus.music.extensions.currentMetadata
-import pushkar.chorus.music.extensions.findNextMediaItemById
-import pushkar.chorus.music.extensions.mediaItems
-import pushkar.chorus.music.extensions.metadata
-import pushkar.chorus.music.extensions.setOffloadEnabled
-import pushkar.chorus.music.extensions.toEnum
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.extensions.toPersistQueue
-import pushkar.chorus.music.extensions.toQueue
-import pushkar.chorus.music.chorusmusic.updater.downloadmanager.ChorusNotificationProvider
-import pushkar.chorus.music.lyrics.LyricsHelper
-import pushkar.chorus.music.models.PersistPlayerState
-import pushkar.chorus.music.models.PersistQueue
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.playback.audio.SilenceDetectorAudioProcessor
-import pushkar.chorus.music.playback.queues.EmptyQueue
-import pushkar.chorus.music.playback.queues.Queue
-import pushkar.chorus.music.playback.queues.YouTubeQueue
-import pushkar.chorus.music.playback.queues.filterExplicit
-import pushkar.chorus.music.playback.queues.filterVideoSongs
-import pushkar.chorus.music.utils.CoilBitmapLoader
-import pushkar.chorus.music.ui.screens.settings.DiscordPresenceManager
-import pushkar.chorus.music.utils.NetworkConnectivityObserver
-import pushkar.chorus.music.utils.ScrobbleManager
-import pushkar.chorus.music.utils.SyncUtils
-import pushkar.chorus.music.utils.YTPlayerUtils
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
-import pushkar.chorus.music.utils.reportException
-import pushkar.chorus.music.widget.ChorusMusicWidgetManager
-import pushkar.chorus.music.widget.MusicWidgetReceiver
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.db.entities.Event
+import app.slashw.music.db.entities.FormatEntity
+import app.slashw.music.db.entities.LyricsEntity
+import app.slashw.music.db.entities.RelatedSongMap
+import app.slashw.music.db.entities.Song
+import app.slashw.music.di.DownloadCache
+import app.slashw.music.di.PlayerCache
+import app.slashw.music.extensions.SilentHandler
+import app.slashw.music.extensions.collect
+import app.slashw.music.extensions.collectLatest
+import app.slashw.music.extensions.currentMetadata
+import app.slashw.music.extensions.findNextMediaItemById
+import app.slashw.music.extensions.mediaItems
+import app.slashw.music.extensions.metadata
+import app.slashw.music.extensions.setOffloadEnabled
+import app.slashw.music.extensions.toEnum
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.extensions.toPersistQueue
+import app.slashw.music.extensions.toQueue
+import app.slashw.music.chorusmusic.updater.downloadmanager.ChorusNotificationProvider
+import app.slashw.music.lyrics.LyricsHelper
+import app.slashw.music.models.PersistPlayerState
+import app.slashw.music.models.PersistQueue
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.playback.audio.SilenceDetectorAudioProcessor
+import app.slashw.music.playback.queues.EmptyQueue
+import app.slashw.music.playback.queues.Queue
+import app.slashw.music.playback.queues.YouTubeQueue
+import app.slashw.music.playback.queues.filterExplicit
+import app.slashw.music.playback.queues.filterVideoSongs
+import app.slashw.music.utils.CoilBitmapLoader
+import app.slashw.music.utils.NetworkConnectivityObserver
+import app.slashw.music.utils.SyncUtils
+import app.slashw.music.utils.YTPlayerUtils
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
+import app.slashw.music.utils.reportException
+import app.slashw.music.widget.MusicWidgetReceiver
 import dagger.hilt.android.AndroidEntryPoint
-import pushkar.chorus.music.utils.isLocalMediaId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -225,16 +217,6 @@ class MusicService :
     @Inject
     lateinit var mediaLibrarySessionCallback: MediaLibrarySessionCallback
 
-    @Inject
-    lateinit var equalizerService: EqualizerService
-
-    @Inject
-    lateinit var eqProfileRepository: EQProfileRepository
-
-    @Inject
-    lateinit var widgetManager: ChorusMusicWidgetManager
-
-    private var lockscreenPlayerManager: LockscreenPlayerManager? = null
     private var internalControllerFuture: ListenableFuture<MediaController>? = null
     private var isMediaSessionReleased = false
 
@@ -264,13 +246,13 @@ class MusicService :
     val waitingForNetworkConnection = MutableStateFlow(false)
     private val isNetworkConnected = MutableStateFlow(false)
 
-    private lateinit var audioQuality: pushkar.chorus.music.constants.AudioQuality
+    private lateinit var audioQuality: app.slashw.music.constants.AudioQuality
     private lateinit var ipVersion: IpVersion
 
     private var currentQueue: Queue = EmptyQueue
     var queueTitle: String? = null
 
-    val currentMediaMetadata = MutableStateFlow<pushkar.chorus.music.models.MediaMetadata?>(null)
+    val currentMediaMetadata = MutableStateFlow<app.slashw.music.models.MediaMetadata?>(null)
     private val currentSong =
         currentMediaMetadata
             .flatMapLatest { mediaMetadata ->
@@ -339,14 +321,7 @@ class MusicService :
     private var lastPresenceToken: String? = null
 
     private var lastPlaybackSpeed = 1.0f
-    private var discordUpdateJob: kotlinx.coroutines.Job? = null
 
-    private var scrobbleManager: ScrobbleManager? = null
-
-    private var listenBrainzEnabled = false
-    private var listenBrainzToken = ""
-    private var listenBrainzCurrentStartTs: Long = 0L
-    private var listenBrainzCurrentMediaId: String? = null
     private var cachedRepeatMode: Int = REPEAT_MODE_OFF
     private var cachedShuffleEnabled: Boolean = false
     private var cachedPreloadEnabled: Boolean = true
@@ -382,8 +357,7 @@ class MusicService :
                 Intent.ACTION_SCREEN_OFF -> {
                     if (!player.isPlaying) {
                         scope.launch(Dispatchers.IO) {
-                            DiscordPresenceManager.stop()
-                        }
+                                            }
                     }
                 }
 
@@ -391,8 +365,7 @@ class MusicService :
                     if (player.isPlaying) {
                         scope.launch {
                             currentSong.value?.let { song ->
-                                ensurePresenceManager()
-                            }
+                                        }
                         }
                     }
                 }
@@ -443,30 +416,7 @@ class MusicService :
 
         playerInitialized.value = false
 
-        scrobbleManager = ScrobbleManager(scope)
-
-        scope.launch {
-            dataStore.data.map { it[EnableLastFMScrobblingKey] ?: false }.distinctUntilChanged().collect {
-                scrobbleManager?.enableScrobbling = it
-            }
-        }
-        scope.launch {
-            dataStore.data.map { it[LastFMUseNowPlaying] ?: false }.distinctUntilChanged().collect {
-                scrobbleManager?.useNowPlaying = it
-            }
-        }
-        scope.launch {
-            dataStore.data.map { it[LastFMUseSendLikes] ?: false }.distinctUntilChanged().collect {
-                scrobbleManager?.useSendLikes = it
-            }
-        }
-        scope.launch {
-            dataStore.data.map { it[LastFMSessionKey] }.distinctUntilChanged().collect { sessionKey ->
-                com.music.chorus.utils.lastfm.LastFM.sessionKey = sessionKey
-            }
-        }
-
-        try {
+                                        try {
             val nm = getSystemService(NotificationManager::class.java)
             nm?.createNotificationChannel(
                 NotificationChannel(
@@ -495,16 +445,7 @@ class MusicService :
         }
 
         setMediaNotificationProvider(
-            ChorusNotificationProvider(
-                this,
-                { NOTIFICATION_ID },
-                CHANNEL_ID,
-                R.string.music_player,
-                isLockscreenPlayerEnabled = { lockscreenPlayerManager?.isEnabled == true }
-            )
-                .apply {
-                    setSmallIcon(R.drawable.ic_launcher_nobg)
-                },
+            androidx.media3.session.DefaultMediaNotificationProvider.Builder(this).build()
         )
         player = createExoPlayer()
         player.addListener(this@MusicService)
@@ -512,10 +453,6 @@ class MusicService :
         player.addListener(sleepTimer)
         playerInitialized.value = true
         Timber.tag(TAG).d("Player successfully initialized")
-
-        lockscreenPlayerManager = LockscreenPlayerManager(this, scope).apply {
-            start()
-        }
 
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         abandonAudioFocus()
@@ -560,30 +497,13 @@ class MusicService :
 
         audioManager.registerAudioDeviceCallback(audioDeviceCallback, null)
 
-        audioQuality = dataStore.get(AudioQualityKey).toEnum(pushkar.chorus.music.constants.AudioQuality.OPUS)
+        audioQuality = dataStore.get(AudioQualityKey).toEnum(app.slashw.music.constants.AudioQuality.OPUS)
         ipVersion = dataStore.get(IpVersionKey).toEnum(IpVersion.AUTO)
         playerVolume = MutableStateFlow(restorePlayerVolume(dataStore.get(PlayerVolumeKey, 1f)))
 
         initializeCast()
 
-        scope.launch {
-            eqProfileRepository.activeProfile.collect { profile ->
-                if (profile != null) {
-                    val result = equalizerService.applyProfile(profile)
-                    if (result.isSuccess && player.playbackState == Player.STATE_READY && player.isPlaying) {
-
-                        player.seekTo(player.currentPosition)
-                    }
-                } else {
-                    equalizerService.disable()
-                    if (player.playbackState == Player.STATE_READY && player.isPlaying) {
-                        player.seekTo(player.currentPosition)
-                    }
-                }
-            }
-        }
-
-        scope.launch {
+                scope.launch {
             connectivityObserver.networkStatus.collect { isConnected ->
                 isNetworkConnected.value = isConnected
                 if (isConnected && waitingForNetworkConnection.value) {
@@ -594,8 +514,7 @@ class MusicService :
                     val mediaId = player.currentMetadata?.id
                     if (mediaId != null) {
                         database.song(mediaId).first()?.let { song ->
-                            ensurePresenceManager()
-                        }
+                                }
                     }
                 }
             }
@@ -604,8 +523,8 @@ class MusicService :
         scope.launch {
             dataStore.data
                 .map {
-                    val listenBrainz = it[pushkar.chorus.music.constants.ListenBrainzEnabledKey] ?: false
-                    val dataSaver = it[pushkar.chorus.music.constants.DataSaverEnabledKey] ?: false
+                    val listenBrainz = it[app.slashw.music.constants.ListenBrainzEnabledKey] ?: false
+                    val dataSaver = it[app.slashw.music.constants.DataSaverEnabledKey] ?: false
                     if (dataSaver) false else listenBrainz
                 }
                 .distinctUntilChanged()
@@ -614,7 +533,7 @@ class MusicService :
 
         scope.launch {
             dataStore.data
-                .map { it[pushkar.chorus.music.constants.ListenBrainzTokenKey] ?: "" }
+                .map { it[app.slashw.music.constants.ListenBrainzTokenKey] ?: "" }
                 .distinctUntilChanged()
                 .collect { listenBrainzToken = it }
         }
@@ -625,10 +544,10 @@ class MusicService :
                 .map {
                     val qualityStr = it[AudioQualityKey]
                     val quality = qualityStr?.let { value ->
-                        pushkar.chorus.music.constants.AudioQuality.entries.find { enumVal -> enumVal.name == value }
-                    } ?: pushkar.chorus.music.constants.AudioQuality.OPUS
-                    val dataSaver = it[pushkar.chorus.music.constants.DataSaverEnabledKey] ?: false
-                    if (dataSaver) pushkar.chorus.music.constants.AudioQuality.OPUS else quality
+                        app.slashw.music.constants.AudioQuality.entries.find { enumVal -> enumVal.name == value }
+                    } ?: app.slashw.music.constants.AudioQuality.OPUS
+                    val dataSaver = it[app.slashw.music.constants.DataSaverEnabledKey] ?: false
+                    if (dataSaver) app.slashw.music.constants.AudioQuality.OPUS else quality
                 }
                 .distinctUntilChanged()
                 .collect { newQuality ->
@@ -700,11 +619,11 @@ class MusicService :
         combine(
             currentMediaMetadata.distinctUntilChangedBy { it?.id },
             dataStore.data.map { prefs ->
-                val policy = prefs[pushkar.chorus.music.constants.LyricsProviderOrderKey].orEmpty() + "|" +
-                    pushkar.chorus.music.lyrics.LyricsProviderRegistry.providerNames.joinToString(",") { name ->
-                        "$name:${pushkar.chorus.music.lyrics.LyricsProviderRegistry.getProviderByName(name)?.isEnabled(this@MusicService) ?: true}"
+                val policy = prefs[app.slashw.music.constants.LyricsProviderOrderKey].orEmpty() + "|" +
+                    app.slashw.music.lyrics.LyricsProviderRegistry.providerNames.joinToString(",") { name ->
+                        "$name:${app.slashw.music.lyrics.LyricsProviderRegistry.getProviderByName(name)?.isEnabled(this@MusicService) ?: true}"
                     }
-                val dataSaver = prefs[pushkar.chorus.music.constants.DataSaverEnabledKey] ?: false
+                val dataSaver = prefs[app.slashw.music.constants.DataSaverEnabledKey] ?: false
                 (!dataSaver) to policy
             }.distinctUntilChanged(),
         ) { metadata, policy -> metadata to policy }.collectLatest(scope) { (metadata, settings) ->
@@ -714,14 +633,14 @@ class MusicService :
             if (!canFetch || metadata == null) return@collectLatest
             val existing = database.lyrics(metadata.id).first()
             if (existing != null) {
-                val provider = pushkar.chorus.music.lyrics.LyricsProviderRegistry.getProviderByName(existing.provider)
+                val provider = app.slashw.music.lyrics.LyricsProviderRegistry.getProviderByName(existing.provider)
                 if (provider == null && existing.provider != "Unknown") return@collectLatest
                 if (!changed && provider != null && provider.isEnabled(this@MusicService) &&
-                    pushkar.chorus.music.lyrics.LyricsSyncLevel.detect(existing.lyrics) == pushkar.chorus.music.lyrics.LyricsSyncLevel.WORD) return@collectLatest
+                    app.slashw.music.lyrics.LyricsSyncLevel.detect(existing.lyrics) == app.slashw.music.lyrics.LyricsSyncLevel.WORD) return@collectLatest
             }
             var lastWritten = existing
             var manuallyChanged = false
-            suspend fun persistUpgrade(found: pushkar.chorus.music.lyrics.LyricsWithProvider) {
+            suspend fun persistUpgrade(found: app.slashw.music.lyrics.LyricsWithProvider) {
                 if (manuallyChanged) return
                 database.withTransaction {
                     if (lyrics(metadata.id).first() != lastWritten) {
@@ -733,7 +652,7 @@ class MusicService :
                     }
                 }
             }
-            val initial = existing?.let { pushkar.chorus.music.lyrics.LyricsWithProvider(it.lyrics, it.provider) }
+            val initial = existing?.let { app.slashw.music.lyrics.LyricsWithProvider(it.lyrics, it.provider) }
             val found = lyricsHelper.getLyrics(metadata, initial, ::persistUpgrade)
             if (found.lyrics != LyricsEntity.LYRICS_NOT_FOUND || lastWritten == null || changed) {
                 persistUpgrade(found)
@@ -787,7 +706,7 @@ class MusicService :
             .collect(scope) { cachedShuffleEnabled = it }
 
         dataStore.data
-            .map { !(it[pushkar.chorus.music.constants.DataSaverEnabledKey] ?: false) }
+            .map { !(it[app.slashw.music.constants.DataSaverEnabledKey] ?: false) }
             .distinctUntilChanged()
             .collect(scope) { cachedPreloadEnabled = it }
 
@@ -896,9 +815,6 @@ class MusicService :
     }
 
     private fun createExoPlayer(): ExoPlayer {
-        val eqProcessor = CustomEqualizerAudioProcessor()
-        equalizerService.addAudioProcessor(eqProcessor)
-
         val silenceProcessor = SilenceDetectorAudioProcessor { handleLongSilenceDetected() }
 
         runBlocking {
@@ -909,7 +825,7 @@ class MusicService :
 
         val player = ExoPlayer.Builder(this)
             .setMediaSourceFactory(createMediaSourceFactory())
-            .setRenderersFactory(createRenderersFactory(eqProcessor, silenceProcessor))
+            .setRenderersFactory(createRenderersFactory(silenceProcessor))
             .setLoadControl(
                 DefaultLoadControl.Builder()
                     .setBufferDurationsMs(50_000, 50_000, 750, 2_000)
@@ -1079,7 +995,7 @@ class MusicService :
             Timber.tag(TAG).w("Max retry count ($MAX_RETRY_COUNT) reached, stopping playback")
             stopOnError()
             android.os.Handler(android.os.Looper.getMainLooper()).post {
-                android.widget.Toast.makeText(this@MusicService, pushkar.chorus.music.R.string.error_no_internet, android.widget.Toast.LENGTH_LONG).show()
+                android.widget.Toast.makeText(this@MusicService, app.slashw.music.R.string.error_no_internet, android.widget.Toast.LENGTH_LONG).show()
             }
             retryCount = 0
             return
@@ -1293,7 +1209,7 @@ class MusicService :
                             dataStore.get(
                                 HideVideoSongsKey,
                                 false
-                            ) || dataStore.get(pushkar.chorus.music.constants.DataSaverEnabledKey, false)
+                            ) || dataStore.get(app.slashw.music.constants.DataSaverEnabledKey, false)
                         )
                 }
             if (queue.preloadItem != null && player.playbackState == STATE_IDLE) return@launch
@@ -1370,7 +1286,7 @@ class MusicService :
                             dataStore.get(
                                 HideVideoSongsKey,
                                 false
-                            ) || dataStore.get(pushkar.chorus.music.constants.DataSaverEnabledKey, false)
+                            ) || dataStore.get(app.slashw.music.constants.DataSaverEnabledKey, false)
                         )
                 }
 
@@ -1416,7 +1332,7 @@ class MusicService :
                                     dataStore.get(
                                         HideVideoSongsKey,
                                         false
-                                    ) || dataStore.get(pushkar.chorus.music.constants.DataSaverEnabledKey, false)
+                                    ) || dataStore.get(app.slashw.music.constants.DataSaverEnabledKey, false)
                                 )
 
                             if (radioItems.isNotEmpty()) {
@@ -1823,20 +1739,9 @@ class MusicService :
         preloadUpcomingItems()
         setupLoudnessEnhancer()
 
-        discordUpdateJob?.cancel()
 
-        scrobbleManager?.onSongStop()
-        checkAndSubmitListenBrainzFinished()
 
         if (player.playWhenReady && player.playbackState == Player.STATE_READY) {
-            scrobbleManager?.onSongStart(player.currentMetadata, duration = player.duration)
-            player.currentMediaItem?.mediaId?.let { mediaId ->
-                if (listenBrainzCurrentMediaId != mediaId) {
-                    listenBrainzCurrentMediaId = mediaId
-                    listenBrainzCurrentStartTs = System.currentTimeMillis()
-                }
-                checkAndSubmitListenBrainzPlayingNow(mediaId)
-            }
         }
 
         if (castConnectionHandler?.isCasting?.value == true &&
@@ -1869,7 +1774,7 @@ class MusicService :
                             dataStore.get(
                                 HideVideoSongsKey,
                                 false
-                            ) || dataStore.get(pushkar.chorus.music.constants.DataSaverEnabledKey, false)
+                            ) || dataStore.get(app.slashw.music.constants.DataSaverEnabledKey, false)
                         )
                 }
                 if (player.playbackState != STATE_IDLE && mediaItems.isNotEmpty()) {
@@ -1909,16 +1814,10 @@ class MusicService :
             waitingForNetworkConnection.value = false
             retryJob?.cancel()
 
-            player.currentMediaItem?.mediaId?.let { mediaId ->
-                resetRetryCount(mediaId)
-                Timber.tag(TAG).d("Playback successful for $mediaId, reset retry count")
-            }
         }
 
         if (playbackState == Player.STATE_IDLE || playbackState == Player.STATE_ENDED) {
-            scrobbleManager?.onSongStop()
-            checkAndSubmitListenBrainzFinished()
-        }
+                }
     }
 
     override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
@@ -1973,12 +1872,9 @@ class MusicService :
 
         if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED)) {
             updateWidgetUI(player.isPlaying)
-            lockscreenPlayerManager?.onPlaybackStateChanged(player.isPlaying)
             if (player.isPlaying) {
-                startWidgetUpdates()
                 acquireWifiLock()
             } else {
-                stopWidgetUpdates()
                 releaseWifiLock()
             }
             if (!player.isPlaying && !events.containsAny(
@@ -1986,10 +1882,7 @@ class MusicService :
                     Player.EVENT_MEDIA_ITEM_TRANSITION
                 )
             ) {
-                scope.launch {
-                    DiscordPresenceManager.stop()
-                }
-            }
+                            }
         }
 
         if (events.containsAny(Player.EVENT_MEDIA_ITEM_TRANSITION)) {
@@ -2006,25 +1899,14 @@ class MusicService :
                 scope.launch {
 
                     database.song(mediaId).first()?.let { song ->
-                        ensurePresenceManager()
-                    }
+                        }
                 }
             }
         }
 
         if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED)) {
-            scrobbleManager?.onPlayerStateChanged(player.isPlaying, player.currentMetadata, duration = player.duration)
 
             if (player.isPlaying) {
-                player.currentMediaItem?.mediaId?.let { mediaId ->
-                    if (listenBrainzCurrentMediaId != mediaId) {
-                        checkAndSubmitListenBrainzFinished()
-                        listenBrainzCurrentMediaId = mediaId
-                        listenBrainzCurrentStartTs = System.currentTimeMillis()
-                        scrobbleManager?.onSongStart(player.currentMetadata, duration = player.duration)
-                    }
-                    checkAndSubmitListenBrainzPlayingNow(mediaId)
-                }
             }
         }
 
@@ -2114,14 +1996,12 @@ class MusicService :
         super.onPlaybackParametersChanged(playbackParameters)
         if (playbackParameters.speed != lastPlaybackSpeed) {
             lastPlaybackSpeed = playbackParameters.speed
-            discordUpdateJob?.cancel()
-
+    
             discordUpdateJob = scope.launch {
                 delay(1000)
                 if (player.playWhenReady && player.playbackState == Player.STATE_READY) {
                     currentSong.value?.let { song ->
-                        ensurePresenceManager()
-                    }
+                        }
                 }
             }
         }
@@ -2592,107 +2472,11 @@ class MusicService :
         }
     }
 
-    private fun updateListenBrainz(
-        title: String,
-        artistNames: String,
-        releaseName: String,
-        durationMs: Long,
-        isFinished: Boolean,
-        startMs: Long = 0,
-        endMs: Long = 0,
-        positionMs: Long = 0
-    ) {
-        val cleanToken = listenBrainzToken.trim()
-        if (!listenBrainzEnabled || cleanToken.isBlank()) return
-        scope.launch {
-            if (isFinished) {
-                com.music.chorus.ui.screens.settings.ListenBrainzManager.submitFinished(
-                    context = this@MusicService,
-                    token = cleanToken,
-                    title = title,
-                    artistNames = artistNames,
-                    releaseName = releaseName,
-                    durationMs = durationMs,
-                    startMs = startMs,
-                    endMs = endMs
-                )
-            } else {
-                com.music.chorus.ui.screens.settings.ListenBrainzManager.submitPlayingNow(
-                    context = this@MusicService,
-                    token = cleanToken,
-                    title = title,
-                    artistNames = artistNames,
-                    releaseName = releaseName,
-                    durationMs = durationMs,
-                    positionMs = positionMs
-                )
-            }
-        }
-    }
-
-    private fun currentPresenceSong(): Song? {
-        val mediaId = player.currentMediaItem?.mediaId ?: return null
-        return runBlocking(Dispatchers.IO) { database.song(mediaId).firstOrNull() }
-    }
-
-    private fun ensurePresenceManager() {
-        if (DiscordPresenceManager.lastRpcStartTime != null && lastPresenceToken != null) {
-            if (dataStore.get(EnableDiscordRPCKey, true) && dataStore.get(DiscordTokenKey, "").isNotBlank()) {
-                DiscordPresenceManager.restart()
-            }
-            return
-        }
-
-        scope.launch {
-            if (!dataStore.get(EnableDiscordRPCKey, true)) {
-                if (DiscordPresenceManager.lastRpcStartTime != null) {
-                    try {
-                        DiscordPresenceManager.stop()
-                    } catch (_: Exception) {
-                    }
-                    lastPresenceToken = null
-                }
-                return@launch
-            }
-
-            val key = dataStore.get(DiscordTokenKey, "")
-            if (key.isBlank()) {
-                if (DiscordPresenceManager.lastRpcStartTime != null) {
-                    try {
-                        DiscordPresenceManager.stop()
-                    } catch (_: Exception) {
-                    }
-                    lastPresenceToken = null
-                }
-                return@launch
-            }
-
-            if (DiscordPresenceManager.lastRpcStartTime != null && lastPresenceToken == key) {
-                return@launch
-            }
-
-            try {
-                DiscordPresenceManager.stop()
-                DiscordPresenceManager.start(
-                    context = this@MusicService,
-                    token = key,
-                    songProvider = { currentPresenceSong() },
-                    positionProvider = { player.currentPosition },
-                    isPausedProvider = { !player.isPlaying }
-                )
-                lastPresenceToken = key
-            } catch (ex: Exception) {
-                Timber.tag(TAG).e(ex, "Failed to start presence manager")
-            }
-        }
-    }
-
-    private fun createDataSourceFactory(): DataSource.Factory {
+                private fun createDataSourceFactory(): DataSource.Factory {
         return ResolvingDataSource.Factory(
             DefaultDataSource.Factory(this, createCacheDataSource())
         ) { dataSpec ->
             val mediaId = dataSpec.key ?: error("No media id")
-            if (mediaId.isLocalMediaId()) {
                 val localUri = android.net.Uri.parse(mediaId)
                 try {
                     contentResolver.openFileDescriptor(localUri, "r")?.close()
@@ -2723,7 +2507,7 @@ class MusicService :
 
             val activeQualityInCache =
                 songUrlCache.keys.find { it.startsWith("${mediaId}_") }?.substringAfter("_")?.let {
-                    runCatching { pushkar.chorus.music.constants.AudioQuality.valueOf(it) }.getOrNull()
+                    runCatching { app.slashw.music.constants.AudioQuality.valueOf(it) }.getOrNull()
                 }
             val lockedQuality = activeQualityInCache ?: audioQuality
 
@@ -2877,7 +2661,6 @@ class MusicService :
         )
 
     private fun createRenderersFactory(
-        eqProcessor: CustomEqualizerAudioProcessor,
         silenceProcessor: SilenceDetectorAudioProcessor,
     ) =
         object : DefaultRenderersFactory(this) {
@@ -2893,7 +2676,6 @@ class MusicService :
                     DefaultAudioSink.DefaultAudioProcessorChain(
 
                         arrayOf(
-                            eqProcessor,
                             silenceProcessor,
                         ),
                         SilenceSkippingAudioProcessor(2_000_000, 20_000, 256),
@@ -2909,7 +2691,6 @@ class MusicService :
         val mediaItem = eventTime.timeline.getWindow(eventTime.windowIndex, Timeline.Window()).mediaItem
         val historyDurationMs = 30000f
 
-        if (playbackStats.totalPlayTimeMs >= historyDurationMs &&
             !dataStore.get(PauseListenHistoryKey, false)
         ) {
             database.query {
@@ -2921,7 +2702,7 @@ class MusicService :
                             timestamp = LocalDateTime.now(),
                             playTime = playbackStats.totalPlayTimeMs,
                             tzOffsetMinutes = java.time.OffsetDateTime.now().offset.totalSeconds / 60,
-                            playbackSource = if (currentQueue is pushkar.chorus.music.playback.queues.YouTubeQueue) "YOUTUBE_QUEUE" else "LOCAL_OR_LIST_QUEUE",
+                            playbackSource = if (currentQueue is app.slashw.music.playback.queues.YouTubeQueue) "YOUTUBE_QUEUE" else "LOCAL_OR_LIST_QUEUE",
                         ),
                     )
                 } catch (_: SQLException) {
@@ -3051,7 +2832,6 @@ class MusicService :
         if (dataStore.get(PersistentQueueKey, true)) {
             saveQueueToDisk()
         }
-        DiscordPresenceManager.stop()
         connectivityObserver.unregister()
         releaseWifiLock()
         abandonAudioFocus()
@@ -3072,7 +2852,6 @@ class MusicService :
         playerSilenceProcessors.remove(player)
 
         player.release()
-        discordUpdateJob?.cancel()
         super.onDestroy()
     }
 
@@ -3102,15 +2881,6 @@ class MusicService :
             }
         }
 
-        // 3. Stop lockscreen player manager and dismiss any open LockscreenActivity
-        try {
-            lockscreenPlayerManager?.stop()
-            lockscreenPlayerManager = null
-            sendBroadcast(Intent(LockscreenActivity.ACTION_DISMISS).setPackage(packageName))
-        } catch (e: Exception) {
-            Timber.tag(TAG).e(e, "Error dismissing lockscreen player")
-        }
-
         // 4. Remove foreground notification and purge all notification traces
         try {
             stopForeground(STOP_FOREGROUND_REMOVE)
@@ -3136,9 +2906,7 @@ class MusicService :
 
         // 6. Stop Discord presence
         try {
-            DiscordPresenceManager.stop()
-            discordUpdateJob?.cancel()
-        } catch (e: Exception) {
+                } catch (e: Exception) {
             Timber.tag(TAG).e(e, "Error stopping discord presence")
         }
 
@@ -3150,11 +2918,6 @@ class MusicService :
         val stopOnTaskClear = dataStore.get(StopMusicOnTaskClearKey, true)
         Timber.tag(TAG).d("onTaskRemoved triggered: stopOnTaskClear=$stopOnTaskClear")
         if (stopOnTaskClear) {
-            try {
-                sendBroadcast(Intent(LockscreenActivity.ACTION_DISMISS).setPackage(packageName))
-                val nm = getSystemService(NotificationManager::class.java)
-                nm?.cancel(LockscreenPlayerManager.LOCKSCREEN_NOTIFICATION_ID)
-            } catch (_: Exception) {}
             teardownAndPurgeEverything()
         } else {
             super.onTaskRemoved(rootIntent)
@@ -3189,7 +2952,7 @@ class MusicService :
                 updateWidgetUI(player.isPlaying)
             }
 
-            "pushkar.chorus.music.ACTION_CLEAR_SONG_CACHE" -> {
+            "app.slashw.music.ACTION_CLEAR_SONG_CACHE" -> {
                 val songId = intent.getStringExtra("songId")
                 if (songId != null) {
                     songUrlCache.keys.filter { it.startsWith("${songId}_") }.forEach {
@@ -3228,24 +2991,7 @@ class MusicService :
 
     private var widgetUpdateJob: Job? = null
 
-    private fun startWidgetUpdates() {
-        widgetUpdateJob?.cancel()
-        widgetUpdateJob = scope.launch {
-            while (isActive) {
-                if (player.isPlaying) {
-                    updateWidgetUI(true)
-                }
-                delay(200)
-            }
-        }
-    }
-
-    private fun stopWidgetUpdates() {
-        widgetUpdateJob?.cancel()
-        widgetUpdateJob = null
-    }
-
-    private fun shareSong() {
+            private fun shareSong() {
         val songData = currentSong.value
         val songId = songData?.song?.id ?: return
 
@@ -3276,7 +3022,7 @@ class MusicService :
     }
 
     private fun initializeCast() {
-        if (dataStore.get(pushkar.chorus.music.constants.EnableGoogleCastKey, true)) {
+        if (dataStore.get(app.slashw.music.constants.EnableGoogleCastKey, true)) {
             try {
                 castConnectionHandler = CastConnectionHandler(this, scope, this)
                 if (castConnectionHandler?.initialize() != true) {
@@ -3356,7 +3102,7 @@ class MusicService :
                 if (!isActive) return@launch
 
                 val isFullyDownloaded = downloadCache.getCachedSpans(mediaId).isNotEmpty()
-                if (!mediaId.isLocalMediaId() && !isFullyDownloaded) {
+                if (!isFullyDownloaded) {
                     val cacheKey = "${mediaId}_${audioQuality.name}"
                     var resolvedStreamUrl = songUrlCache[cacheKey]
                         ?.takeIf { it.second > System.currentTimeMillis() }
@@ -3365,7 +3111,7 @@ class MusicService :
                     if (resolvedStreamUrl == null) {
                         Timber.tag(TAG).d("Preloading stream for $mediaId")
                         val result = kotlin.runCatching {
-                            pushkar.chorus.music.utils.YTPlayerUtils.playerResponseForPlayback(
+                            app.slashw.music.utils.YTPlayerUtils.playerResponseForPlayback(
                                 videoId = mediaId,
                                 audioQuality = audioQuality,
                                 connectivityManager = connectivityManager
@@ -3416,11 +3162,11 @@ class MusicService :
                         val dbSong = database.song(mediaId).firstOrNull()
                         if (dbSong != null) {
                             kotlin.runCatching {
-                                val metadata = pushkar.chorus.music.models.MediaMetadata(
+                                val metadata = app.slashw.music.models.MediaMetadata(
                                     id = dbSong.song.id,
                                     title = dbSong.song.title,
                                     artists = dbSong.artists.map { artist ->
-                                        pushkar.chorus.music.models.MediaMetadata.Artist(
+                                        app.slashw.music.models.MediaMetadata.Artist(
                                             artist.id,
                                             artist.name
                                         )
@@ -3431,7 +3177,7 @@ class MusicService :
                                 val lyricsResult = lyricsHelper.getLyrics(metadata)
                                 database.query {
                                     upsert(
-                                        pushkar.chorus.music.db.entities.LyricsEntity(
+                                        app.slashw.music.db.entities.LyricsEntity(
                                             id = mediaId,
                                             lyrics = lyricsResult.lyrics,
                                             provider = lyricsResult.provider
@@ -3447,50 +3193,4 @@ class MusicService :
         }
     }
 
-    private fun checkAndSubmitListenBrainzFinished() {
-        listenBrainzCurrentMediaId?.let { mediaId ->
-            val startTs = listenBrainzCurrentStartTs
-            if (startTs > 0) {
-                scope.launch {
-                    val mediaMetadata = player.mediaItems.find { it.mediaId == mediaId }?.metadata
-                    val dbSong = if (mediaMetadata == null) database.song(mediaId).firstOrNull() else null
-
-                    val title = mediaMetadata?.title ?: dbSong?.song?.title ?: return@launch
-                    val artistNames = mediaMetadata?.artists?.joinToString(" & ") { it.name }
-                        ?: dbSong?.artists?.joinToString(" & ") { it.name } ?: ""
-                    val releaseName = mediaMetadata?.album?.title ?: dbSong?.album?.title ?: ""
-                    val durationMs = mediaMetadata?.duration?.takeIf { it != -1 }?.times(1000L)
-                        ?: dbSong?.song?.duration?.takeIf { it != -1 }?.times(1000L) ?: 0L
-
-                    updateListenBrainz(
-                        title,
-                        artistNames,
-                        releaseName,
-                        durationMs,
-                        isFinished = true,
-                        startMs = startTs,
-                        endMs = System.currentTimeMillis()
-                    )
-                }
-            }
         }
-        listenBrainzCurrentStartTs = 0L
-        listenBrainzCurrentMediaId = null
-    }
-
-    private fun checkAndSubmitListenBrainzPlayingNow(mediaId: String) {
-        scope.launch {
-            val mediaMetadata = player.mediaItems.find { it.mediaId == mediaId }?.metadata
-            val dbSong = if (mediaMetadata == null) database.song(mediaId).firstOrNull() else null
-
-            val title = mediaMetadata?.title ?: dbSong?.song?.title ?: return@launch
-            val artistNames = mediaMetadata?.artists?.joinToString(" & ") { it.name }
-                ?: dbSong?.artists?.joinToString(" & ") { it.name } ?: ""
-            val releaseName = mediaMetadata?.album?.title ?: dbSong?.album?.title ?: ""
-            val durationMs = mediaMetadata?.duration?.takeIf { it != -1 }?.times(1000L)
-                ?: dbSong?.song?.duration?.takeIf { it != -1 }?.times(1000L) ?: 0L
-
-            updateListenBrainz(title, artistNames, releaseName, durationMs, isFinished = false)
-        }
-    }
-}

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image

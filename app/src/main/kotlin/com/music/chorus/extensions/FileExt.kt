@@ -1,4 +1,4 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
 import java.io.File
 import java.io.InputStream

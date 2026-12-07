@@ -1,8 +1,10 @@
-package pushkar.chorus.music.constants
+package app.slashw.music.constants
 
-import pushkar.chorus.music.ui.screens.OptionStats
+import app.slashw.music.ui.screens.OptionStats
 import java.time.LocalDateTime
 import java.time.ZoneOffset
+
+enum class OptionStats { WEEKS, MONTHS, YEARS, CONTINUOUS }
 
 enum class StatPeriod {
     WEEK_1,

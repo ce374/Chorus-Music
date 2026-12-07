@@ -1,4 +1,4 @@
-package pushkar.chorus.music.utils.sabr
+package app.slashw.music.utils.sabr
 
 import android.content.Context
 import android.net.Uri
@@ -6,8 +6,8 @@ import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebView
-import pushkar.chorus.music.utils.cipher.CipherDeobfuscator
-import pushkar.chorus.music.utils.cipher.PlayerJsFetcher
+import app.slashw.music.utils.cipher.CipherDeobfuscator
+import app.slashw.music.utils.cipher.PlayerJsFetcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.suspendCancellableCoroutine

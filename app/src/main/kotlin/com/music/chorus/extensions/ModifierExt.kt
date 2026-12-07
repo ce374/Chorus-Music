@@ -1,4 +1,4 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.ui.Modifier

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.screens.artist
+package app.slashw.music.ui.screens.artist
 
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -21,7 +21,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import pushkar.chorus.music.ui.component.TopBarBackButton
+import app.slashw.music.ui.component.TopBarBackButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -35,27 +35,27 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.ArtistSongSortDescendingKey
-import pushkar.chorus.music.constants.ArtistSongSortType
-import pushkar.chorus.music.constants.ArtistSongSortTypeKey
-import pushkar.chorus.music.constants.CONTENT_TYPE_HEADER
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.playback.queues.ListQueue
-import pushkar.chorus.music.ui.component.HideOnScrollFAB
-import pushkar.chorus.music.ui.component.IconButton
-import pushkar.chorus.music.ui.component.LocalMenuState
-import pushkar.chorus.music.ui.component.SongListItem
-import pushkar.chorus.music.ui.component.SortHeader
-import pushkar.chorus.music.ui.menu.SongMenu
-import pushkar.chorus.music.ui.utils.backToMain
-import pushkar.chorus.music.utils.listItemShape
-import pushkar.chorus.music.utils.rememberEnumPreference
-import pushkar.chorus.music.utils.rememberPreference
-import pushkar.chorus.music.viewmodels.ArtistSongsViewModel
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.ArtistSongSortDescendingKey
+import app.slashw.music.constants.ArtistSongSortType
+import app.slashw.music.constants.ArtistSongSortTypeKey
+import app.slashw.music.constants.CONTENT_TYPE_HEADER
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.playback.queues.ListQueue
+import app.slashw.music.ui.component.HideOnScrollFAB
+import app.slashw.music.ui.component.IconButton
+import app.slashw.music.ui.component.LocalMenuState
+import app.slashw.music.ui.component.SongListItem
+import app.slashw.music.ui.component.SortHeader
+import app.slashw.music.ui.menu.SongMenu
+import app.slashw.music.ui.utils.backToMain
+import app.slashw.music.utils.listItemShape
+import app.slashw.music.utils.rememberEnumPreference
+import app.slashw.music.utils.rememberPreference
+import app.slashw.music.viewmodels.ArtistSongsViewModel
 
 @Composable
 fun ArtistSongsScreen(

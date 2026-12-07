@@ -1,4 +1,4 @@
-package pushkar.chorus.music.db
+package app.slashw.music.db
 
 import androidx.room.TypeConverter
 import java.time.Instant

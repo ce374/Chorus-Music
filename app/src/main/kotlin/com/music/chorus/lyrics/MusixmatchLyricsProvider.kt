@@ -1,7 +1,7 @@
-package pushkar.chorus.music.lyrics
+package app.slashw.music.lyrics
 
 import android.content.Context
-import pushkar.chorus.music.lyrics.musixmatch.MusixmatchClient
+import app.slashw.music.lyrics.musixmatch.MusixmatchClient
 import timber.log.Timber
 
 object MusixmatchLyricsProvider : LyricsProvider {

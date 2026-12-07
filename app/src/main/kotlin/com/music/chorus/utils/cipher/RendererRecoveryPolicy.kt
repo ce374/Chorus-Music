@@ -1,4 +1,4 @@
-package pushkar.chorus.music.utils.cipher
+package app.slashw.music.utils.cipher
 
 class RendererRecoveryPolicy(
     private val maxConsecutiveFailures: Int = DEFAULT_MAX_CONSECUTIVE_FAILURES,

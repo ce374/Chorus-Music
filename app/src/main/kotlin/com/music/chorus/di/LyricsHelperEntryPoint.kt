@@ -1,6 +1,6 @@
-package pushkar.chorus.music.di
+package app.slashw.music.di
 
-import pushkar.chorus.music.lyrics.LyricsHelper
+import app.slashw.music.lyrics.LyricsHelper
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent

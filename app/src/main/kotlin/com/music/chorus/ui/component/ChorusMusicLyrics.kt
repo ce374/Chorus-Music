@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -38,10 +38,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import pushkar.chorus.music.constants.AppleMusicLyricsBlurKey
-import pushkar.chorus.music.lyrics.LyricsEntry
-import pushkar.chorus.music.ui.screens.settings.LyricsPosition
-import pushkar.chorus.music.utils.rememberPreference
+import app.slashw.music.constants.AppleMusicLyricsBlurKey
+import app.slashw.music.lyrics.LyricsEntry
+import app.slashw.music.ui.screens.settings.LyricsPosition
+import app.slashw.music.utils.rememberPreference
 
 @Composable
 fun chorusmusicLyricsLine(
@@ -95,7 +95,7 @@ fun chorusmusicLyricsLine(
     }
 
     val wordData = remember(entry.text, entry.words, activeDuration) {
-        val isHindiText = pushkar.chorus.music.lyrics.LyricsUtils.isHindi(entry.text)
+        val isHindiText = app.slashw.music.lyrics.LyricsUtils.isHindi(entry.text)
         if (!isHindiText && entry.words != null && entry.words.isNotEmpty()) {
 
             entry.words.mapIndexed { index, word ->

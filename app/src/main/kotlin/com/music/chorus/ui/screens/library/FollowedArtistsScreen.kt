@@ -1,6 +1,6 @@
 @file:Suppress("OPT_IN_USAGE_ERROR", "OPT_IN_USAGE")
 
-package pushkar.chorus.music.ui.screens.library
+package app.slashw.music.ui.screens.library
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -40,8 +40,8 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.text.font.FontWeight
-import pushkar.chorus.music.ui.component.TopBarBackButton
-import pushkar.chorus.music.ui.component.TopBarIconButton
+import app.slashw.music.ui.component.TopBarBackButton
+import app.slashw.music.ui.component.TopBarIconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -69,26 +69,26 @@ import androidx.compose.foundation.layout.only
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import pushkar.chorus.music.LocalPlayerAwareWindowInsets
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.ArtistSortDescendingKey
-import pushkar.chorus.music.constants.ArtistSortType
-import pushkar.chorus.music.constants.ArtistSortTypeKey
-import pushkar.chorus.music.constants.ArtistViewTypeKey
-import pushkar.chorus.music.constants.CONTENT_TYPE_ARTIST
-import pushkar.chorus.music.constants.CONTENT_TYPE_HEADER
-import pushkar.chorus.music.constants.GridItemSize
-import pushkar.chorus.music.constants.GridItemsSizeKey
-import pushkar.chorus.music.constants.GridThumbnailHeight
-import pushkar.chorus.music.constants.LibraryViewType
-import pushkar.chorus.music.ui.component.EmptyPlaceholder
-import pushkar.chorus.music.ui.component.LibraryArtistGridItem
-import pushkar.chorus.music.ui.component.LibraryArtistListItem
-import pushkar.chorus.music.ui.component.LocalMenuState
-import pushkar.chorus.music.ui.component.SortHeader
-import pushkar.chorus.music.utils.rememberEnumPreference
-import pushkar.chorus.music.utils.rememberPreference
-import pushkar.chorus.music.viewmodels.LibraryArtistsViewModel
+import app.slashw.music.LocalPlayerAwareWindowInsets
+import app.slashw.music.R
+import app.slashw.music.constants.ArtistSortDescendingKey
+import app.slashw.music.constants.ArtistSortType
+import app.slashw.music.constants.ArtistSortTypeKey
+import app.slashw.music.constants.ArtistViewTypeKey
+import app.slashw.music.constants.CONTENT_TYPE_ARTIST
+import app.slashw.music.constants.CONTENT_TYPE_HEADER
+import app.slashw.music.constants.GridItemSize
+import app.slashw.music.constants.GridItemsSizeKey
+import app.slashw.music.constants.GridThumbnailHeight
+import app.slashw.music.constants.LibraryViewType
+import app.slashw.music.ui.component.EmptyPlaceholder
+import app.slashw.music.ui.component.LibraryArtistGridItem
+import app.slashw.music.ui.component.LibraryArtistListItem
+import app.slashw.music.ui.component.LocalMenuState
+import app.slashw.music.ui.component.SortHeader
+import app.slashw.music.utils.rememberEnumPreference
+import app.slashw.music.utils.rememberPreference
+import app.slashw.music.viewmodels.LibraryArtistsViewModel
 
 @Composable
 fun FollowedArtistsScreen(

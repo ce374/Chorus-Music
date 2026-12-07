@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -34,9 +34,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import pushkar.chorus.music.R
-import pushkar.chorus.music.viewmodels.ConvertedSongLog
-import pushkar.chorus.music.viewmodels.CsvImportState
+import app.slashw.music.R
+import app.slashw.music.viewmodels.ConvertedSongLog
+import app.slashw.music.viewmodels.CsvImportState
 
 @Composable
 fun CsvColumnMappingDialog(

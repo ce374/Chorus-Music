@@ -1,15 +1,15 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import pushkar.chorus.music.constants.AddToPlaylistSortDescendingKey
-import pushkar.chorus.music.constants.AddToPlaylistSortTypeKey
-import pushkar.chorus.music.constants.PlaylistSortType
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.extensions.toEnum
-import pushkar.chorus.music.utils.SyncUtils
-import pushkar.chorus.music.utils.dataStore
+import app.slashw.music.constants.AddToPlaylistSortDescendingKey
+import app.slashw.music.constants.AddToPlaylistSortTypeKey
+import app.slashw.music.constants.PlaylistSortType
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.extensions.toEnum
+import app.slashw.music.utils.SyncUtils
+import app.slashw.music.utils.dataStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.SharingStarted

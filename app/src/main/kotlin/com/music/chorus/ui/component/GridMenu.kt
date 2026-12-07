@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component
+package app.slashw.music.ui.component
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -32,8 +32,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.media3.exoplayer.offline.Download
-import pushkar.chorus.music.R
-import pushkar.chorus.music.utils.makeTimeString
+import app.slashw.music.R
+import app.slashw.music.utils.makeTimeString
 
 val GridMenuItemHeight = 108.dp
 

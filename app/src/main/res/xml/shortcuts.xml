@@ -6,9 +6,9 @@
         android:shortcutId="search"
         android:shortcutShortLabel="@string/search">
         <intent
-            android:action="pushkar.chorus.music.action.SEARCH"
-            android:targetClass="pushkar.chorus.music.MainActivity"
-            android:targetPackage="pushkar.chorus.music" />
+            android:action="app.slashw.music.action.SEARCH"
+            android:targetClass="app.slashw.music.MainActivity"
+            android:targetPackage="app.slashw.music" />
     </shortcut>
     <shortcut
         android:enabled="true"
@@ -16,8 +16,8 @@
         android:shortcutId="library"
         android:shortcutShortLabel="@string/filter_library">
         <intent
-            android:action="pushkar.chorus.music.action.LIBRARY"
-            android:targetClass="pushkar.chorus.music.MainActivity"
-            android:targetPackage="pushkar.chorus.music" />
+            android:action="app.slashw.music.action.LIBRARY"
+            android:targetClass="app.slashw.music.MainActivity"
+            android:targetPackage="app.slashw.music" />
     </shortcut>
 </shortcuts>

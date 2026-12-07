@@ -1,7 +1,7 @@
-package pushkar.chorus.music.utils.potoken
+package app.slashw.music.utils.potoken
 
 import android.webkit.CookieManager
-import pushkar.chorus.music.utils.cipher.CipherDeobfuscator
+import app.slashw.music.utils.cipher.CipherDeobfuscator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.sync.Mutex

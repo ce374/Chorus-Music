@@ -1,11 +1,11 @@
-package pushkar.chorus.music.playback.queues
+package app.slashw.music.playback.queues
 
 import androidx.media3.common.MediaItem
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.extensions.toMediaItem
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.extensions.toMediaItem
 import com.music.innertube.YouTube
 import com.music.innertube.models.WatchEndpoint
-import pushkar.chorus.music.models.MediaMetadata
+import app.slashw.music.models.MediaMetadata
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first

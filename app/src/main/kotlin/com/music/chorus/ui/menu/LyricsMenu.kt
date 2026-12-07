@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import android.app.SearchManager
 import android.content.Intent
@@ -53,19 +53,19 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.R
-import pushkar.chorus.music.db.entities.LyricsEntity
-import pushkar.chorus.music.db.entities.SongEntity
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.ui.component.DefaultDialog
-import pushkar.chorus.music.ui.component.ListDialog
-import pushkar.chorus.music.ui.component.Material3MenuGroup
-import pushkar.chorus.music.ui.component.Material3MenuItemData
-import pushkar.chorus.music.ui.component.NewAction
-import pushkar.chorus.music.ui.component.NewActionGrid
-import pushkar.chorus.music.ui.component.TextFieldDialog
-import pushkar.chorus.music.viewmodels.LyricsMenuViewModel
+import app.slashw.music.LocalDatabase
+import app.slashw.music.R
+import app.slashw.music.db.entities.LyricsEntity
+import app.slashw.music.db.entities.SongEntity
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.ui.component.DefaultDialog
+import app.slashw.music.ui.component.ListDialog
+import app.slashw.music.ui.component.Material3MenuGroup
+import app.slashw.music.ui.component.Material3MenuItemData
+import app.slashw.music.ui.component.NewAction
+import app.slashw.music.ui.component.NewActionGrid
+import app.slashw.music.ui.component.TextFieldDialog
+import app.slashw.music.viewmodels.LyricsMenuViewModel
 
 @Composable
 fun LyricsMenu(

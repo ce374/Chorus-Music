@@ -14,19 +14,10 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "chorusmusic"
+rootProject.name = "slashw"
 include(
     ":app",
     ":innertube",
-    ":paxsenixlyrics",
     ":kugou",
-    ":betterlyrics",
-    ":lrclib",
-    ":simpmusic",
-    ":youlyplus",
-    ":artistvideo",
-    ":canvas",
-    ":chorusmusiccanvas",
-    ":applecanvas",
-    ":unison"
+    ":lrclib"
 )

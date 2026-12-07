@@ -1,7 +1,7 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 import androidx.navigation.NavController
-import pushkar.chorus.music.ui.screens.Screens
+import app.slashw.music.ui.screens.Screens
 
 fun NavController.backToMain() {
     val mainRoutes = Screens.MainScreens.map { it.route }
@@ -12,7 +12,7 @@ fun NavController.backToMain() {
     if (targetEntry != null) {
         popBackStack(targetEntry.destination.id, inclusive = false)
     } else {
-        navigate(Screens.Home.route) {
+        navigate(Screens.Search.route) {
             popUpTo(graph.startDestinationId) {
                 inclusive = false
             }

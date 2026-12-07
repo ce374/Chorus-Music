@@ -1,4 +1,4 @@
-package pushkar.chorus.music.viewmodels
+package app.slashw.music.viewmodels
 
 import android.content.Context
 import androidx.lifecycle.SavedStateHandle
@@ -8,12 +8,12 @@ import com.music.innertube.YouTube
 import com.music.innertube.models.BrowseEndpoint
 import com.music.innertube.models.filterExplicit
 import com.music.innertube.models.filterVideoSongs
-import pushkar.chorus.music.constants.HideExplicitKey
-import pushkar.chorus.music.constants.HideVideoSongsKey
-import pushkar.chorus.music.models.ItemsPage
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
-import pushkar.chorus.music.utils.reportException
+import app.slashw.music.constants.HideExplicitKey
+import app.slashw.music.constants.HideVideoSongsKey
+import app.slashw.music.models.ItemsPage
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
+import app.slashw.music.utils.reportException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow

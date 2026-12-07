@@ -1,4 +1,4 @@
-package pushkar.chorus.music.lyrics
+package app.slashw.music.lyrics
 
 import android.content.Context
 import com.music.innertube.YouTube

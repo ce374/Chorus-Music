@@ -1,6 +1,6 @@
-package pushkar.chorus.music.utils
+package app.slashw.music.utils
 
-import pushkar.chorus.music.BuildConfig
+import app.slashw.music.BuildConfig
 import timber.log.Timber
 import java.security.MessageDigest
 import java.util.concurrent.atomic.AtomicLong

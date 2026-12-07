@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.theme
+package app.slashw.music.ui.theme
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb

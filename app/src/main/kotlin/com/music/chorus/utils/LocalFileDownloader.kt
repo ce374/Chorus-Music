@@ -1,5 +1,5 @@
-package pushkar.chorus.music.utils
-import pushkar.chorus.music.R
+package app.slashw.music.utils
+import app.slashw.music.R
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

@@ -1,10 +1,10 @@
-package pushkar.chorus.music.db.daos
+package app.slashw.music.db.daos
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import pushkar.chorus.music.db.entities.SpeedDialItem
+import app.slashw.music.db.entities.SpeedDialItem
 import kotlinx.coroutines.flow.Flow
 
 @Dao

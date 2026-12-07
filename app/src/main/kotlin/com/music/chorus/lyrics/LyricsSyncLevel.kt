@@ -1,4 +1,4 @@
-package pushkar.chorus.music.lyrics
+package app.slashw.music.lyrics
 
 enum class LyricsSyncLevel(val label: String) {
     PLAIN("Plain lyrics"), LINE("Line synced"), WORD("Word by word");

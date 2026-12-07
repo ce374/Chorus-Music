@@ -1,4 +1,4 @@
-package pushkar.chorus.music.playback.audio
+package app.slashw.music.playback.audio
 
 import android.content.Context
 import android.media.MediaCodec

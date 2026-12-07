@@ -1,4 +1,4 @@
-package pushkar.chorus.music.db.entities
+package app.slashw.music.db.entities
 
 import androidx.room.Embedded
 import androidx.room.Relation

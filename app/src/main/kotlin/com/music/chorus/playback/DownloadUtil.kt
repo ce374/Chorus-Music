@@ -1,4 +1,4 @@
-package pushkar.chorus.music.playback
+package app.slashw.music.playback
 
 import coil3.SingletonImageLoader
 import coil3.request.CachePolicy
@@ -17,22 +17,22 @@ import androidx.media3.exoplayer.offline.Download
 import androidx.media3.exoplayer.offline.DownloadManager
 import androidx.media3.exoplayer.offline.DownloadNotificationHelper
 import com.music.innertube.YouTube
-import pushkar.chorus.music.constants.AudioQuality
-import pushkar.chorus.music.constants.AudioQualityKey
-import pushkar.chorus.music.constants.IpVersionKey
+import app.slashw.music.constants.AudioQuality
+import app.slashw.music.constants.AudioQualityKey
+import app.slashw.music.constants.IpVersionKey
 import com.music.innertube.models.IpVersion
 import okhttp3.Dns
 import java.net.InetAddress
 import java.net.Inet4Address
 import java.net.Inet6Address
-import pushkar.chorus.music.db.MusicDatabase
-import pushkar.chorus.music.db.entities.FormatEntity
-import pushkar.chorus.music.db.entities.SongEntity
-import pushkar.chorus.music.di.DownloadCache
-import pushkar.chorus.music.di.PlayerCache
-import pushkar.chorus.music.ui.utils.resize
-import pushkar.chorus.music.utils.YTPlayerUtils
-import pushkar.chorus.music.utils.enumPreference
+import app.slashw.music.db.MusicDatabase
+import app.slashw.music.db.entities.FormatEntity
+import app.slashw.music.db.entities.SongEntity
+import app.slashw.music.di.DownloadCache
+import app.slashw.music.di.PlayerCache
+import app.slashw.music.ui.utils.resize
+import app.slashw.music.utils.YTPlayerUtils
+import app.slashw.music.utils.enumPreference
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -63,7 +63,7 @@ constructor(
     @PlayerCache val playerCache: SimpleCache,
 ) {
     private val connectivityManager = context.getSystemService<ConnectivityManager>()!!
-    private val downloadQuality by enumPreference(context, pushkar.chorus.music.constants.DownloadQualityKey, pushkar.chorus.music.constants.DownloadQuality.YOUTUBE)
+    private val downloadQuality by enumPreference(context, app.slashw.music.constants.DownloadQualityKey, app.slashw.music.constants.DownloadQuality.YOUTUBE)
     private val ipVersion by enumPreference(context, IpVersionKey, IpVersion.AUTO)
     private val songUrlCache = HashMap<String, Pair<String, Long>>()
 

@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.utils
+package app.slashw.music.ui.utils
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring

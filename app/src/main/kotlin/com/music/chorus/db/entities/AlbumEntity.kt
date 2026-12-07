@@ -1,4 +1,4 @@
-package pushkar.chorus.music.db.entities
+package app.slashw.music.db.entities
 
 import androidx.compose.runtime.Immutable
 import androidx.room.ColumnInfo

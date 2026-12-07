@@ -1,4 +1,4 @@
-package pushkar.chorus.music.utils.potoken
+package app.slashw.music.utils.potoken
 
 import android.content.Context
 import android.webkit.ConsoleMessage
@@ -17,7 +17,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import androidx.annotation.MainThread
 import androidx.collection.ArrayMap
 import com.music.innertube.YouTube
-import pushkar.chorus.music.BuildConfig
+import app.slashw.music.BuildConfig
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope

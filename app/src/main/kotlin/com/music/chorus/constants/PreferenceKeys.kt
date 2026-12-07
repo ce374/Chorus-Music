@@ -1,4 +1,4 @@
-package pushkar.chorus.music.constants
+package app.slashw.music.constants
 
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.floatPreferencesKey
@@ -105,7 +105,8 @@ val AudioQualityKey = stringPreferencesKey("audioQuality")
 val IpVersionKey = stringPreferencesKey("ipVersion")
 
 enum class AudioQuality {
-    OPUS
+    OPUS,
+    AAC
 }
 
 val DownloadQualityKey = stringPreferencesKey("downloadQuality")
@@ -385,16 +386,8 @@ enum class QuickPicks {
 enum class PreferredLyricsProvider {
     LRCLIB,
     KUGOU,
-    BETTER_LYRICS,
-    SIMPMUSIC,
-    YOULYPLUS,
-    PAXSENIX,
-    UNISON,
     MUSIXMATCH,
-    LRC_RED,
-    BINI_LYRICS,
-    GENIUS,
-    MEGALOBIZ
+    GENIUS
 }
 
 enum class PlayerStyle {

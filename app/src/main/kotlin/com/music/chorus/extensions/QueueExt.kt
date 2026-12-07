@@ -1,14 +1,14 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.models.PersistQueue
-import pushkar.chorus.music.models.QueueData
-import pushkar.chorus.music.models.QueueType
-import pushkar.chorus.music.playback.queues.ListQueue
-import pushkar.chorus.music.playback.queues.LocalAlbumRadio
-import pushkar.chorus.music.playback.queues.Queue
-import pushkar.chorus.music.playback.queues.YouTubeAlbumRadio
-import pushkar.chorus.music.playback.queues.YouTubeQueue
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.models.PersistQueue
+import app.slashw.music.models.QueueData
+import app.slashw.music.models.QueueType
+import app.slashw.music.playback.queues.ListQueue
+import app.slashw.music.playback.queues.LocalAlbumRadio
+import app.slashw.music.playback.queues.Queue
+import app.slashw.music.playback.queues.YouTubeAlbumRadio
+import app.slashw.music.playback.queues.YouTubeQueue
 
 fun Queue.toPersistQueue(
     title: String?,

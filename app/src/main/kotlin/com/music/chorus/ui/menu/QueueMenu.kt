@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import android.content.Intent
 import android.content.res.Configuration
@@ -53,30 +53,30 @@ import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalDownloadUtil
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.LocalSyncUtils
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.ListItemHeight
-import pushkar.chorus.music.constants.ListThumbnailSize
-import pushkar.chorus.music.extensions.toMediaItem
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.playback.ExoDownloadService
-import pushkar.chorus.music.playback.queues.YouTubeQueue
-import pushkar.chorus.music.ui.component.BottomSheetState
-import pushkar.chorus.music.ui.component.ListDialog
-import pushkar.chorus.music.ui.component.Material3MenuGroup
-import pushkar.chorus.music.ui.component.Material3MenuItemData
-import pushkar.chorus.music.ui.component.MediaMetadataListItem
-import pushkar.chorus.music.ui.component.NewAction
-import pushkar.chorus.music.ui.component.NewActionGrid
-import pushkar.chorus.music.utils.listItemShape
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalDownloadUtil
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.LocalSyncUtils
+import app.slashw.music.R
+import app.slashw.music.constants.ListItemHeight
+import app.slashw.music.constants.ListThumbnailSize
+import app.slashw.music.extensions.toMediaItem
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.playback.ExoDownloadService
+import app.slashw.music.playback.queues.YouTubeQueue
+import app.slashw.music.ui.component.BottomSheetState
+import app.slashw.music.ui.component.ListDialog
+import app.slashw.music.ui.component.Material3MenuGroup
+import app.slashw.music.ui.component.Material3MenuItemData
+import app.slashw.music.ui.component.MediaMetadataListItem
+import app.slashw.music.ui.component.NewAction
+import app.slashw.music.ui.component.NewActionGrid
+import app.slashw.music.utils.listItemShape
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
-import pushkar.chorus.music.models.QueueItemSource
+import app.slashw.music.models.QueueItemSource
 
 @Composable
 fun QueueMenu(
@@ -518,15 +518,15 @@ fun QueueMenu(
                                 refetchIconDegree -= 360
                                 androidx.media3.exoplayer.offline.DownloadService.sendRemoveDownload(
                                     context,
-                                    pushkar.chorus.music.playback.ExoDownloadService::class.java,
+                                    app.slashw.music.playback.ExoDownloadService::class.java,
                                     mediaMetadata.id,
                                     false
                                 )
                                 val intent = android.content.Intent(
                                     context,
-                                    pushkar.chorus.music.playback.MusicService::class.java
+                                    app.slashw.music.playback.MusicService::class.java
                                 ).apply {
-                                    action = "pushkar.chorus.music.ACTION_CLEAR_SONG_CACHE"
+                                    action = "app.slashw.music.ACTION_CLEAR_SONG_CACHE"
                                     putExtra("songId", mediaMetadata.id)
                                 }
                                 context.startService(intent)

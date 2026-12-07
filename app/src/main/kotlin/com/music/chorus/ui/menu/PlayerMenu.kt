@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.menu
+package app.slashw.music.ui.menu
 
 import android.content.Context
 import android.content.res.Configuration
@@ -70,25 +70,25 @@ import androidx.media3.exoplayer.offline.DownloadRequest
 import androidx.media3.exoplayer.offline.DownloadService
 import androidx.navigation.NavController
 import com.music.innertube.YouTube
-import pushkar.chorus.music.LocalDatabase
-import pushkar.chorus.music.LocalDownloadUtil
-import pushkar.chorus.music.LocalPlayerConnection
-import pushkar.chorus.music.R
-import pushkar.chorus.music.constants.EnableExportAsMp3Key
-import pushkar.chorus.music.constants.ExportDirectoryUriKey
-import pushkar.chorus.music.constants.ExportedSongIdsKey
-import pushkar.chorus.music.constants.ExportingSongIdsKey
-import pushkar.chorus.music.constants.ListItemHeight
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.playback.ExoDownloadService
-import pushkar.chorus.music.ui.component.BottomSheetState
-import pushkar.chorus.music.ui.component.ListDialog
-import pushkar.chorus.music.ui.component.Material3MenuGroup
-import pushkar.chorus.music.ui.component.Material3MenuItemData
-import pushkar.chorus.music.ui.component.NewAction
-import pushkar.chorus.music.ui.component.NewActionGrid
-import pushkar.chorus.music.ui.component.VolumeSlider
-import pushkar.chorus.music.utils.rememberPreference
+import app.slashw.music.LocalDatabase
+import app.slashw.music.LocalDownloadUtil
+import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.R
+import app.slashw.music.constants.EnableExportAsMp3Key
+import app.slashw.music.constants.ExportDirectoryUriKey
+import app.slashw.music.constants.ExportedSongIdsKey
+import app.slashw.music.constants.ExportingSongIdsKey
+import app.slashw.music.constants.ListItemHeight
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.playback.ExoDownloadService
+import app.slashw.music.ui.component.BottomSheetState
+import app.slashw.music.ui.component.ListDialog
+import app.slashw.music.ui.component.Material3MenuGroup
+import app.slashw.music.ui.component.Material3MenuItemData
+import app.slashw.music.ui.component.NewAction
+import app.slashw.music.ui.component.NewActionGrid
+import app.slashw.music.ui.component.VolumeSlider
+import app.slashw.music.utils.rememberPreference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.math.log2
@@ -180,7 +180,7 @@ fun PlayerMenu(
         remember(exportingSongIds, mediaMetadata.id) { exportingSongIds.split(",").contains(mediaMetadata.id) }
     val isExported =
         remember(exportedSongIds, mediaMetadata.id) { exportedSongIds.split(",").contains(mediaMetadata.id) }
-    val ringtoneViewModel = pushkar.chorus.music.LocalRingtoneViewModel.current
+    val ringtoneViewModel = app.slashw.music.LocalRingtoneViewModel.current
 
     AddToPlaylistDialog(
         isVisible = showChoosePlaylistDialog,
@@ -437,7 +437,7 @@ fun PlayerMenu(
                     add(
                         Material3MenuItemData(
                             customComposable = {
-                                pushkar.chorus.music.ui.component.CastButton(asMenuItem = true)
+                                app.slashw.music.ui.component.CastButton(asMenuItem = true)
                             }
                         )
                     )
@@ -595,7 +595,7 @@ fun PlayerMenu(
                                         onDismiss()
                                     } else {
                                         onDismiss()
-                                        pushkar.chorus.music.playback.AudioExportService.start(
+                                        app.slashw.music.playback.AudioExportService.start(
                                             context = context,
                                             songId = mediaMetadata.id,
                                             songTitle = mediaMetadata.title,

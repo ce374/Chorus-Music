@@ -1,7 +1,7 @@
-package pushkar.chorus.music.models
+package app.slashw.music.models
 
 import com.music.innertube.models.YTItem
-import pushkar.chorus.music.db.entities.LocalItem
+import app.slashw.music.db.entities.LocalItem
 
 data class SimilarRecommendation(
     val title: LocalItem,

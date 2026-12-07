@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.component.shimmer
+package app.slashw.music.ui.component.shimmer
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

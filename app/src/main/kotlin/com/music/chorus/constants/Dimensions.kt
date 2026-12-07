@@ -1,4 +1,4 @@
-package pushkar.chorus.music.constants
+package app.slashw.music.constants
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring

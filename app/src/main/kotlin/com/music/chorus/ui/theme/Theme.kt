@@ -1,4 +1,4 @@
-package pushkar.chorus.music.ui.theme
+package app.slashw.music.ui.theme
 
 import android.graphics.Bitmap
 import android.os.Build

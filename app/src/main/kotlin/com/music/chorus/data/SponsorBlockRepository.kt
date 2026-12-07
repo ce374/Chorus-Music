@@ -1,6 +1,6 @@
-package pushkar.chorus.music.data
+package app.slashw.music.data
 
-import pushkar.chorus.music.models.SponsorBlockSegment
+import app.slashw.music.models.SponsorBlockSegment
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient

@@ -1,10 +1,10 @@
-package pushkar.chorus.music.lyrics
+package app.slashw.music.lyrics
 
 import android.content.Context
 import com.music.kugou.KuGou
-import pushkar.chorus.music.constants.EnableKugouKey
-import pushkar.chorus.music.utils.dataStore
-import pushkar.chorus.music.utils.get
+import app.slashw.music.constants.EnableKugouKey
+import app.slashw.music.utils.dataStore
+import app.slashw.music.utils.get
 
 object KuGouLyricsProvider : LyricsProvider {
     override val name = "Kugou"

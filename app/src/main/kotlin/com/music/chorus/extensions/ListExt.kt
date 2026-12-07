@@ -1,8 +1,8 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
-import pushkar.chorus.music.db.entities.Album
-import pushkar.chorus.music.db.entities.Playlist
-import pushkar.chorus.music.db.entities.Song
+import app.slashw.music.db.entities.Album
+import app.slashw.music.db.entities.Playlist
+import app.slashw.music.db.entities.Song
 
 fun <T> List<T>.reversed(reversed: Boolean) = if (reversed) asReversed() else this
 

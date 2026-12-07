@@ -1,4 +1,4 @@
-package pushkar.chorus.music.di
+package app.slashw.music.di
 
 import javax.inject.Qualifier
 

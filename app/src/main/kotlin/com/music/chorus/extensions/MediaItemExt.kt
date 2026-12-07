@@ -1,4 +1,4 @@
-package pushkar.chorus.music.extensions
+package app.slashw.music.extensions
 
 import android.net.Uri
 import android.os.Bundle
@@ -6,10 +6,10 @@ import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata.MEDIA_TYPE_MUSIC
 import com.music.innertube.models.SongItem
-import pushkar.chorus.music.db.entities.Song
-import pushkar.chorus.music.models.MediaMetadata
-import pushkar.chorus.music.models.toMediaMetadata
-import pushkar.chorus.music.ui.utils.resize
+import app.slashw.music.db.entities.Song
+import app.slashw.music.models.MediaMetadata
+import app.slashw.music.models.toMediaMetadata
+import app.slashw.music.ui.utils.resize
 import java.util.Locale
 
 val MediaItem.metadata: MediaMetadata?

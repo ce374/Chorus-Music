@@ -1,4 +1,4 @@
-package pushkar.chorus.music.playback.audio
+package app.slashw.music.playback.audio
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor

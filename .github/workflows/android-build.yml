@@ -29,9 +29,7 @@ jobs:
       run: chmod +x gradlew
 
     - name: Build Release APK
-      run: ./gradlew :app:assembleRelease --no-daemon
-      env:
-        GRADLE_OPTS: -Xmx3g
+      run: ./gradlew :app:assembleRelease --no-daemon -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" 
 
     - name: Rename APK
       run: |

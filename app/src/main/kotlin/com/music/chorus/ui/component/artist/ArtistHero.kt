@@ -46,7 +46,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import app.slashw.music.R
-import app.slashw.music.artistvideo.ArtistVideo
 import app.slashw.music.ui.utils.resize
 import app.slashw.music.utils.rememberPreference
 
@@ -83,13 +82,7 @@ fun ArtistHero(
                 .height(artSizeDp)
                 .offset { IntOffset(x = 0, y = parallaxOffset) }
         ) {
-            if (backgroundVideoUrl != null && showArtistBackgroundVideo) {
-                ArtistVideo(
-                    videoUrl = backgroundVideoUrl,
-                    modifier = Modifier.fillMaxSize(),
-                    onClick = { }
-                )
-            } else if (thumbnail != null) {
+                if (thumbnail != null) {
                 AsyncImage(
                     model = thumbnail.resize(1200, 1200),
                     contentDescription = null,
@@ -153,20 +146,6 @@ fun ArtistHero(
                 horizontalArrangement = Arrangement.Center,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                if (showArtistVideo && !(showArtistBackgroundVideo && backgroundVideoUrl != null)) {
-                    artistVideoUrl?.let { videoUrl ->
-                        ArtistVideo(
-                            videoUrl = videoUrl,
-                            modifier = Modifier
-                                .size(48.dp)
-                                .clip(CircleShape)
-                                .border(2.dp, MaterialTheme.colorScheme.primary, CircleShape),
-                            onClick = onPlayVideo
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                    }
-                }
-
                 Text(
                     text = artistName ?: "Unknown Artist",
                     style = MaterialTheme.typography.headlineLarge,

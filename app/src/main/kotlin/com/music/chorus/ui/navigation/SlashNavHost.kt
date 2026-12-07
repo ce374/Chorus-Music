@@ -32,7 +32,7 @@ fun SlashNavHost(
     navController: NavHostController,
     snackbarHostState: SnackbarHostState,
 ) {
-    val scrollBehavior = TopAppBarScrollBehaviorHelper.create()
+    val scrollBehavior = androidx.compose.material3.TopAppBarDefaults.pinnedScrollBehavior()
     NavHost(
         navController = navController,
         startDestination = Screens.Search.route,
@@ -159,7 +159,3 @@ fun SlashNavHost(
     }
 }
 
-private object TopAppBarScrollBehaviorHelper {
-    fun create(): TopAppBarScrollBehavior =
-        androidx.compose.material3.TopAppBarDefaults.pinnedScrollBehavior()
-}

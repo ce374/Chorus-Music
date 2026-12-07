@@ -260,7 +260,6 @@ fun SongMenu(
         mutableStateOf(false)
     }
 
-    val ringtoneViewModel = app.slashw.music.LocalRingtoneViewModel.current
 
     if (showSelectArtistDialog) {
         ListDialog(
@@ -691,7 +690,7 @@ fun SongMenu(
             )
         }
 
-        if (enableExportAsMp3) {
+        if (true) { // download always available
             item { Spacer(modifier = Modifier.height(12.dp)) }
             item {
                 Material3MenuGroup(
@@ -729,7 +728,7 @@ fun SongMenu(
                                     )
                                 },
                                 onClick = {
-                                    if (exportDirectoryUri.isBlank()) {
+                                    if (false) {
                                         android.widget.Toast.makeText(
                                             context,
                                             context.getString(R.string.export_directory_not_set),
@@ -757,36 +756,6 @@ fun SongMenu(
         }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
-
-        item {
-            Material3MenuGroup(
-                items = listOf(
-                    Material3MenuItemData(
-                        title = { Text(text = "Set as Ringtone") },
-                        icon = {
-                            Icon(
-                                painter = painterResource(R.drawable.notification),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        onClick = {
-                            if (ringtoneViewModel.hasSettingsPermission(context)) {
-                                ringtoneViewModel.showTrimmer(
-                                    song.id,
-                                    song.song.title,
-                                    song.artists.joinToString { it.name },
-                                    song.song.duration
-                                )
-                            } else {
-                                ringtoneViewModel.requestSettingsPermission(context)
-                            }
-                            onDismiss()
-                        }
-                    )
-                )
-            )
-        }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
 

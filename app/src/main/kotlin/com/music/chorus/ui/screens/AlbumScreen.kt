@@ -124,7 +124,6 @@ import app.slashw.music.ui.menu.SongMenu
 import app.slashw.music.ui.menu.YouTubeAlbumMenu
 import app.slashw.music.ui.utils.backToMain
 import app.slashw.music.ui.utils.fadingEdge
-import app.slashw.music.ui.player.CanvasArtworkPlayer
 import app.slashw.music.utils.listItemShape
 import app.slashw.music.utils.rememberPreference
 import app.slashw.music.viewmodels.AlbumViewModel
@@ -163,11 +162,7 @@ fun AlbumScreen(
     val albumCanvasEnabledPref by rememberPreference(key = AlbumCanvasEnabledKey, defaultValue = false)
     val albumCanvasEnabled = if (dataSaverEnabled) false else albumCanvasEnabledPref
 
-    val canvasArtwork = rememberAlbumCanvas(
-        albumTitle = albumWithSongs?.album?.title,
-        artistName = albumWithSongs?.artists?.firstOrNull()?.name,
-        firstSongTitle = albumWithSongs?.songs?.firstOrNull()?.song?.title
-    )
+    val canvasArtwork: Nothing? = null
 
     val filteredSongs = remember(albumWithSongs, hideExplicit, hideVideoSongs) {
         var songs = albumWithSongs?.songs ?: emptyList()
@@ -290,16 +285,7 @@ fun AlbumScreen(
                                 alignment = Alignment.Center
                             )
 
-                            if (albumCanvasEnabled && canvasArtwork != null) {
-                                CanvasArtworkPlayer(
-                                    primaryUrl = canvasArtwork.animated,
-                                    fallbackUrl = canvasArtwork.videoUrl,
-                                    isPlaying = true,
-                                    modifier = Modifier.fillMaxSize()
-                                )
-                            }
-
-                            Box(
+                                                        Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(160.dp)

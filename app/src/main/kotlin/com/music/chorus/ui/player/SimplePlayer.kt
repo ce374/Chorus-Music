@@ -61,6 +61,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -74,6 +75,7 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import app.slashw.music.LocalPlayerConnection
+import app.slashw.music.extensions.metadata
 import app.slashw.music.R
 import app.slashw.music.constants.LyricsClickKey
 import app.slashw.music.models.MediaMetadata
@@ -455,7 +457,7 @@ private fun QueueList(
         ),
         modifier = Modifier
             .fillMaxWidth()
-            .weight(1f),
+            .fillMaxSize(),
     ) {
         itemsIndexed(queueWindows) { index, window ->
             val metadata = window.mediaItem?.metadata as? MediaMetadata
@@ -466,7 +468,7 @@ private fun QueueList(
                     .padding(horizontal = 16.dp, vertical = 10.dp),
             ) {
                 Text(
-                    text = metadata?.title ?: window.mediaItem?.mediaMetadata?.title ?: "",
+                    text = metadata?.title ?: window.mediaItem?.mediaMetadata?.title?.toString() ?: "",
                     color = if (index == currentWindowIndex) {
                         MaterialTheme.colorScheme.primary
                     } else {

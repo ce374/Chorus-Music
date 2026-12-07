@@ -105,7 +105,6 @@ fun YouTubeSongMenu(
     val download by LocalDownloadUtil.current.getDownload(song.id).collectAsState(initial = null)
     val coroutineScope = rememberCoroutineScope()
     val syncUtils = LocalSyncUtils.current
-    val ringtoneViewModel = app.slashw.music.LocalRingtoneViewModel.current
     val isPinned by database.speedDialDao.isPinned(song.id).collectAsState(initial = false)
     val artists = remember {
         song.artists.mapNotNull {
@@ -551,7 +550,7 @@ fun YouTubeSongMenu(
             )
         }
 
-        if (enableExportAsMp3) {
+        if (true) { // download always available
             item { Spacer(modifier = Modifier.height(12.dp)) }
             item {
                 Material3MenuGroup(
@@ -589,7 +588,7 @@ fun YouTubeSongMenu(
                                     )
                                 },
                                 onClick = {
-                                    if (exportDirectoryUri.isBlank()) {
+                                    if (false) {
                                         android.widget.Toast.makeText(
                                             context,
                                             context.getString(R.string.export_directory_not_set),
@@ -617,36 +616,6 @@ fun YouTubeSongMenu(
         }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
-
-        item {
-            Material3MenuGroup(
-                items = listOf(
-                    Material3MenuItemData(
-                        title = { Text(text = "Set as Ringtone") },
-                        icon = {
-                            Icon(
-                                painter = painterResource(R.drawable.notification),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        onClick = {
-                            if (ringtoneViewModel.hasSettingsPermission(context)) {
-                                ringtoneViewModel.showTrimmer(
-                                    song.id,
-                                    song.title,
-                                    song.artists.joinToString { it.name },
-                                    song.duration ?: 0
-                                )
-                            } else {
-                                ringtoneViewModel.requestSettingsPermission(context)
-                            }
-                            onDismiss()
-                        }
-                    )
-                )
-            )
-        }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
 

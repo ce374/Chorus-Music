@@ -493,4 +493,13 @@
     <string name="canvas_source_chorus">Chorus Music</string>
     <string name="canvas_source_tidal">Tidal</string>
     <string name="canvas_source_spotify">Spotify</string>
+    <string name="download_channel_name">Downloads</string>
+    <string name="downloading_songs">Downloading %1$d / %2$d</string>
+    <string name="download_complete">Download complete</string>
+    <string name="download_failed_count">Download finished (%1$d failed)</string>
+    <string name="stop_sleep_timer">Stop</string>
+    <string name="dark_mode">Dark mode</string>
+    <string name="follow_system">Follow system</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
 </resources>

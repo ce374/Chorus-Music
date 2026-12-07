@@ -63,7 +63,7 @@ import com.music.innertube.models.WatchEndpoint
 import java.net.URLEncoder
 import app.slashw.music.LocalPlayerConnection
 import app.slashw.music.R
-import app.slashw.music.extensions.toMediaMetadata
+import app.slashw.music.models.toMediaMetadata
 import app.slashw.music.models.ItemsPage
 import app.slashw.music.playback.queues.YouTubeQueue
 import app.slashw.music.ui.menu.YouTubeSongMenu
@@ -359,7 +359,7 @@ private fun SongResultRow(
             Text(
                 text = listOfNotNull(
                     song.artists.joinToString { it.name },
-                    song.album?.title,
+                    song.album?.name,
                     song.duration?.let { formatDuration(it) },
                 ).joinToString(" • "),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

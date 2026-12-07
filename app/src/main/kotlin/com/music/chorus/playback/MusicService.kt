@@ -124,7 +124,6 @@ import java.net.InetAddress
 import java.net.Inet4Address
 import java.net.Inet6Address
 import app.slashw.music.db.MusicDatabase
-import app.slashw.music.db.entities.Event
 import app.slashw.music.db.entities.FormatEntity
 import app.slashw.music.db.entities.LyricsEntity
 import app.slashw.music.db.entities.RelatedSongMap
@@ -143,7 +142,6 @@ import app.slashw.music.extensions.toEnum
 import app.slashw.music.extensions.toMediaItem
 import app.slashw.music.extensions.toPersistQueue
 import app.slashw.music.extensions.toQueue
-import app.slashw.music.chorusmusic.updater.downloadmanager.ChorusNotificationProvider
 import app.slashw.music.lyrics.LyricsHelper
 import app.slashw.music.models.PersistPlayerState
 import app.slashw.music.models.PersistQueue
@@ -161,7 +159,6 @@ import app.slashw.music.utils.YTPlayerUtils
 import app.slashw.music.utils.dataStore
 import app.slashw.music.utils.get
 import app.slashw.music.utils.reportException
-import app.slashw.music.widget.MusicWidgetReceiver
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -519,25 +516,6 @@ class MusicService :
                 }
             }
         }
-
-        scope.launch {
-            dataStore.data
-                .map {
-                    val listenBrainz = it[app.slashw.music.constants.ListenBrainzEnabledKey] ?: false
-                    val dataSaver = it[app.slashw.music.constants.DataSaverEnabledKey] ?: false
-                    if (dataSaver) false else listenBrainz
-                }
-                .distinctUntilChanged()
-                .collect { listenBrainzEnabled = it }
-        }
-
-        scope.launch {
-            dataStore.data
-                .map { it[app.slashw.music.constants.ListenBrainzTokenKey] ?: "" }
-                .distinctUntilChanged()
-                .collect { listenBrainzToken = it }
-        }
-
         var isFirstQualityEmit = true
         scope.launch {
             dataStore.data
@@ -612,7 +590,6 @@ class MusicService :
 
         currentSong.debounce(1000).collect(scope) { song ->
             updateNotification()
-            updateWidgetUI(player.isPlaying)
         }
 
         var previousPolicy: String? = null
@@ -1871,7 +1848,6 @@ class MusicService :
         }
 
         if (events.containsAny(Player.EVENT_IS_PLAYING_CHANGED)) {
-            updateWidgetUI(player.isPlaying)
             if (player.isPlaying) {
                 acquireWifiLock()
             } else {
@@ -1997,13 +1973,6 @@ class MusicService :
         if (playbackParameters.speed != lastPlaybackSpeed) {
             lastPlaybackSpeed = playbackParameters.speed
     
-            discordUpdateJob = scope.launch {
-                delay(1000)
-                if (player.playWhenReady && player.playbackState == Player.STATE_READY) {
-                    currentSong.value?.let { song ->
-                        }
-                }
-            }
         }
     }
 
@@ -2477,18 +2446,6 @@ class MusicService :
             DefaultDataSource.Factory(this, createCacheDataSource())
         ) { dataSpec ->
             val mediaId = dataSpec.key ?: error("No media id")
-                val localUri = android.net.Uri.parse(mediaId)
-                try {
-                    contentResolver.openFileDescriptor(localUri, "r")?.close()
-                } catch (e: java.io.FileNotFoundException) {
-                    throw androidx.media3.common.PlaybackException(
-                        "Local file deleted",
-                        e,
-                        androidx.media3.common.PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND
-                    )
-                }
-                return@Factory dataSpec
-            }
 
             var shouldBypassCache = bypassCacheForQualityChange.contains(mediaId)
 
@@ -2691,25 +2648,6 @@ class MusicService :
         val mediaItem = eventTime.timeline.getWindow(eventTime.windowIndex, Timeline.Window()).mediaItem
         val historyDurationMs = 30000f
 
-            !dataStore.get(PauseListenHistoryKey, false)
-        ) {
-            database.query {
-                incrementTotalPlayTime(mediaItem.mediaId, playbackStats.totalPlayTimeMs)
-                try {
-                    insert(
-                        Event(
-                            songId = mediaItem.mediaId,
-                            timestamp = LocalDateTime.now(),
-                            playTime = playbackStats.totalPlayTimeMs,
-                            tzOffsetMinutes = java.time.OffsetDateTime.now().offset.totalSeconds / 60,
-                            playbackSource = if (currentQueue is app.slashw.music.playback.queues.YouTubeQueue) "YOUTUBE_QUEUE" else "LOCAL_OR_LIST_QUEUE",
-                        ),
-                    )
-                } catch (_: SQLException) {
-                }
-            }
-        }
-
         if (playbackStats.totalPlayTimeMs >= historyDurationMs) {
             CoroutineScope(Dispatchers.IO).launch {
                 val playbackUrl = database.format(mediaItem.mediaId).first()?.playbackUrl
@@ -2801,8 +2739,6 @@ class MusicService :
 
     override fun onDestroy() {
         isRunning = false
-        lockscreenPlayerManager?.stop()
-        lockscreenPlayerManager = null
 
         internalControllerFuture?.let {
             try {
@@ -2903,13 +2839,6 @@ class MusicService :
                 Timber.tag(TAG).e(e, "Error releasing mediaSession")
             }
         }
-
-        // 6. Stop Discord presence
-        try {
-                } catch (e: Exception) {
-            Timber.tag(TAG).e(e, "Error stopping discord presence")
-        }
-
         // 7. Stop the service
         stopSelf()
     }
@@ -2929,30 +2858,7 @@ class MusicService :
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            MusicWidgetReceiver.ACTION_PLAY_PAUSE -> {
-                if (player.isPlaying) player.pause() else player.play()
-                updateWidgetUI(player.isPlaying)
-            }
-
-            MusicWidgetReceiver.ACTION_LIKE -> {
-                toggleLike()
-            }
-
-            MusicWidgetReceiver.ACTION_NEXT -> {
-                player.seekToNext()
-                updateWidgetUI(player.isPlaying)
-            }
-
-            MusicWidgetReceiver.ACTION_PREVIOUS -> {
-                player.seekToPrevious()
-                updateWidgetUI(player.isPlaying)
-            }
-
-            MusicWidgetReceiver.ACTION_UPDATE_WIDGET -> {
-                updateWidgetUI(player.isPlaying)
-            }
-
-            "app.slashw.music.ACTION_CLEAR_SONG_CACHE" -> {
+                                                                        "app.slashw.music.ACTION_CLEAR_SONG_CACHE" -> {
                 val songId = intent.getStringExtra("songId")
                 if (songId != null) {
                     songUrlCache.keys.filter { it.startsWith("${songId}_") }.forEach {
@@ -2965,31 +2871,7 @@ class MusicService :
         return super.onStartCommand(intent, flags, startId)
     }
 
-    private fun updateWidgetUI(isPlaying: Boolean) {
-        scope.launch {
-            try {
-                val songData = currentSong.value
-                val song = songData?.song
-                val songTitle = song?.title ?: getString(R.string.no_song_playing)
-                val artistName = songData?.artists?.joinToString(", ") { it.name } ?: getString(R.string.tap_to_open)
-                val isLiked = songData?.song?.liked == true
-
-                widgetManager.updateWidgets(
-                    title = songTitle,
-                    artist = artistName,
-                    artworkUri = song?.thumbnailUrl,
-                    isPlaying = isPlaying,
-                    isLiked = isLiked,
-                    duration = if (player.duration != C.TIME_UNSET) player.duration else 0,
-                    currentPosition = player.currentPosition
-                )
-            } catch (e: Exception) {
-
-            }
-        }
-    }
-
-    private var widgetUpdateJob: Job? = null
+        private var widgetUpdateJob: Job? = null
 
             private fun shareSong() {
         val songData = currentSong.value
@@ -3192,5 +3074,4 @@ class MusicService :
             }
         }
     }
-
-        }
+}

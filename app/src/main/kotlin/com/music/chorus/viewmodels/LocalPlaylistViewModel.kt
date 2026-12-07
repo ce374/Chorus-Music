@@ -152,40 +152,4 @@ constructor(
             }
         }
     }
-, onDone: () -> Unit = {}) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val p = playlist.value?.playlist ?: return@launch
-            try {
-                if (p.syncUrl != null) {
-                    val source = importRepository.addPlaylistByUrl(p.syncUrl)
-                    val modifiedSource = when (source) {
-                        else -> source
-                    }
-                    importRepository.importSources(listOf(source), onProgress)
-                } else if (p.browseId != null) {
-                    val playlistPage = YouTube.playlist(p.browseId)
-                        .getOrNull() ?: return@launch
-                    database.transaction {
-                        clearPlaylist(p.id)
-                        playlistPage.songs
-                            .map(SongItem::toMediaMetadata)
-                            .onEach { insert(it) }
-                            .mapIndexed { position, song ->
-                                app.slashw.music.db.entities.PlaylistSongMap(
-                                    songId = song.id,
-                                    playlistId = p.id,
-                                    position = position,
-                                    setVideoId = song.setVideoId
-                                )
-                            }
-                            .forEach { insert(it) }
-                    }
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            } finally {
-                withContext(Dispatchers.Main) { onDone() }
-            }
-        }
-    }
 }

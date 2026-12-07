@@ -1,23 +1,22 @@
-name: Chorus
+name: Build APK
 
 on:
   workflow_dispatch:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
+
+permissions:
+  contents: write
 
 jobs:
   build:
     name: Build Signed APK
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
     - name: Checkout Repository
-      uses: actions/checkout@v5
-      with:
-        submodules: recursive
+      uses: actions/checkout@v4
 
     - name: Set up JDK 21
       uses: actions/setup-java@v5
@@ -26,65 +25,31 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Decode Keystore
-      env:
-        ENCODED_KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
-      run: |
-        echo $ENCODED_KEYSTORE | base64 -di > keystore.jks
+    - name: Grant execute permission for gradlew
+      run: chmod +x gradlew
 
     - name: Build Release APK
+      run: ./gradlew :app:assembleRelease --no-daemon
       env:
-        SIGNING_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-        SIGNING_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        SIGNING_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-      run: |
-        chmod +x gradlew
-        ./gradlew assembleRelease \
-          -Pandroid.injected.signing.store.file=$(pwd)/keystore.jks \
-          -Pandroid.injected.signing.store.password=$SIGNING_STORE_PASSWORD \
-          -Pandroid.injected.signing.key.alias=$SIGNING_KEY_ALIAS \
-          -Pandroid.injected.signing.key.password=$SIGNING_KEY_PASSWORD
+        GRADLE_OPTS: -Xmx3g
 
     - name: Rename APK
       run: |
-        mv app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/Chorus-Music.apk
+        cp app/build/outputs/apk/release/app-release.apk WSL-1.0.0.apk
 
-    - name: Upload APK Artifact
+    - name: Upload APK artifact
       uses: actions/upload-artifact@v4
       with:
-        name: Chorus-Music-APK
-        path: app/build/outputs/apk/release/Chorus-Music.apk
+        name: WSL-APK
+        path: WSL-1.0.0.apk
 
-    - name: Get Version Name
-      id: get_version
-      run: |
-        VERSION_NAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
-        echo "version=$VERSION_NAME" >> $GITHUB_OUTPUT
-
-    - name: Generate Release Notes from changelog.json
-      run: |
-        python3 -c "
-        import json
-        with open('changelog.json', 'r', encoding='utf-8') as f:
-            data = json.load(f)
-        with open('RELEASE_NOTES.md', 'w', encoding='utf-8') as out:
-            out.write(data.get('description', '') + '\n\n')
-            for sec in data.get('changelog', []):
-                out.write('### ' + sec.get('title', '') + '\n')
-                for item in sec.get('items', []):
-                    out.write('- ' + item + '\n')
-                out.write('\n')
-        "
-
-    - name: Create GitHub Release
+    - name: Create GitHub Release with APK
       uses: softprops/action-gh-release@v2
       with:
-        tag_name: "v${{ steps.get_version.outputs.version }}"
-        name: "Chorus Music - v${{ steps.get_version.outputs.version }}"
-        body_path: RELEASE_NOTES.md
-        files: |
-          app/build/outputs/apk/release/Chorus-Music.apk
-          changelog.json
-        draft: false
-        prerelease: false
-        token: ${{ secrets.MY_PAT }}
+        tag_name: v1.0.0
+        name: ":/W 1.0.0"
+        body: ":/W — search, play, download (tagged files), sleep timer, lyrics, favourites."
+        files: WSL-1.0.0.apk
+        make_latest: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

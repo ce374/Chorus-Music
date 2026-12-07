@@ -180,7 +180,6 @@ fun PlayerMenu(
         remember(exportingSongIds, mediaMetadata.id) { exportingSongIds.split(",").contains(mediaMetadata.id) }
     val isExported =
         remember(exportedSongIds, mediaMetadata.id) { exportedSongIds.split(",").contains(mediaMetadata.id) }
-    val ringtoneViewModel = app.slashw.music.LocalRingtoneViewModel.current
 
     AddToPlaylistDialog(
         isVisible = showChoosePlaylistDialog,
@@ -548,7 +547,7 @@ fun PlayerMenu(
             )
         }
 
-        if (enableExportAsMp3) {
+        if (true) { // download always available
             item { Spacer(modifier = Modifier.height(12.dp)) }
             item {
                 Material3MenuGroup(
@@ -586,7 +585,7 @@ fun PlayerMenu(
                                     )
                                 },
                                 onClick = {
-                                    if (exportDirectoryUri.isBlank()) {
+                                    if (false) {
                                         android.widget.Toast.makeText(
                                             context,
                                             context.getString(R.string.export_directory_not_set),
@@ -614,36 +613,6 @@ fun PlayerMenu(
         }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
-
-        item {
-            Material3MenuGroup(
-                items = listOf(
-                    Material3MenuItemData(
-                        title = { Text(text = "Set as Ringtone") },
-                        icon = {
-                            Icon(
-                                painter = painterResource(R.drawable.notification),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        },
-                        onClick = {
-                            if (ringtoneViewModel.hasSettingsPermission(context)) {
-                                ringtoneViewModel.showTrimmer(
-                                    mediaMetadata.id,
-                                    mediaMetadata.title,
-                                    mediaMetadata.artists.joinToString { it.name },
-                                    mediaMetadata.duration
-                                )
-                            } else {
-                                ringtoneViewModel.requestSettingsPermission(context)
-                            }
-                            onDismiss()
-                        }
-                    )
-                )
-            )
-        }
 
         item { Spacer(modifier = Modifier.height(12.dp)) }
 

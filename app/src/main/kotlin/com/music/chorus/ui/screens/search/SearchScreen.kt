@@ -54,9 +54,8 @@ import com.music.innertube.utils.YouTubeUrlParser
 import java.net.URLEncoder
 import app.slashw.music.LocalPlayerConnection
 import app.slashw.music.R
-import app.slashw.music.extensions.toMediaMetadata
+import app.slashw.music.models.toMediaMetadata
 import app.slashw.music.playback.queues.YouTubeQueue
-import app.slashw.music.ui.theme.chorusmusicAppTheme
 
 @Composable
 fun SearchScreen(

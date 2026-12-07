@@ -135,7 +135,6 @@ import app.slashw.music.utils.listItemShape
 import app.slashw.music.utils.rememberPreference
 import app.slashw.music.viewmodels.ArtistViewModel
 import com.valentinilk.shimmer.shimmer
-import app.slashw.music.artistvideo.ArtistVideo
 import app.slashw.music.constants.ShowArtistVideoKey
 import app.slashw.music.constants.ShowArtistBackgroundVideoKey
 import androidx.compose.ui.graphics.Brush
@@ -144,7 +143,6 @@ import androidx.compose.material3.ButtonDefaults
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import app.slashw.music.canvas.AppleMusicArtistBackgroundProvider
 import app.slashw.music.ui.component.artist.ArtistHero
 
 @Composable
@@ -367,14 +365,6 @@ fun ArtistScreen(
                     val artistName = artistPage?.artist?.title ?: libraryArtist?.artist?.name
 
                     var backgroundVideoUrl by remember { mutableStateOf<String?>(null) }
-                    LaunchedEffect(artistName, showArtistBackgroundVideo) {
-                        if (artistName != null && showArtistBackgroundVideo) {
-                            withContext(Dispatchers.IO) {
-                                backgroundVideoUrl = AppleMusicArtistBackgroundProvider.getByArtistName(artistName)
-                            }
-                        }
-                    }
-
                     val canShuffle =
                         if (showLocal) librarySongs.isNotEmpty() && !isGuest else !isGuest && artistPage?.artist?.shuffleEndpoint != null
                     val isFollowed = libraryArtist?.artist?.bookmarkedAt != null

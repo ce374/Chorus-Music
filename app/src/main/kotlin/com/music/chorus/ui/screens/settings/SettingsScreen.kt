@@ -75,7 +75,7 @@ fun SettingsScreen(
                         DarkMode.OFF -> stringResource(R.string.off)
                     }
                 },
-                onValueChange = onDarkModeChange,
+                onValueSelected = onDarkModeChange,
             )
 
             val (pureBlack, onPureBlackChange) = rememberPreference(

@@ -1393,6 +1393,14 @@ object YouTube {
         return innerTube.getMediaInfo(videoId)
     }
 
+    suspend fun getSongStats(videoId: String): Result<com.music.innertube.models.SongStats> = runCatching {
+        val r = innerTube.songStats(videoId)
+        com.music.innertube.models.SongStats(
+            plays = r.viewCount?.toLong(),
+            likes = r.likes?.toLong(),
+        )
+    }
+
     @JvmInline
     value class SearchFilter(val value: String) {
         companion object {

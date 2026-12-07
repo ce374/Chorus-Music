@@ -761,6 +761,9 @@ class InnerTube {
         }
     }
 
+    suspend fun songStats(videoId: String): ReturnYouTubeDislikeResponse =
+        returnYouTubeDislike(videoId).body()
+
     suspend fun getMediaInfo(videoId: String): Result<MediaInfo> =
         runCatching {
             val response = next(client = YouTubeClient.WEB, videoId, null, null, null, null, null).body<NextResponse>()

@@ -86,6 +86,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import coil3.compose.AsyncImage
 import com.music.innertube.YouTube
+import app.slashw.music.playback.SongDownloadService
+import timber.log.Timber
+import androidx.compose.foundation.clickable
 import com.music.innertube.models.AlbumItem
 import com.music.innertube.models.ArtistItem
 import com.music.innertube.models.PlaylistItem
@@ -359,6 +362,97 @@ fun ArtistScreen(
                     }
                 }
             } else {
+                item(key = "download_all_albums") {
+                    val context = LocalContext.current
+                    val scope = rememberCoroutineScope()
+                    var busy by remember { mutableStateOf(false) }
+                    var queuedCount by remember { mutableStateOf(0) }
+
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                    ) {
+                        Text(
+                            text = when {
+                                busy -> "LOADING ALBUMS…"
+                                queuedCount > 0 -> "$queuedCount SONGS QUEUED FOR DOWNLOAD"
+                                else -> "DOWNLOAD ALL ALBUMS"
+                            },
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.5.sp,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable(enabled = !busy) {
+                                    busy = true
+                                    scope.launch(Dispatchers.IO) {
+                                        try {
+                                            val page = artistPage
+                                            if (page != null) {
+                                                val albums = LinkedHashMap<String, AlbumItem>()
+                                                page.sections.forEach { section ->
+                                                    section.items.filterIsInstance<AlbumItem>()
+                                                        .forEach { albums[it.id] = it }
+                                                    var endpoint = section.moreEndpoint
+                                                    var guard = 0
+                                                    while (endpoint != null && guard++ < 20) {
+                                                        val more = runCatching {
+                                                            YouTube.artistItems(endpoint).getOrNull()
+                                                        }.getOrNull() ?: break
+                                                        more.items.filterIsInstance<AlbumItem>()
+                                                            .forEach { albums[it.id] = it }
+                                                        var cont = more.continuation
+                                                        while (cont != null && guard++ < 60) {
+                                                            val next = runCatching {
+                                                                YouTube.artistItemsContinuation(cont).getOrNull()
+                                                            }.getOrNull() ?: break
+                                                            next.items.filterIsInstance<AlbumItem>()
+                                                                .forEach { albums[it.id] = it }
+                                                            cont = next.continuation
+                                                        }
+                                                        endpoint = null
+                                                    }
+                                                }
+
+                                                val requests = mutableListOf<SongDownloadService.DownloadRequest>()
+                                                for (album in albums.values) {
+                                                    val songs = runCatching {
+                                                        YouTube.albumSongs(album.playlistId, album).getOrNull()
+                                                    }.getOrNull() ?: continue
+                                                    songs.forEachIndexed { index, song ->
+                                                        requests.add(
+                                                            SongDownloadService.DownloadRequest(
+                                                                songId = song.id,
+                                                                title = song.title,
+                                                                artist = song.artists.joinToString { it.name },
+                                                                album = album.title,
+                                                                artworkUrl = song.thumbnail,
+                                                                trackNumber = index + 1,
+                                                                trackTotal = songs.size,
+                                                                year = album.year,
+                                                            ),
+                                                        )
+                                                    }
+                                                }
+                                                if (requests.isNotEmpty()) {
+                                                    SongDownloadService.start(context, requests)
+                                                }
+                                                queuedCount = requests.size
+                                            }
+                                        } catch (e: Exception) {
+                                            Timber.tag("ArtistDownload").e(e, "artist download failed")
+                                        } finally {
+                                            busy = false
+                                        }
+                                    }
+                                }
+                                .padding(horizontal = 24.dp, vertical = 12.dp),
+                        )
+                    }
+                }
                 item(key = "header") {
                     val thumbnail = artistPage?.artist?.thumbnail?.takeIf { it.isNotBlank() }
                         ?: libraryArtist?.artist?.thumbnailUrl?.takeIf { it.isNotBlank() }

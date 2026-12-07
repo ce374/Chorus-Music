@@ -35,21 +35,21 @@ jobs:
 
     - name: Rename APK
       run: |
-        cp app/build/outputs/apk/release/app-release.apk WSL-1.0.0.apk
+        cp app/build/outputs/apk/release/app-release.apk WSL-1.1.0.apk
 
     - name: Upload APK artifact
       uses: actions/upload-artifact@v4
       with:
         name: WSL-APK
-        path: WSL-1.0.0.apk
+        path: WSL-1.1.0.apk
 
     - name: Create GitHub Release with APK
       uses: softprops/action-gh-release@v2
       with:
-        tag_name: v1.0.0
-        name: ":/W 1.0.0"
+        tag_name: v1.1.0
+        name: ":/W 1.1.0"
         body: ":/W — search, play, download (tagged files), sleep timer, lyrics, favourites."
-        files: WSL-1.0.0.apk
+        files: WSL-1.1.0.apk
         make_latest: true
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

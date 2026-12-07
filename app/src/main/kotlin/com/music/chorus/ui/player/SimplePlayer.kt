@@ -1,6 +1,5 @@
 package app.slashw.music.ui.player
 
-import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -17,36 +16,18 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -59,12 +40,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -75,19 +57,20 @@ import coil3.compose.AsyncImage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import app.slashw.music.LocalPlayerConnection
-import app.slashw.music.extensions.metadata
 import app.slashw.music.R
-import app.slashw.music.constants.LyricsClickKey
+import app.slashw.music.extensions.metadata
 import app.slashw.music.models.MediaMetadata
 import app.slashw.music.playback.SongDownloadService
 import app.slashw.music.ui.component.ChorusSlider
 import app.slashw.music.ui.component.Lyrics
-import app.slashw.music.utils.rememberPreference
+import app.slashw.music.utils.formatCount
+import app.slashw.music.utils.rememberSongStats
 import kotlin.math.roundToInt
 
 /**
- * Minimal full-screen player: artwork, controls, queue, synced/plain lyrics
- * and the sleep timer.
+ * Text-first, symmetrical full-screen player: no icon chrome, plain text
+ * controls evenly distributed, play/like counts for the current song,
+ * queue and lyrics views, sleep timer.
  */
 @Composable
 fun SimplePlayer(
@@ -98,9 +81,7 @@ fun SimplePlayer(
 
     val mediaMetadata by playerConnection.mediaMetadata.collectAsState()
     val isPlaying by playerConnection.isPlaying.collectAsState()
-    val playbackState by playerConnection.playbackState.collectAsState()
     val shuffleModeEnabled by playerConnection.shuffleModeEnabled.collectAsState()
-    val repeatMode by playerConnection.repeatMode.collectAsState()
     val currentSong by playerConnection.currentSong.collectAsState(initial = null)
     val queueWindows by playerConnection.queueWindows.collectAsState()
     val currentWindowIndex by playerConnection.currentWindowIndex.collectAsState()
@@ -114,6 +95,7 @@ fun SimplePlayer(
     var sleepTimerValue by remember { mutableFloatStateOf(30f) }
 
     val positionState = remember { mutableStateOf(0L) }
+    val stats = rememberSongStats(mediaMetadata?.id)
 
     LaunchedEffect(isPlaying, mediaMetadata) {
         while (isActive) {
@@ -143,40 +125,38 @@ fun SimplePlayer(
                             .calculateBottomPadding(),
                     ),
             ) {
-                // top row
+                // symmetric top bar: view switchers, equal widths
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
                 ) {
-                    IconButton(onClick = onDismiss) {
-                        Icon(Icons.Filled.KeyboardArrowDown, contentDescription = null)
-                    }
-                    Spacer(modifier = Modifier.weight(1f))
-                    IconButton(onClick = { showLyrics = !showLyrics }) {
-                        Icon(
-                            painterResource(R.drawable.lyrics),
-                            contentDescription = null,
-                            tint = if (showLyrics) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
-                        )
-                    }
-                    IconButton(onClick = { showQueue = !showQueue }) {
-                        Icon(
-                            Icons.AutoMirrored.Filled.QueueMusic,
-                            contentDescription = null,
-                            tint = if (showQueue) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurface
-                            },
-                        )
-                    }
+                    TextButtonLabel(
+                        label = "\u25BE",
+                        onClick = onDismiss,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButtonLabel(
+                        label = "LYRICS",
+                        active = showLyrics,
+                        onClick = {
+                            showLyrics = !showLyrics
+                            if (showLyrics) showQueue = false
+                        },
+                        modifier = Modifier.weight(2f),
+                    )
+                    TextButtonLabel(
+                        label = "QUEUE",
+                        active = showQueue,
+                        onClick = {
+                            showQueue = !showQueue
+                            if (showQueue) showLyrics = false
+                        },
+                        modifier = Modifier.weight(2f),
+                    )
                 }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
                 if (showQueue) {
                     QueueList(
@@ -209,38 +189,60 @@ fun SimplePlayer(
                                 )
                             }
                         } else {
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(16.dp))
                             AsyncImage(
                                 model = mediaMetadata?.thumbnailUrl,
                                 contentDescription = null,
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(320.dp)
-                                    .clip(RoundedCornerShape(16.dp)),
+                                    .height(300.dp)
+                                    .clip(RoundedCornerShape(12.dp)),
                             )
-                            Spacer(modifier = Modifier.height(24.dp))
+                            Spacer(modifier = Modifier.height(28.dp))
                         }
 
+                        // centered title block
                         Text(
                             text = mediaMetadata?.title ?: "",
                             color = MaterialTheme.colorScheme.onSurface,
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
+                            textAlign = TextAlign.Center,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
                         Text(
                             text = mediaMetadata?.artists?.joinToString { it.name } ?: "",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 14.sp,
+                            textAlign = TextAlign.Center,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
-                        Spacer(modifier = Modifier.height(18.dp))
 
-                        // seek bar
+                        // plays / likes for the current song
+                        val statsLine = buildString {
+                            stats?.plays?.let { append("\u25B6 ${formatCount(it)} plays") }
+                            stats?.likes?.let {
+                                if (isNotEmpty()) append("  \u00B7  ")
+                                append("\u2665 ${formatCount(it)} likes")
+                            }
+                        }
+                        if (statsLine.isNotEmpty()) {
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = statsLine,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 12.sp,
+                                letterSpacing = 0.5.sp,
+                                textAlign = TextAlign.Center,
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(24.dp))
+
+                        // seek bar with symmetric times
                         ChorusSlider(
                             value = sliderPosition
                                 ?: (if (duration > 0) position.toFloat() / duration else 0f),
@@ -268,98 +270,79 @@ fun SimplePlayer(
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(20.dp))
 
-                        // transport controls
+                        // transport: 5 equal text controls, fully symmetrical
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            IconButton(
+                            TextButtonLabel(
+                                label = "SHUF",
+                                active = shuffleModeEnabled,
                                 onClick = {
                                     playerConnection.player.shuffleModeEnabled =
                                         !playerConnection.player.shuffleModeEnabled
                                 },
-                            ) {
-                                Icon(
-                                    Icons.Filled.Shuffle,
-                                    contentDescription = null,
-                                    tint = if (shuffleModeEnabled) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    },
-                                )
-                            }
-                            Spacer(modifier = Modifier.width(24.dp))
-                            IconButton(onClick = { playerConnection.player.seekToPreviousMediaItem() }) {
-                                Icon(Icons.Filled.SkipPrevious, contentDescription = null)
-                            }
-                            Spacer(modifier = Modifier.width(24.dp))
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButtonLabel(
+                                label = "PREV",
+                                onClick = { playerConnection.player.seekToPreviousMediaItem() },
+                                modifier = Modifier.weight(1f),
+                            )
                             Box(
                                 modifier = Modifier
-                                    .size(72.dp)
-                                    .clip(RoundedCornerShape(36.dp))
+                                    .weight(1.4f)
+                                    .clip(RoundedCornerShape(8.dp))
                                     .background(MaterialTheme.colorScheme.primary)
-                                    .clickable {
-                                        playerConnection.togglePlayPause()
-                                    },
+                                    .clickable { playerConnection.togglePlayPause() }
+                                    .padding(vertical = 14.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Icon(
-                                    if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimary,
-                                    modifier = Modifier.size(40.dp),
+                                Text(
+                                    text = if (isPlaying) "PAUSE" else "PLAY",
+                                    color = MaterialTheme.colorScheme.onPrimary,
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    letterSpacing = 1.sp,
                                 )
                             }
-                            Spacer(modifier = Modifier.width(24.dp))
-                            IconButton(onClick = { playerConnection.player.seekToNextMediaItem() }) {
-                                Icon(Icons.Filled.SkipNext, contentDescription = null)
-                            }
-                            Spacer(modifier = Modifier.width(24.dp))
-                            IconButton(
+                            TextButtonLabel(
+                                label = "NEXT",
+                                onClick = { playerConnection.player.seekToNextMediaItem() },
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButtonLabel(
+                                label = when (playerConnection.player.repeatMode) {
+                                    2 -> "RPT 1"
+                                    1 -> "RPT"
+                                    else -> "RPT"
+                                },
+                                active = playerConnection.player.repeatMode != 0,
                                 onClick = {
                                     playerConnection.player.repeatMode =
                                         (playerConnection.player.repeatMode + 1) % 3
                                 },
-                            ) {
-                                Icon(
-                                    when (playerConnection.player.repeatMode) {
-                                        2 -> Icons.Filled.RepeatOne
-                                        else -> Icons.Filled.Repeat
-                                    },
-                                    contentDescription = null,
-                                    tint = if (playerConnection.player.repeatMode != 0) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    },
-                                )
-                            }
+                                modifier = Modifier.weight(1f),
+                            )
                         }
-                        Spacer(modifier = Modifier.height(18.dp))
+                        Spacer(modifier = Modifier.height(24.dp))
 
-                        // action row: like / download / sleep timer
+                        // actions: 3 equal text controls
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             val liked = currentSong?.song?.liked ?: mediaMetadata?.liked ?: false
-                            IconButton(onClick = { playerConnection.toggleLike() }) {
-                                Icon(
-                                    if (liked) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
-                                    contentDescription = null,
-                                    tint = if (liked) {
-                                        MaterialTheme.colorScheme.primary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    },
-                                )
-                            }
-                            IconButton(
+                            TextButtonLabel(
+                                label = if (liked) "\u2665 LIKED" else "\u2661 LIKE",
+                                active = liked,
+                                onClick = { playerConnection.toggleLike() },
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButtonLabel(
+                                label = "DOWNLOAD",
                                 onClick = {
                                     mediaMetadata?.let { m ->
                                         SongDownloadService.start(
@@ -376,14 +359,15 @@ fun SimplePlayer(
                                         )
                                     }
                                 },
-                            ) {
-                                Icon(Icons.Outlined.Download, contentDescription = null)
-                            }
-                            IconButton(onClick = { showSleepTimerDialog = true }) {
-                                Icon(Icons.Outlined.Schedule, contentDescription = null)
-                            }
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButtonLabel(
+                                label = "SLEEP",
+                                onClick = { showSleepTimerDialog = true },
+                                modifier = Modifier.weight(1f),
+                            )
                         }
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(24.dp))
                     }
                 }
             }
@@ -395,7 +379,6 @@ fun SimplePlayer(
     if (showSleepTimerDialog) {
         AlertDialog(
             onDismissRequest = { showSleepTimerDialog = false },
-            icon = { Icon(painterResource(R.drawable.bedtime), contentDescription = null) },
             title = { Text(stringResource(R.string.sleep_timer)) },
             confirmButton = {
                 TextButton(
@@ -439,6 +422,36 @@ fun SimplePlayer(
     }
 }
 
+/** Plain text button: uppercase, letter-spaced, no Material chrome. */
+@Composable
+private fun TextButtonLabel(
+    label: String,
+    modifier: Modifier = Modifier,
+    active: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            color = if (active) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurfaceVariant
+            },
+            fontSize = 12.sp,
+            fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+            letterSpacing = 1.2.sp,
+            maxLines = 1,
+        )
+    }
+}
+
 @Composable
 private fun QueueList(
     queueWindows: List<androidx.media3.common.Timeline.Window>,
@@ -465,17 +478,22 @@ private fun QueueList(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onSeek(index) }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
             ) {
                 Text(
-                    text = metadata?.title ?: window.mediaItem?.mediaMetadata?.title?.toString() ?: "",
+                    text = metadata?.title
+                        ?: window.mediaItem?.mediaMetadata?.title?.toString() ?: "",
                     color = if (index == currentWindowIndex) {
                         MaterialTheme.colorScheme.primary
                     } else {
                         MaterialTheme.colorScheme.onSurface
                     },
                     fontSize = 15.sp,
-                    fontWeight = if (index == currentWindowIndex) FontWeight.Bold else FontWeight.Normal,
+                    fontWeight = if (index == currentWindowIndex) {
+                        FontWeight.Bold
+                    } else {
+                        FontWeight.Medium
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

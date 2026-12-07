@@ -19,14 +19,13 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +39,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -170,31 +170,59 @@ fun OnlineSearchResult(
             }
         }
 
-        // type filter tabs
-        TabRow(
-            selectedTabIndex = tab.ordinal,
-            containerColor = MaterialTheme.colorScheme.background,
+        // text tabs: equal widths, bold + underline = selected, no material chrome
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 8.dp, vertical = 2.dp),
         ) {
             SearchTab.entries.forEach { t ->
-                Tab(
-                    selected = tab == t,
-                    onClick = { viewModel.tab.value = t },
-                    text = {
-                        Text(
-                            text = when (t) {
-                                SearchTab.SONGS -> stringResource(R.string.filter_songs)
-                                SearchTab.ALBUMS -> stringResource(R.string.filter_albums)
-                                SearchTab.ARTISTS -> stringResource(R.string.filter_artists)
-                                SearchTab.PLAYLISTS -> stringResource(R.string.filter_playlists)
-                            },
-                            fontWeight = if (tab == t) FontWeight.Bold else FontWeight.Normal,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                )
+                val selected = tab == t
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { viewModel.tab.value = t }
+                        .padding(top = 10.dp),
+                ) {
+                    Text(
+                        text = when (t) {
+                            SearchTab.SONGS -> stringResource(R.string.filter_songs)
+                            SearchTab.ALBUMS -> stringResource(R.string.filter_albums)
+                            SearchTab.ARTISTS -> stringResource(R.string.filter_artists)
+                            SearchTab.PLAYLISTS -> stringResource(R.string.filter_playlists)
+                        },
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        fontSize = 13.sp,
+                        letterSpacing = 1.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth(0.5f)
+                            .height(2.dp)
+                            .background(
+                                if (selected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    Color.Transparent
+                                },
+                            ),
+                    )
+                }
             }
         }
+        androidx.compose.material3.HorizontalDivider(
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+        )
 
         val listState = rememberLazyListState()
         val shouldLoadMore = remember {

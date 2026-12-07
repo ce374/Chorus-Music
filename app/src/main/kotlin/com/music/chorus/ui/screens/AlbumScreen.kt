@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -102,6 +103,7 @@ import app.slashw.music.LocalDownloadUtil
 import app.slashw.music.LocalPlayerAwareWindowInsets
 import app.slashw.music.LocalPlayerConnection
 import app.slashw.music.R
+import app.slashw.music.playback.SongDownloadService
 import app.slashw.music.constants.HideExplicitKey
 import app.slashw.music.constants.HideVideoSongsKey
 import app.slashw.music.constants.AlbumCanvasEnabledKey
@@ -670,6 +672,39 @@ fun AlbumScreen(
             }
 
             if (filteredSongs.isNotEmpty()) {
+                item(key = "download_album") {
+                    val context = LocalContext.current
+                    Text(
+                        text = "DOWNLOAD ALBUM",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.5.sp,
+                        modifier = Modifier
+                            .padding(vertical = 8.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable {
+                                albumWithSongs?.let { a ->
+                                    val requests = a.songs.mapIndexed { index, s ->
+                                        SongDownloadService.DownloadRequest(
+                                            songId = s.song.id,
+                                            title = s.song.title,
+                                            artist = s.artists.joinToString { it.name },
+                                            album = a.album.title,
+                                            artworkUrl = s.song.thumbnailUrl
+                                                ?: a.album.thumbnailUrl ?: "",
+                                            trackNumber = index + 1,
+                                            trackTotal = a.songs.size,
+                                            year = a.album.year,
+                                        )
+                                    }
+                                    SongDownloadService.start(context, requests)
+                                }
+                            }
+                            .padding(horizontal = 24.dp, vertical = 12.dp),
+                    )
+                }
+
                 item(key = "songs_title") {
                     NavigationTitle(
                         title = stringResource(R.string.songs),

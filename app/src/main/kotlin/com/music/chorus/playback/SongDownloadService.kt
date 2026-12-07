@@ -60,6 +60,7 @@ class SongDownloadService : Service() {
         val artworkUrl: String = "",
         val trackNumber: Int? = null,
         val trackTotal: Int? = null,
+        val year: Int? = null,
     )
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -135,7 +136,7 @@ class SongDownloadService : Service() {
 
             downloadStream(playbackData, tempAudio)
             val cover = downloadCover(req.artworkUrl)
-            val year = fetchSongYear(req.songId)
+            val year = req.year ?: fetchSongYear(req.songId)
 
             val bytes = tempAudio.readBytes()
             val tagged = if (isMp4) {
@@ -207,19 +208,29 @@ class SongDownloadService : Service() {
     private fun writeFile(req: DownloadRequest, bytes: ByteArray, ext: String, mime: String) {
         val safeName = sanitize("${req.artist} - ${req.title}")
         val fileName = "$safeName.$ext"
+        // each album gets its own subfolder named after the album
+        val albumFolder = sanitize(req.album).takeIf { it.isNotBlank() && it != "_" }
         val exportDir = getExportDirectory()
         if (exportDir != null) {
-            val dir = DocumentFile.fromTreeUri(this, exportDir)
+            val root = DocumentFile.fromTreeUri(this, exportDir)
                 ?: error("Export directory unavailable")
+            val dir = if (albumFolder != null) {
+                root.findFile(albumFolder) ?: root.createDirectory(albumFolder)
+                    ?: error("Unable to create album folder")
+            } else {
+                root
+            }
             val file = dir.createFile(mime, fileName) ?: error("Unable to create output file")
             contentResolver.openOutputStream(file.uri, "w")!!.use { it.write(bytes) }
         } else {
-            // default: public Music/WSL folder via MediaStore, visible to all players
+            // default: public Music/WSL/<Album> folder via MediaStore, visible to all players
+            val relativePath = Environment.DIRECTORY_MUSIC + "/WSL" +
+                (albumFolder?.let { "/$it" } ?: "")
             val values = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
                 put(MediaStore.MediaColumns.MIME_TYPE, mime)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_MUSIC + "/WSL")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
                     put(MediaStore.MediaColumns.IS_PENDING, 1)
                 }
             }

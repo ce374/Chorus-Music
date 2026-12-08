@@ -100,13 +100,10 @@ object AppModule {
         @ApplicationContext context: Context,
         databaseProvider: DatabaseProvider,
     ): SimpleCache {
-        val cacheSize = context.dataStore[MaxSongCacheSizeKey] ?: 1024
+        // no streaming cache: nothing is retained on disk while playing
         return SimpleCache(
             context.filesDir.resolve("exoplayer"),
-            when (cacheSize) {
-                -1 -> NoOpCacheEvictor()
-                else -> LeastRecentlyUsedCacheEvictor(cacheSize * 1024 * 1024L)
-            },
+            LeastRecentlyUsedCacheEvictor(1L),
             databaseProvider,
         )
     }

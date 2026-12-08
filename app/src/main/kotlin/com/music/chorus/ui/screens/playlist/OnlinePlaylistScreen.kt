@@ -49,6 +49,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -88,6 +89,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastForEachReversed
 import androidx.media3.exoplayer.offline.Download
@@ -111,6 +113,9 @@ import app.slashw.music.LocalDownloadUtil
 import app.slashw.music.LocalPlayerAwareWindowInsets
 import app.slashw.music.LocalPlayerConnection
 import app.slashw.music.R
+import app.slashw.music.playback.SongDownloadService
+import com.music.innertube.YouTube
+import timber.log.Timber
 import app.slashw.music.constants.HideExplicitKey
 import app.slashw.music.db.entities.Playlist
 import app.slashw.music.db.entities.PlaylistEntity
@@ -284,6 +289,56 @@ fun OnlinePlaylistScreen(
                                 continuation = viewModel.continuation
                             )
                         }
+                    }
+
+                    item(key = "download_playlist") {
+                        Text(
+                            text = "DOWNLOAD PLAYLIST",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.5.sp,
+                            modifier = Modifier
+                                .padding(vertical = 8.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable {
+                                    val pl = playlist ?: return@clickable
+                                    coroutineScope.launch(Dispatchers.IO) {
+                                        try {
+                                            val allSongs = mutableListOf<com.music.innertube.models.SongItem>()
+                                            var page = YouTube.playlist(pl.id).getOrNull()
+                                            if (page != null) {
+                                                allSongs.addAll(page.songs)
+                                                var cont = page.songsContinuation
+                                                var guard = 0
+                                                while (cont != null && guard++ < 50) {
+                                                    val next = YouTube.playlistContinuation(cont).getOrNull() ?: break
+                                                    allSongs.addAll(next.songs)
+                                                    cont = next.continuation
+                                                }
+                                            }
+                                            if (allSongs.isNotEmpty()) {
+                                                val requests = allSongs.mapIndexed { i, song ->
+                                                    SongDownloadService.DownloadRequest(
+                                                        songId = song.id,
+                                                        title = song.title,
+                                                        artist = song.artists.joinToString { it.name },
+                                                        album = song.album?.name ?: pl.title,
+                                                        artworkUrl = song.thumbnail,
+                                                        trackNumber = i + 1,
+                                                        trackTotal = allSongs.size,
+                                                        folder = pl.title,
+                                                    )
+                                                }
+                                                SongDownloadService.start(context, requests)
+                                            }
+                                        } catch (e: Exception) {
+                                            Timber.e(e, "playlist download failed")
+                                        }
+                                    }
+                                }
+                                .padding(horizontal = 24.dp, vertical = 12.dp),
+                        )
                     }
 
                     itemsIndexed(filteredSongs) { index, (_, songItem) ->

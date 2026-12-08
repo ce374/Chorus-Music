@@ -418,11 +418,13 @@ fun ArtistScreen(
                                                 }
 
                                                 val requests = mutableListOf<SongDownloadService.DownloadRequest>()
+                                                val queuedIds = HashSet<String>()
                                                 for (album in albums.values) {
                                                     val songs = runCatching {
                                                         YouTube.albumSongs(album.playlistId, album).getOrNull()
                                                     }.getOrNull() ?: continue
                                                     songs.forEachIndexed { index, song ->
+                                                        queuedIds.add(song.id)
                                                         requests.add(
                                                             SongDownloadService.DownloadRequest(
                                                                 songId = song.id,
@@ -435,6 +437,25 @@ fun ArtistScreen(
                                                                 year = album.year,
                                                             ),
                                                         )
+                                                    }
+                                                }
+                                                // non-album tracks land in a "Singles" folder
+                                                page.sections.forEach { section ->
+                                                    section.items.filterIsInstance<SongItem>().forEach { song ->
+                                                        val onAlbum = song.id in queuedIds ||
+                                                            (song.album?.id != null && song.album?.id in albums.keys)
+                                                        if (!onAlbum) {
+                                                            requests.add(
+                                                                SongDownloadService.DownloadRequest(
+                                                                    songId = song.id,
+                                                                    title = song.title,
+                                                                    artist = song.artists.joinToString { it.name },
+                                                                    album = song.album?.name ?: "Singles",
+                                                                    artworkUrl = song.thumbnail,
+                                                                    folder = "Singles",
+                                                                ),
+                                                            )
+                                                        }
                                                     }
                                                 }
                                                 if (requests.isNotEmpty()) {

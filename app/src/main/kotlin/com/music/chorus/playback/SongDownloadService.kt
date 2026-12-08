@@ -61,6 +61,8 @@ class SongDownloadService : Service() {
         val trackNumber: Int? = null,
         val trackTotal: Int? = null,
         val year: Int? = null,
+        /** Folder override (e.g. playlist name); defaults to the album name. */
+        val folder: String? = null,
     )
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -209,7 +211,8 @@ class SongDownloadService : Service() {
         val safeName = sanitize("${req.artist} - ${req.title}")
         val fileName = "$safeName.$ext"
         // each album gets its own subfolder named after the album
-        val albumFolder = sanitize(req.album).takeIf { it.isNotBlank() && it != "_" }
+        // (or the explicit folder override, e.g. playlist / singles)
+        val albumFolder = sanitize(req.folder ?: req.album).takeIf { it.isNotBlank() && it != "_" }
         val exportDir = getExportDirectory()
         if (exportDir != null) {
             val root = DocumentFile.fromTreeUri(this, exportDir)

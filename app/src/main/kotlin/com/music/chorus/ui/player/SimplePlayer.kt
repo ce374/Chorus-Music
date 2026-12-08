@@ -62,7 +62,6 @@ import app.slashw.music.extensions.metadata
 import app.slashw.music.models.MediaMetadata
 import app.slashw.music.playback.SongDownloadService
 import app.slashw.music.ui.component.ChorusSlider
-import app.slashw.music.ui.component.Lyrics
 import app.slashw.music.utils.formatCount
 import app.slashw.music.utils.rememberSongStats
 import kotlin.math.roundToInt
@@ -89,12 +88,10 @@ fun SimplePlayer(
     var position by remember { mutableLongStateOf(0L) }
     var duration by remember { mutableLongStateOf(0L) }
     var sliderPosition by remember { mutableStateOf<Float?>(null) }
-    var showLyrics by remember { mutableStateOf(false) }
     var showQueue by remember { mutableStateOf(false) }
     var showSleepTimerDialog by remember { mutableStateOf(false) }
     var sleepTimerValue by remember { mutableFloatStateOf(30f) }
 
-    val positionState = remember { mutableStateOf(0L) }
     val stats = rememberSongStats(mediaMetadata?.id)
 
     LaunchedEffect(isPlaying, mediaMetadata) {
@@ -103,7 +100,6 @@ fun SimplePlayer(
             duration = playerConnection.player.duration.takeIf {
                 it != C.TIME_UNSET && it > 0
             } ?: (mediaMetadata?.duration?.times(1000L) ?: 0L)
-            positionState.value = position
             delay(if (isPlaying) 500L else 1000L)
         }
     }
@@ -125,7 +121,7 @@ fun SimplePlayer(
                             .calculateBottomPadding(),
                     ),
             ) {
-                // symmetric top bar: view switchers, equal widths
+                // symmetric top bar: close and queue toggle
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
@@ -133,27 +129,15 @@ fun SimplePlayer(
                         .padding(horizontal = 16.dp, vertical = 8.dp),
                 ) {
                     TextButtonLabel(
-                        label = "\u25BE",
+                        label = "\u25BE CLOSE",
                         onClick = onDismiss,
                         modifier = Modifier.weight(1f),
                     )
                     TextButtonLabel(
-                        label = "LYRICS",
-                        active = showLyrics,
-                        onClick = {
-                            showLyrics = !showLyrics
-                            if (showLyrics) showQueue = false
-                        },
-                        modifier = Modifier.weight(2f),
-                    )
-                    TextButtonLabel(
                         label = "QUEUE",
                         active = showQueue,
-                        onClick = {
-                            showQueue = !showQueue
-                            if (showQueue) showLyrics = false
-                        },
-                        modifier = Modifier.weight(2f),
+                        onClick = { showQueue = !showQueue },
+                        modifier = Modifier.weight(1f),
                     )
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
@@ -176,31 +160,17 @@ fun SimplePlayer(
                             .padding(horizontal = 28.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        if (showLyrics) {
-                            Box(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxWidth(),
-                            ) {
-                                Lyrics(
-                                    sliderPositionProvider = { positionState.value },
-                                    modifier = Modifier.fillMaxSize(),
-                                    showLyrics = true,
-                                )
-                            }
-                        } else {
-                            Spacer(modifier = Modifier.height(16.dp))
-                            AsyncImage(
-                                model = mediaMetadata?.thumbnailUrl,
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(300.dp)
-                                    .clip(RoundedCornerShape(12.dp)),
-                            )
-                            Spacer(modifier = Modifier.height(28.dp))
-                        }
+                        Spacer(modifier = Modifier.height(16.dp))
+                        AsyncImage(
+                            model = mediaMetadata?.thumbnailUrl,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(300.dp)
+                                .clip(RoundedCornerShape(12.dp)),
+                        )
+                        Spacer(modifier = Modifier.height(28.dp))
 
                         // centered title block
                         Text(
